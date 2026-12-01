@@ -1,0 +1,79 @@
+# DSH 插件索引数据
+
+本目录放俱乐部维护的 DeepSeek Harness（DSH）插件索引：
+
+| 文件 | 作用 |
+|---|---|
+| `plugins.jsonl` | 唯一数据源：第一行是索引头，之后每行一个插件。 |
+| `index.json` | 由 `plugins.jsonl` 生成的 DSH 索引（format 1），供「发现」页添加索引源。 |
+| `README.md` | 本说明。 |
+
+站点页面：<https://hust.openatom.club/plugins/dsh/>（源码 `pages/_pages/dsh-plugins.md`）。
+
+索引源地址（可直接粘进 DSH 插件页的「发现 → 添加索引源」）：
+
+```text
+https://hust.openatom.club/assets/dsh-plugins/index.json
+```
+
+## 新增或更新插件
+
+1. 在 `plugins.jsonl` 里加一行（或改已有行）。空行和以 `#` 开头的行会被忽略，可以拿来写注释。
+2. 运行 `node scripts/build-dsh-index.mjs` 重新生成 `index.json`。
+3. 两个文件一起提交，走 PR。CI 会跑 `node scripts/build-dsh-index.mjs --check`，JSONL 与 JSON 不一致会失败。
+
+## plugins.jsonl 字段
+
+第一行是索引头，统一声明分类、标签和排序键，后面的插件只能引用这里声明过的 id：
+
+```json
+{"index":{"format":1,"title":{"zh":"...","en":"..."},"description":{"zh":"...","en":"..."},"metadata":{"categories":{"club":{"title":{"zh":"俱乐部自研","en":"Club built"}}},"labels":{"ui":{"title":{"zh":"界面增强","en":"UI"}}},"sortKeys":{"github_stars":{"title":{"zh":"GitHub Stars","en":"GitHub stars"},"order":"desc"}}}}}
+```
+
+之后每行一个插件，字段与 DSH 索引格式一致：
+
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `name` | 是 | npm 包名，索引内唯一。 |
+| `title`、`description` | 否 | 字符串或 `{"zh":"…","en":"…"}`；`en` 必须有。 |
+| `author`、`homepage` | 否 | `homepage` 必须是 http(s) 绝对地址。 |
+| `repository` | 否 | `{"url":"https://…","directory":"可选子目录"}`，仅用于展示。 |
+| `icon` | 否 | `data:` 内联图标、绝对 URL，或相对本目录的路径（如 `icons/foo.svg`）。 |
+| `metadata.category` | 否 | 索引头 `metadata.categories` 里声明的 id。 |
+| `metadata.labels` | 否 | 索引头 `metadata.labels` 里声明的 id 数组。 |
+| `metadata.keywords` | 否 | 字符串数组，参与搜索匹配。 |
+| `metadata.sortKeys` | 否 | 索引头声明的排序键到有限数值（或 `null`）的映射。 |
+| `versions` | 是 | 至少一个版本，顺序不要求，生成时会按 SemVer 降序排列。 |
+
+每个版本：
+
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `version` | 是 | 精确 SemVer，同一插件内唯一。 |
+| `publishTimestamp` | 是 | 发布时间，Unix 秒。 |
+| `source` | 是 | `{"type":"npm","registry":"可选"}` 或 `{"type":"git","url":"https://…","commit":"40 位小写 SHA","path":"可选子目录"}`。 |
+| `engines.dsh` | 否 | 该版本支持的 DSH 版本范围，应与包自身的 `engines.dsh` 一致。 |
+
+示例（npm 插件）：
+
+```json
+{"name":"@hust-open-atom-club/dsh-plugin-atomgit-cli","title":{"zh":"AtomGit CLI","en":"AtomGit CLI"},"description":{"zh":"在 DSH 里操作 AtomGit。","en":"Drive AtomGit from DSH."},"author":"HUST OpenAtom Club","homepage":"https://github.com/hust-open-atom-club/dsh-plugin-atomgit-cli#readme","repository":{"url":"https://github.com/hust-open-atom-club/dsh-plugin-atomgit-cli"},"metadata":{"category":"club","labels":["cli"],"keywords":["atomgit"]},"versions":[{"version":"0.1.2","publishTimestamp":1796043794,"source":{"type":"npm"}}]}
+```
+
+## 怎么取版本信息
+
+```sh
+# 发布时间（Unix 秒）、版本列表
+npm view <包名> time --json
+npm view <包名> versions --json
+
+# 包是否声明了 dsh.bundle、engines.dsh
+npm view <包名>@<版本> dsh engines --json
+```
+
+只有声明了 `dsh.bundle` 的包才能作为 DSH 组合包安装。从 Git 安装时，`commit` 必须是完整 40 位 SHA，DSH 会按该提交固定版本。
+
+## 注意
+
+- 索引里的 `name`、版本和来源都是索引的声明，DSH 不校验它们与实际安装的包是否一致；收录前请自己核对。
+- 站点只做静态托管，页面渲染不出来时可以直接看 `plugins.jsonl`。
