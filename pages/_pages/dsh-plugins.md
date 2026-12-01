@@ -274,6 +274,11 @@ DSH（DeepSeek Harness）支持**自定义插件索引**：把索引源地址加
     return haystack.indexOf(query) >= 0;
   }
 
+  // 只接受 http(s) 链接，避免 JSONL 里出现 javascript: 之类的协议被写进 href。
+  function isHttpUrl(value) {
+    return typeof value === 'string' && /^https?:\/\//i.test(value.trim());
+  }
+
   function el(tag, className, text) {
     var node = document.createElement(tag);
     if (className) node.className = className;
@@ -320,14 +325,14 @@ DSH（DeepSeek Harness）支持**自定义插件索引**：把索引源地址加
     }
 
     var links = el('div', 'dshp-links');
-    if (plugin.homepage) {
+    if (isHttpUrl(plugin.homepage)) {
       var home = el('a', '', '主页');
       home.href = plugin.homepage;
       home.target = '_blank';
       home.rel = 'noopener noreferrer';
       links.appendChild(home);
     }
-    if (plugin.repository && plugin.repository.url) {
+    if (plugin.repository && isHttpUrl(plugin.repository.url)) {
       var repo = el('a', '', '源码');
       repo.href = plugin.repository.url;
       repo.target = '_blank';
@@ -366,13 +371,15 @@ DSH（DeepSeek Harness）支持**自定义插件索引**：把索引源地址加
   }
 
   function copyText(text, button) {
-    function done() {
+    function flash(label) {
       var original = button.textContent;
-      button.textContent = '已复制';
+      button.textContent = label;
       window.setTimeout(function () { button.textContent = original; }, 1500);
     }
+    function done() { flash('已复制'); }
+    function fail() { flash('复制失败'); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, function () {});
+      navigator.clipboard.writeText(text).then(done, fail);
       return;
     }
     var area = document.createElement('textarea');
@@ -382,7 +389,7 @@ DSH（DeepSeek Harness）支持**自定义插件索引**：把索引源地址加
     area.style.opacity = '0';
     document.body.appendChild(area);
     area.select();
-    try { document.execCommand('copy'); done(); } catch (error) {}
+    try { document.execCommand('copy'); done(); } catch (error) { fail(); }
     document.body.removeChild(area);
   }
 

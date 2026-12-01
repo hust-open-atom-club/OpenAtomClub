@@ -269,7 +269,7 @@ function normalizePlugin(record, declared, seenNames) {
     complain(line, `插件 ${name} 的 metadata 必须是对象`)
   } else {
     if (rawMetadata.category !== undefined) {
-      if (typeof rawMetadata.category !== 'string' || !(rawMetadata.category in declared.categories)) {
+      if (typeof rawMetadata.category !== 'string' || !Object.hasOwn(declared.categories, rawMetadata.category)) {
         complain(line, `插件 ${name} 的 metadata.category 必须在索引头的 metadata.categories 里声明`)
       } else {
         metadata.category = rawMetadata.category
@@ -287,7 +287,7 @@ function normalizePlugin(record, declared, seenNames) {
         complain(line, `插件 ${name} 的 metadata.labels 必须是字符串数组`)
       } else {
         metadata.labels = rawMetadata.labels.filter((label) => {
-          if (!(label in declared.labels)) {
+          if (!Object.hasOwn(declared.labels, label)) {
             complain(line, `插件 ${name} 的 label ${label} 未在索引头声明`)
             return false
           }
@@ -300,7 +300,7 @@ function normalizePlugin(record, declared, seenNames) {
         complain(line, `插件 ${name} 的 metadata.sortKeys 必须是对象`)
       } else {
         for (const [key, sortValue] of Object.entries(rawMetadata.sortKeys)) {
-          if (!(key in declared.sortKeys)) {
+          if (!Object.hasOwn(declared.sortKeys, key)) {
             complain(line, `插件 ${name} 的排序键 ${key} 未在索引头声明`)
             continue
           }
