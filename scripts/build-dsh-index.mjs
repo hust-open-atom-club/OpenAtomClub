@@ -66,13 +66,19 @@ function compareSemver(a, b) {
   for (let i = 0; i < Math.max(left.length, right.length); i += 1) {
     if (left[i] === undefined) return -1
     if (right[i] === undefined) return 1
-    const ln = Number(left[i])
-    const rn = Number(right[i])
-    if (!Number.isNaN(ln) && !Number.isNaN(rn)) {
-      if (ln !== rn) return ln - rn
-      continue
+    const leftNumeric = /^\d+$/.test(left[i])
+    const rightNumeric = /^\d+$/.test(right[i])
+    if (leftNumeric && rightNumeric) {
+      const diff = Number(left[i]) - Number(right[i])
+      if (diff !== 0) return diff
+    } else if (leftNumeric) {
+      // 纯数字标识的优先级低于含字母的标识。
+      return -1
+    } else if (rightNumeric) {
+      return 1
+    } else if (left[i] !== right[i]) {
+      return left[i] < right[i] ? -1 : 1
     }
-    if (left[i] !== right[i]) return left[i] < right[i] ? -1 : 1
   }
   return 0
 }

@@ -210,16 +210,45 @@ DSH（DeepSeek Harness）支持**自定义插件索引**：把索引源地址加
     return text.zh || text.en || '';
   }
 
+  // 按 SemVer 规则比较：先数值段，再按优先级比较预发布标识，忽略 build metadata。
+  function parseVersion(value) {
+    var match = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/.exec(String(value));
+    if (!match) return null;
+    return {
+      major: Number(match[1]),
+      minor: Number(match[2]),
+      patch: Number(match[3]),
+      prerelease: match[4] ? match[4].split('.') : []
+    };
+  }
+
   function compareVersions(a, b) {
-    var pa = String(a).split('-')[0].split('.').map(Number);
-    var pb = String(b).split('-')[0].split('.').map(Number);
-    for (var i = 0; i < 3; i += 1) {
-      var diff = (pa[i] || 0) - (pb[i] || 0);
-      if (diff !== 0) return diff;
+    var pa = parseVersion(a);
+    var pb = parseVersion(b);
+    if (!pa || !pb) return String(a).localeCompare(String(b));
+    var diff = pa.major - pb.major || pa.minor - pb.minor || pa.patch - pb.patch;
+    if (diff !== 0) return diff;
+    if (pa.prerelease.length === 0 && pb.prerelease.length === 0) return 0;
+    if (pa.prerelease.length === 0) return 1;
+    if (pb.prerelease.length === 0) return -1;
+    var length = Math.max(pa.prerelease.length, pb.prerelease.length);
+    for (var i = 0; i < length; i += 1) {
+      var left = pa.prerelease[i];
+      var right = pb.prerelease[i];
+      if (left === undefined) return -1;
+      if (right === undefined) return 1;
+      var leftNumeric = /^\d+$/.test(left);
+      var rightNumeric = /^\d+$/.test(right);
+      if (leftNumeric && rightNumeric) {
+        if (Number(left) !== Number(right)) return Number(left) - Number(right);
+      } else if (leftNumeric) {
+        return -1;
+      } else if (rightNumeric) {
+        return 1;
+      } else if (left !== right) {
+        return left < right ? -1 : 1;
+      }
     }
-    var preA = String(a).indexOf('-') >= 0;
-    var preB = String(b).indexOf('-') >= 0;
-    if (preA !== preB) return preA ? -1 : 1;
     return 0;
   }
 
