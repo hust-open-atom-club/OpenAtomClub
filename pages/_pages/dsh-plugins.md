@@ -52,7 +52,7 @@ DSH（DeepSeek Harness）支持**自定义插件索引**：把索引源地址加
   <li>把两个文件一起提交，通过 PR 合并；CI 会检查 <code>index.json</code> 是否与 JSONL 一致。</li>
 </ol>
 
-<p>npm 上的新版本由每周一次的 workflow 自动检查并开 PR；Git 来源和多版本的插件仍按上面的步骤手动维护。</p>
+<p>npm 上的新版本由每天一次的 workflow 自动检查并开 PR；Git 来源和多版本的插件仍按上面的步骤手动维护。</p>
 
 <p>字段说明见 <a href="https://github.com/hust-open-atom-club/OpenAtomClub/blob/master/assets/dsh-plugins/README.md" target="_blank" rel="noopener noreferrer">assets/dsh-plugins/README.md</a>。</p>
 

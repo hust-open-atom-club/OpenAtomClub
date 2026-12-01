@@ -2,8 +2,8 @@ name: Refresh DSH plugin index
 
 on:
   schedule:
-    # 每周一 01:00 UTC（北京时间 09:00）检查 npm 上的新版本
-    - cron: "0 1 * * 1"
+    # 每天 01:00 UTC（北京时间 09:00）检查 npm 上的新版本
+    - cron: "0 1 * * *"
   workflow_dispatch:
 
 permissions:
@@ -62,7 +62,7 @@ jobs:
           git push origin "$branch"
 
           {
-            echo '每周自动检查 npm 上的新版本，刷新 `assets/dsh-plugins/plugins.jsonl` 并重新生成 `index.json`。'
+            echo '每天自动检查 npm 上的新版本，刷新 `assets/dsh-plugins/plugins.jsonl` 并重新生成 `index.json`。'
             echo
             echo '本次改动：'
             echo
