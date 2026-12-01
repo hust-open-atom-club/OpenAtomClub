@@ -176,6 +176,7 @@ exclude:
   - package-lock.json
   - Rakefile
   - README
+  - assets/dsh-plugins/README.md
   - tmp
   - /docs # ignore Minimal Mistakes /docs
   - /test # ignore Minimal Mistakes /test
