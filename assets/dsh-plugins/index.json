@@ -143,6 +143,44 @@
       ]
     },
     {
+      "name": "@hust-open-atom-club/dsh-plugin-ima-skills",
+      "title": {
+        "zh": "IMA 笔记与知识库",
+        "en": "IMA notes & knowledge base"
+      },
+      "description": {
+        "zh": "注册 IMA（ima.qq.com）官方技能：提供带凭据解析的 ima 工具，并在插件页提供保存、检查凭据的卡片。",
+        "en": "Registers the official IMA (ima.qq.com) skill: an `ima` tool with credential resolution, plus a plugin-page card for saving and checking the credentials."
+      },
+      "author": "HUST OpenAtom Club",
+      "homepage": "https://github.com/hust-open-atom-club/dsh-plugin-ima-skills#readme",
+      "repository": {
+        "url": "https://github.com/hust-open-atom-club/dsh-plugin-ima-skills"
+      },
+      "metadata": {
+        "keywords": [
+          "ima",
+          "notes",
+          "knowledge-base"
+        ],
+        "labels": [
+          "skill"
+        ],
+        "sortKeys": {},
+        "category": "club"
+      },
+      "versions": [
+        {
+          "version": "0.2.1",
+          "publishTimestamp": 1796140891,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {}
+        }
+      ]
+    },
+    {
       "name": "dsh-context",
       "title": {
         "zh": "上下文面板",
