@@ -15,13 +15,13 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { SEMVER, compareSemver } from './lib/semver.mjs'
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..')
 const sourcePath = join(repoRoot, 'assets/dsh-plugins/plugins.jsonl')
 const outputPath = join(repoRoot, 'assets/dsh-plugins/index.json')
 const checkOnly = process.argv.includes('--check')
 
-const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/
 const COMMIT = /^[0-9a-f]{40}$/
 
 const problems = []
@@ -49,38 +49,6 @@ function isHttpUrl(value, { allowHash = true } = {}) {
   if (url.search) return false
   if (!allowHash && url.hash) return false
   return true
-}
-
-function compareSemver(a, b) {
-  const pa = SEMVER.exec(a)
-  const pb = SEMVER.exec(b)
-  for (let i = 1; i <= 3; i += 1) {
-    const diff = Number(pa[i]) - Number(pb[i])
-    if (diff !== 0) return diff
-  }
-  if (!pa[4] && !pb[4]) return 0
-  if (!pa[4]) return 1
-  if (!pb[4]) return -1
-  const left = pa[4].split('.')
-  const right = pb[4].split('.')
-  for (let i = 0; i < Math.max(left.length, right.length); i += 1) {
-    if (left[i] === undefined) return -1
-    if (right[i] === undefined) return 1
-    const leftNumeric = /^\d+$/.test(left[i])
-    const rightNumeric = /^\d+$/.test(right[i])
-    if (leftNumeric && rightNumeric) {
-      const diff = Number(left[i]) - Number(right[i])
-      if (diff !== 0) return diff
-    } else if (leftNumeric) {
-      // 纯数字标识的优先级低于含字母的标识。
-      return -1
-    } else if (rightNumeric) {
-      return 1
-    } else if (left[i] !== right[i]) {
-      return left[i] < right[i] ? -1 : 1
-    }
-  }
-  return 0
 }
 
 function readRecords() {

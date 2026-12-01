@@ -1,0 +1,81 @@
+name: Refresh DSH plugin index
+
+on:
+  schedule:
+    # 每周一 01:00 UTC（北京时间 09:00）检查 npm 上的新版本
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: dsh-plugin-index-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    # 只在主仓库跑，fork 里的定时任务没有意义
+    if: github.repository == 'hust-open-atom-club/OpenAtomClub'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Refresh versions from npm
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/refresh-dsh-plugins.mjs | tee "$RUNNER_TEMP/refresh.log"
+          node scripts/build-dsh-index.mjs
+
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if git diff --quiet; then
+            echo "插件索引已是最新，无需开 PR"
+            exit 0
+          fi
+
+          open_prs=$(gh pr list --state open --search 'chore: 刷新 DSH 插件索引 in:title' --json number --jq 'length')
+          if [ "$open_prs" != "0" ]; then
+            echo "已有未合并的刷新 PR，本次跳过"
+            exit 0
+          fi
+
+          branch="chore/dsh-plugin-index-refresh-$(date -u +%Y%m%d-%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add assets/dsh-plugins/plugins.jsonl assets/dsh-plugins/index.json
+          git commit -m "chore: 刷新 DSH 插件索引版本"
+          git push origin "$branch"
+
+          {
+            echo '每周自动检查 npm 上的新版本，刷新 `assets/dsh-plugins/plugins.jsonl` 并重新生成 `index.json`。'
+            echo
+            echo '本次改动：'
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/refresh.log"
+            echo '```'
+            echo
+            echo '由 workflow `dsh-plugin-index-refresh` 自动创建，确认版本和来源无误即可合并。'
+            echo
+            echo '[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)'
+          } > "$RUNNER_TEMP/pr-body.md"
+
+          gh pr create --base master --head "$branch" --title "chore: 刷新 DSH 插件索引版本" --body-file "$RUNNER_TEMP/pr-body.md"
+
+          pr_number=$(gh pr list --head "$branch" --json number --jq '.[0].number')
+          gh pr comment "$pr_number" --body '@codex review'

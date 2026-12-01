@@ -60,6 +60,16 @@ https://hust.openatom.club/assets/dsh-plugins/index.json
 {"name":"@hust-open-atom-club/dsh-plugin-atomgit-cli","title":{"zh":"AtomGit CLI","en":"AtomGit CLI"},"description":{"zh":"在 DSH 里操作 AtomGit。","en":"Drive AtomGit from DSH."},"author":"HUST OpenAtom Club","homepage":"https://github.com/hust-open-atom-club/dsh-plugin-atomgit-cli#readme","repository":{"url":"https://github.com/hust-open-atom-club/dsh-plugin-atomgit-cli"},"metadata":{"category":"club","labels":["cli"],"keywords":["atomgit"]},"versions":[{"version":"0.1.2","publishTimestamp":1796043794,"source":{"type":"npm"}}]}
 ```
 
+## 自动刷新（每周）
+
+[`.github/workflows/dsh-plugin-index-refresh.yml`](../../.github/workflows/dsh-plugin-index-refresh.yml) 每周一 01:00 UTC（北京时间 09:00）自动运行，也可以在 Actions 页面手动触发：
+
+1. `node scripts/refresh-dsh-plugins.mjs` 比对 `dist-tags.latest`：只处理「恰好一个版本、来源是 npm」的插件，有新版就更新版本号、发布时间和 `engines.dsh`；条目自带 `source.registry` 时向该 registry 请求（需要认证的跳过），Git 来源或多版本的插件也跳过，仍按下面的步骤人工维护。
+2. `node scripts/build-dsh-index.mjs` 重新生成 `index.json`。
+3. 有改动就推分支并开 PR（标题 `chore: 刷新 DSH 插件索引版本`），PR 正文里列出本次更新了哪些插件。已经有一个未合并的刷新 PR 时不会再开新的。
+
+本地只想看会改什么，可以跑 `node scripts/refresh-dsh-plugins.mjs --dry-run`。脚本在任何一个包读取失败时不会写文件，直接以非 0 退出，避免出现半更新的清单。
+
 ## 怎么取版本信息
 
 ```sh
