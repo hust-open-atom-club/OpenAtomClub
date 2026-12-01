@@ -4,8 +4,10 @@
  *
  * 只处理「恰好一个版本、且来源是 npm」的插件：用 registry 的 dist-tags.latest
  * 比对，若更新则替换为最新版本，发布时间和 engines.dsh 一并跟随该版本。
- * 多个版本、Git 来源的插件保持人工维护，脚本只提示跳过。
- * 任一插件出错时整体不写文件并以 1 退出，避免出现半更新的清单。
+ * 条目自带 source.registry 时向该 registry 请求，不混用公共 npm 的元数据；
+ * 该 registry 要求认证（401/403）时跳过并提示，保持人工维护。
+ * 多个版本、Git 来源的插件同样跳过。
+ * 其他错误（404、5xx、网络）会整体不写文件并以 1 退出，避免出现半更新的清单。
  *
  * 用法：
  *   node scripts/refresh-dsh-plugins.mjs            改写 plugins.jsonl
@@ -23,7 +25,7 @@ const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..')
 const sourcePath = join(repoRoot, 'assets/dsh-plugins/plugins.jsonl')
 const dryRun = process.argv.includes('--dry-run')
 
-const REGISTRY = 'https://registry.npmjs.org/'
+const DEFAULT_REGISTRY = 'https://registry.npmjs.org/'
 const REQUEST_TIMEOUT_MS = 20000
 const MAX_ATTEMPTS = 3
 
@@ -31,6 +33,12 @@ const updates = []
 const unchanged = []
 const skipped = []
 const failures = []
+
+/** registry 可能带或不带结尾斜杠，统一拼成 `<registry>/<编码后的包名>`。 */
+function registryDocumentUrl(registry, name) {
+  const base = registry.endsWith('/') ? registry : registry + '/'
+  return base + encodeURIComponent(name)
+}
 
 async function fetchJson(url) {
   let lastError
@@ -40,11 +48,18 @@ async function fetchJson(url) {
         headers: { accept: 'application/json' },
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
       })
-      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      if (!response.ok) {
+        const error = new Error(`HTTP ${response.status}`)
+        error.status = response.status
+        // 4xx 重试没有意义（限流除外），5xx 和网络错误才重试。
+        error.retryable = response.status === 429 || response.status >= 500
+        throw error
+      }
       return await response.json()
     } catch (error) {
       lastError = error
-      if (attempt < MAX_ATTEMPTS) await new Promise((resolve) => setTimeout(resolve, attempt * 1000))
+      if (error.retryable === false || attempt === MAX_ATTEMPTS) break
+      await new Promise((resolve) => setTimeout(resolve, attempt * 1000))
     }
   }
   throw lastError
@@ -105,7 +120,7 @@ for (const [index, raw] of lines.entries()) {
   const name = record.name
   const versions = Array.isArray(record.versions) ? record.versions : []
   if (versions.length !== 1 || versions[0]?.source?.type !== 'npm') {
-    skipped.push(`${name}：不是单个 npm 版本`)
+    skipped.push(`${name}：${versions.length === 1 ? '来源不是 npm' : '有多个版本'}，保持人工维护`)
     output.push(raw)
     continue
   }
@@ -117,11 +132,17 @@ for (const [index, raw] of lines.entries()) {
     continue
   }
 
+  const registry = typeof current.source.registry === 'string' ? current.source.registry : DEFAULT_REGISTRY
   let doc
   try {
-    doc = await fetchJson(REGISTRY + encodeURIComponent(name))
+    doc = await fetchJson(registryDocumentUrl(registry, name))
   } catch (error) {
-    failures.push(`${name}：读取 npm registry 失败（${error.message}）`)
+    if (error.status === 401 || error.status === 403) {
+      skipped.push(`${name}：registry ${registry} 需要认证，保持人工维护`)
+      output.push(raw)
+      continue
+    }
+    failures.push(`${name}：读取 ${registry} 失败（${error.message}）`)
     output.push(raw)
     continue
   }
