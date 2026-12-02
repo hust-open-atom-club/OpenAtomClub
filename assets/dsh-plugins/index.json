@@ -213,12 +213,14 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1796203518,
+          "version": "0.1.1",
+          "publishTimestamp": 1796223410,
           "source": {
             "type": "npm"
           },
-          "engines": {}
+          "engines": {
+            "dsh": ">=0.2.0-0"
+          }
         }
       ]
     },
