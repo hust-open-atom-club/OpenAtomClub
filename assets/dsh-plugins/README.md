@@ -79,7 +79,7 @@ https://hust.openatom.club/assets/dsh-plugins/index.json
 | dsh-plugin-atomgit-cli | 包内 `icon.svg`（0.1.2） | MulanPSL-2.0 |
 | dsh-plugin-pwnhustcollege | 包内 `icon.svg`（0.1.0） | GPL-3.0-only |
 | dsh-plugin-ima-skills | 包内 `icon.svg`（0.2.1） | MIT |
-| dsh-plugin-pinned-sessions | 仓库 `icon.png`（commit 7e7f6c7，0.1.0 发布时还没带上） | MulanPSL-2.0 |
+| dsh-plugin-pinned-sessions | 仓库 `icon.svg`（commit 33f8046，0.1.0 发布时还没带上图标） | MulanPSL-2.0 |
 | dsh-context | 包内 `icon.svg`（0.90.0） | Apache-2.0 |
 | dsh-delete-session | 上游仓库没有图标，暂用字母占位 | — |
 | dsh-plugin-input-history | 上游仓库没有图标，暂用字母占位 | — |
