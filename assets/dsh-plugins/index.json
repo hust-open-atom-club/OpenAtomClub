@@ -181,6 +181,44 @@
       ]
     },
     {
+      "name": "@hust-open-atom-club/dsh-plugin-pinned-sessions",
+      "title": {
+        "zh": "置顶会话",
+        "en": "Pinned sessions"
+      },
+      "description": {
+        "zh": "把置顶会话做成侧边栏顶部的快捷区：会话仍留在原工作区，同时出现在工作区列表上方的「置顶」区块。",
+        "en": "Pinned sessions as a top-of-sidebar section: sessions stay in their workspace and also appear in a Pinned block above the workspace browser."
+      },
+      "author": "HUST OpenAtom Club",
+      "homepage": "https://github.com/hust-open-atom-club/dsh-plugin-pinned-sessions#readme",
+      "repository": {
+        "url": "https://github.com/hust-open-atom-club/dsh-plugin-pinned-sessions"
+      },
+      "metadata": {
+        "keywords": [
+          "sidebar",
+          "pinned-sessions"
+        ],
+        "labels": [
+          "ui",
+          "session"
+        ],
+        "sortKeys": {},
+        "category": "club"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796203518,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {}
+        }
+      ]
+    },
+    {
       "name": "dsh-context",
       "title": {
         "zh": "上下文面板",
