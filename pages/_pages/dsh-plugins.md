@@ -147,8 +147,9 @@ DSH（DeepSeek Harness）支持**自定义插件索引**：把索引源地址加
     box-shadow: 0 8px 24px rgba(13, 148, 136, 0.12);
   }
 
-  .dshp-card-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .dshp-card-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .dshp-card-head h3 { margin: 0; font-size: 1.05em; color: #1e293b; }
+  .dshp-icon { width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0; }
   .dshp-badge {
     padding: 2px 10px;
     border-radius: 999px;
@@ -281,6 +282,17 @@ DSH（DeepSeek Harness）支持**自定义插件索引**：把索引源地址加
     return typeof value === 'string' && /^https?:\/\//i.test(value.trim());
   }
 
+  // 图标可以是 https/data: 绝对地址，也可以相对 JSONL 所在目录。
+  function resolveIcon(value) {
+    if (typeof value !== 'string' || value.trim() === '') return '';
+    if (isHttpUrl(value) || /^data:/i.test(value)) return value;
+    try {
+      return new URL(value, new URL(root.getAttribute('data-src'), window.location.href)).href;
+    } catch (error) {
+      return '';
+    }
+  }
+
   function el(tag, className, text) {
     var node = document.createElement(tag);
     if (className) node.className = className;
@@ -291,6 +303,15 @@ DSH（DeepSeek Harness）支持**自定义插件索引**：把索引源地址加
   function makeCard(plugin) {
     var card = el('article', 'dshp-card');
     var head = el('div', 'dshp-card-head');
+    var iconSrc = resolveIcon(plugin.icon);
+    if (iconSrc) {
+      var icon = document.createElement('img');
+      icon.className = 'dshp-icon';
+      icon.alt = '';
+      icon.loading = 'lazy';
+      icon.src = iconSrc;
+      head.appendChild(icon);
+    }
     head.appendChild(el('h3', '', pick(plugin.title) || plugin.name));
     var metadata = plugin.metadata || {};
     var categories = header && header.metadata ? header.metadata.categories || {} : {};

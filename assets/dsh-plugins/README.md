@@ -70,6 +70,12 @@ https://hust.openatom.club/assets/dsh-plugins/index.json
 
 本地只想看会改什么，可以跑 `node scripts/refresh-dsh-plugins.mjs --dry-run`。脚本在任何一个包读取失败时不会写文件，直接以非 0 退出，避免出现半更新的清单。
 
+## 图标
+
+图标放在 `icons/` 下，条目里用相对路径引用（如 `"icon": "icons/atomgit-cli.svg"`），DSH 会相对索引 URL 解析成绝对地址；插件页面也按 JSONL 里的路径显示。
+
+目前用的是字母标记占位图（俱乐部插件青色、社区插件深灰）。要给某个插件换成它自己的 logo，把同名 SVG 文件替换掉即可，JSONL 不用改。内联 `data:` 图标和绝对 https 地址也支持。
+
 ## 怎么取版本信息
 
 ```sh

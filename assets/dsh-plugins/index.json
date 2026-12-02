@@ -74,6 +74,7 @@
         "zh": "在 DSH 里通过 ag-cli 操作 AtomGit 仓库、Issue、PR、Release 与 Actions，附带 AtomGit 技能和写操作审批闸门。",
         "en": "Drive AtomGit repositories, issues, PRs, releases and Actions from DSH through ag-cli, with an AtomGit skill and a write gate."
       },
+      "icon": "icons/atomgit-cli.svg",
       "author": "HUST OpenAtom Club",
       "homepage": "https://github.com/hust-open-atom-club/dsh-plugin-atomgit-cli#readme",
       "repository": {
@@ -111,6 +112,7 @@
         "zh": "注册 pwn.hust.college 技能：通过平台 API 启动已授权挑战、经 SSH 分析题目并提交 flag。",
         "en": "Registers the pwn.hust.college skill: start authorized challenges through the platform API, analyze them over SSH, and submit flags."
       },
+      "icon": "icons/pwnhustcollege.svg",
       "author": "HUST OpenAtom Club",
       "homepage": "https://github.com/hust-open-atom-club/dsh-plugin-pwnhustcollege#readme",
       "repository": {
@@ -152,6 +154,7 @@
         "zh": "注册 IMA（ima.qq.com）官方技能：提供带凭据解析的 ima 工具，并在插件页提供保存、检查凭据的卡片。",
         "en": "Registers the official IMA (ima.qq.com) skill: an `ima` tool with credential resolution, plus a plugin-page card for saving and checking the credentials."
       },
+      "icon": "icons/ima-skills.svg",
       "author": "HUST OpenAtom Club",
       "homepage": "https://github.com/hust-open-atom-club/dsh-plugin-ima-skills#readme",
       "repository": {
@@ -190,6 +193,7 @@
         "zh": "把置顶会话做成侧边栏顶部的快捷区：会话仍留在原工作区，同时出现在工作区列表上方的「置顶」区块。",
         "en": "Pinned sessions as a top-of-sidebar section: sessions stay in their workspace and also appear in a Pinned block above the workspace browser."
       },
+      "icon": "icons/pinned-sessions.svg",
       "author": "HUST OpenAtom Club",
       "homepage": "https://github.com/hust-open-atom-club/dsh-plugin-pinned-sessions#readme",
       "repository": {
@@ -228,6 +232,7 @@
         "zh": "看清上下文由什么组成、如何演变，提供上下文仪表盘和 context 命令。",
         "en": "Context insight and management, with a context dashboard and a context command."
       },
+      "icon": "icons/dsh-context.svg",
       "author": "bowenliang123",
       "homepage": "https://github.com/bowenliang123/dsh-context",
       "repository": {
@@ -268,6 +273,7 @@
         "zh": "在侧边栏会话菜单里删除会话：确认风险后把会话日志、工作区记账和实时状态移入回收站，可选隔离会话产生的文件。",
         "en": "Delete sessions from the sidebar after a risk-consent dialog: session log, workspace accounting and live state go to the trash."
       },
+      "icon": "icons/dsh-delete-session.svg",
       "author": "DDDMUC",
       "homepage": "https://github.com/DDDMUC/dsh-delete-session#readme",
       "repository": {
@@ -306,6 +312,7 @@
         "zh": "在输入框里用上下方向键翻看最近发送过的消息，跨会话持久保存。",
         "en": "Terminal-style prompt history: ArrowUp/ArrowDown recalls recent messages, persisted across sessions."
       },
+      "icon": "icons/dsh-plugin-input-history.svg",
       "author": "HuanLinOTO",
       "homepage": "https://github.com/HuanLinOTO/dsh-plugin-input-history",
       "repository": {
