@@ -1,4 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="@hust-open-atom-club/dsh-plugin-pinned-sessions">
-  <rect width="64" height="64" rx="14" fill="#0f766e"/>
-  <text x="32" y="42" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#f8fafc">S</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">DSH Pinned Sessions</title>
+  <rect width="512" height="512" fill="#161B32"/>
+  <path fill="#E6EBFF" d="M247 238 260 176 240 166C228 160 228 150 236 144c6-5 13-4 25 1l27-39c-9-9-14-18-9-25 7-11 28-8 49 3 18 10 29 24 23 34-4 8-14 10-26 7l-16 44c12 7 18 15 13 24-4 7-11 8-20 4l-18-9Z"/>
+  <rect x="103" y="237" width="306" height="90" rx="25" fill="#8799FF"/>
+  <rect x="145" y="271" width="222" height="19" rx="9.5" fill="#161B32"/>
+  <g fill="#ADBCFA">
+    <rect x="104" y="351" width="226" height="22" rx="11"/>
+    <rect x="104" y="398" width="157" height="22" rx="11"/>
+  </g>
 </svg>

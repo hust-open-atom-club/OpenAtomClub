@@ -1,4 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="@hust-open-atom-club/dsh-plugin-atomgit-cli">
-  <rect width="64" height="64" rx="14" fill="#0f766e"/>
-  <text x="32" y="42" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#f8fafc">A</text>
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="4" y="7" width="28" height="22" rx="5" fill="url(#atomgit_terminal)" />
+  <path d="M9.5 14.5L15 18.5L9.5 22.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M23 12.4C23.6 16 25.4 17.8 29 18.4C25.4 19 23.6 20.8 23 24.4C22.4 20.8 20.6 19 17 18.4C20.6 17.8 22.4 16 23 12.4Z" fill="#FFFFFF" />
+  <defs>
+    <linearGradient id="atomgit_terminal" x1="4" y1="7" x2="32" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E8566A" />
+      <stop offset="1" stop-color="#D82038" />
+    </linearGradient>
+  </defs>
 </svg>

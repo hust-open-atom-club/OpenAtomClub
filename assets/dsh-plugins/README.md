@@ -74,7 +74,17 @@ https://hust.openatom.club/assets/dsh-plugins/index.json
 
 图标放在 `icons/` 下，条目里用相对路径引用（如 `"icon": "icons/atomgit-cli.svg"`），DSH 会相对索引 URL 解析成绝对地址；插件页面也按 JSONL 里的路径显示。
 
-目前用的是字母标记占位图（俱乐部插件青色、社区插件深灰）。要给某个插件换成它自己的 logo，把同名 SVG 文件替换掉即可，JSONL 不用改。内联 `data:` 图标和绝对 https 地址也支持。
+| 插件 | 图标来源 | 许可 |
+|---|---|---|
+| dsh-plugin-atomgit-cli | 包内 `icon.svg`（0.1.2） | MulanPSL-2.0 |
+| dsh-plugin-pwnhustcollege | 包内 `icon.svg`（0.1.0） | GPL-3.0-only |
+| dsh-plugin-ima-skills | 包内 `icon.svg`（0.2.1） | MIT |
+| dsh-plugin-pinned-sessions | 仓库 `icon.svg`（commit 33f8046，0.1.0 发布时还没带上图标） | MulanPSL-2.0 |
+| dsh-context | 包内 `icon.svg`（0.90.0） | Apache-2.0 |
+| dsh-delete-session | 上游仓库没有图标，暂用字母占位 | — |
+| dsh-plugin-input-history | 上游仓库没有图标，暂用字母占位 | — |
+
+图标素材的版权归各自作者，这里随索引一起托管在 `hust.openatom.club`，避免依赖 jsDelivr / raw.githubusercontent 的连通性。上游更新图标时替换同名文件即可；内联 `data:` 图标和绝对 https 地址也支持。
 
 ## 怎么取版本信息
 
