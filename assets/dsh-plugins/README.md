@@ -62,7 +62,7 @@ https://hust.openatom.club/assets/dsh-plugins/index.json
 
 ## 自动刷新（每天）
 
-[`.github/workflows/dsh-plugin-index-refresh.yml`](../../.github/workflows/dsh-plugin-index-refresh.yml) 每天 01:00 UTC（北京时间 09:00）自动运行，也可以在 Actions 页面手动触发：
+[`.github/workflows/dsh-plugin-index-refresh.yml`](../../.github/workflows/dsh-plugin-index-refresh.yml) 每天 01:17 UTC（北京时间 09:17）自动运行（避开整点，减少 GitHub 定时任务排队延迟），也可以在 Actions 页面手动触发：
 
 1. `node scripts/refresh-dsh-plugins.mjs` 比对 `dist-tags.latest`：只处理「恰好一个版本、来源是 npm」的插件，有新版就更新版本号、发布时间和 `engines.dsh`；条目自带 `source.registry` 时向该 registry 请求（需要认证的跳过），Git 来源或多版本的插件也跳过，仍按下面的步骤人工维护。
 2. `node scripts/build-dsh-index.mjs` 重新生成 `index.json`。
