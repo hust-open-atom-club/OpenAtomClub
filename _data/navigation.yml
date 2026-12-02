@@ -8,7 +8,5 @@ main:
     url: /plugins/dsh/
   - title: '<i class="fas fa-server"></i> 镜像站'
     url: https://mirrors.hust.edu.cn
-  - title: '<i class="fas fa-globe"></i> 翻译团队'
-    url: https://hctt.openatom.club/
   - title: '<i class="fas fa-user-plus"></i> 加入我们'
     url: /wiki/joinus/
