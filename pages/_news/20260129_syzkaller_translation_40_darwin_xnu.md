@@ -17,9 +17,9 @@ header:
 
 如今，苹果主要通过 Mac App Store 分发 macOS 更新。但这只能获取最新版本。幸运的是，Munki 社区维护了一个脚本，允许我们从命令行下载指定版本的 macOS 构建。
 
-我们需要选择与目标内核版本相近的 macOS 构建。您可以在此页面查看苹果最新的源代码发布<sup>[1]</sup>。在撰写本文时，20G71 版本的 11.5 可用，并且与 11.5 的 xnu 源代码发布兼容。Munki 下载脚本仅能识别 macOS 版本和构建号，而无法识别 XNU 版本。有时您可能下载了匹配的 macOS 版本，但构建的内核仍无法启动。其中一个常见原因是内核与引导加载程序版本不匹配。获取正确的构建可能需要反复尝试。有时正确的构建可能已不可用。撰写本文时，可用的 11.5 构建 20G71 可与 11.5 的 xnu 源代码配合使用。
+我们需要选择与目标内核版本相近的 macOS 构建。您可以在[此页面查看苹果最新的源代码发布](https://opensource.apple.com/)。在撰写本文时，20G71 版本的 11.5 可用，并且与 11.5 的 xnu 源代码发布兼容。Munki 下载脚本仅能识别 macOS 版本和构建号，而无法识别 XNU 版本。有时您可能下载了匹配的 macOS 版本，但构建的内核仍无法启动。其中一个常见原因是内核与引导加载程序版本不匹配。获取正确的构建可能需要反复尝试。有时正确的构建可能已不可用。撰写本文时，可用的 11.5 构建 20G71 可与 11.5 的 xnu 源代码配合使用。
 
-在下面的说明中，我将假定您已在主机 macOS 上安装了 VMware Fusion 以创建虚拟机磁盘映像。选择 Fusion 的原因是它允许我们直接拖放下载的 macOS 安装器应用程序。如果您想使用 Qemu 等其他工具，请参考苹果官方创建可引导安装介质的方法<sup>[2]</sup>。在使用苹果方法生成可引导 ISO 时遇到问题的情况下，我通常会使用 Fusion 创建安装介质。
+在下面的说明中，我将假定您已在主机 macOS 上安装了 VMware Fusion 以创建虚拟机磁盘映像。选择 Fusion 的原因是它允许我们直接拖放下载的 macOS 安装器应用程序。如果您想使用 Qemu 等其他工具，请参考[苹果官方创建可引导安装介质的方法](https://support.apple.com/en-us/HT201372)。在使用苹果方法生成可引导 ISO 时遇到问题的情况下，我通常会使用 Fusion 创建安装介质。
 
 此外，以下说明要求您在虚拟机中禁用系统完整性保护（System Integrity Protection）和认证根（Authenticated Root）。我们需要禁用这些功能以运行稍后构建的自定义内核。这些功能的简要说明：
 
@@ -28,7 +28,7 @@ header:
 
 **快速操作指南：创建虚拟机镜像**
 
-- 克隆 Munkis 的 macadmin-script 仓库<sup>[3]</sup>
+- [克隆 Munkis 的 macadmin-script 仓库](https://github.com/munki/macadmin-scripts)
 - 运行 `installinstallmacos.py` 并选择与最新内核源代码匹配的版本
 - 挂载下载的 `Install_macOS_<版本>-<构建号>.dmg`
 - 打开 VMware Fusion 并通过文件菜单创建新虚拟机
@@ -53,17 +53,17 @@ header:
 
 您可能会疑惑为何不使用苹果内核开发套件（KDK）中的某个预编译内核。因为这些内核未启用 KSANCOV 功能标志。KSANCOV 是苹果提供的 API，允许用户空间请求内核追踪指定线程访问的内核代码，并将这些信息暴露给用户空间。Syzkaller 需要这些信息才能有效进行模糊测试。
 
-幸运的是，afrojer@<sup>[4]</sup> 定期在其博客更新从源代码构建 XNU 并在 macOS 上安装的指南。撰写本文时，他的指南落后三个次要版本。最新指南适用于 macOS 11.2<sup>[5]</sup>。本文将介绍一些必要的额外修改。
+幸运的是，[afrojer@](https://twitter.com/afrojer) 定期在其博客更新从源代码构建 XNU 并在 macOS 上安装的指南。撰写本文时，他的指南落后三个次要版本。[最新指南适用于 macOS 11.2](https://web.archive.org/web/20210524205524/https://kernelshaman.blogspot.com/2021/02/building-xnu-for-macos-112-intel-apple.html)。本文将介绍一些必要的额外修改。
 
 构建和测试适用于模糊测试的 XNU：
 
-- 从苹果 Xcode 版本存档（需 Apple ID 登录）<sup>[6]</sup>中下载较新的 Xcode 至虚拟机。本文使用 Xcode 12.5（12.5.1 和 13 beta 4 存在问题）
+- 从[苹果 Xcode 版本存档（需 Apple ID 登录）](https://developer.apple.com/download/all/?q=xcode)中下载较新的 Xcode 至虚拟机。本文使用 Xcode 12.5（12.5.1 和 13 beta 4 存在问题）
 - 解压 `Xcode_<版本>.xip`，此过程较耗时，建议喝杯咖啡 ⏳
 - 将解压的 Xcode 应用程序拖放至虚拟机的应用程序文件夹
 - 启动 Xcode，同意许可协议并在安装完成后退出
 - 在用户主目录创建并进入 `kernel` 目录
-- 下载 afrojer@ 的 Makefile：`curl https://jeremya.com/sw/Makefile.xnudeps > Makefile.xnudeps`（注意该文件未版本化，始终原地更新）本文撰写时的存档链接<sup>[7]</sup>
-- `make -f Makefile.xnudeps macos_version=11.5 xnudeps` 将获取构建 11.5 XNU 的依赖项。参考原始博客文章获取特定版本依赖项的详细信息<sup>[8]</sup>
+- 下载 afrojer@ 的 Makefile：`curl https://jeremya.com/sw/Makefile.xnudeps > Makefile.xnudeps`（注意该文件未版本化，始终原地更新）[本文撰写时的存档链接](https://web.archive.org/web/20210210224511/https://jeremya.com/sw/Makefile.xnudeps)
+- `make -f Makefile.xnudeps macos_version=11.5 xnudeps` 将获取构建 11.5 XNU 的依赖项。[参考原始博客文章获取特定版本依赖项的详细信息](https://kernelshaman.blogspot.com/2021/02/building-xnu-for-macos-112-intel-apple.html)
 - 进入 `~/kernel/xnu-<版本>/`
 - 手动或通过 `git am` 应用必要的 XNU 补丁<sup>[9]</sup>。使用 git 应用需要先初始化仓库并提交所有文件（建议操作以便跟踪后续修改）
 
@@ -92,7 +92,7 @@ mkdir -p ~/115/src/Users/user/kernel/ ~/115/objrsync -r mac:/Users/user/kernel/x
 
 为使 macOS 启动，我们首先使用 OVMF（基于 tianocore 的 Qemu UEFI）启动 Qemu。接着引导 OpenCore，后者将执行某些技巧使得链式加载苹果原生 AMD64 EFI 引导加载程序成为可能。它还会进行二进制内核补丁操作，以便在需要时加载 macOS 附带的 RELEASE 内核。
 
-OpenCore 具有较高可配置性，但我们不关心真实的硬件。本文使用此预构建版本，已配置为在 Qemu 中工作<sup>[10]</sup>。我们可以直接用该仓库镜像中的 EFI 分区覆盖虚拟机的 EFI 分区。
+OpenCore 具有较高可配置性，但我们不关心真实的硬件。[本文使用此预构建版本，已配置为在 Qemu 中工作](https://github.com/thenickdude/KVM-Opencore/releases)。我们可以直接用该仓库镜像中的 EFI 分区覆盖虚拟机的 EFI 分区。
 
 首先确定要覆盖的分区。在 macOS 虚拟机中（当前仍通过 Fusion 启动）执行以下命令，可见 EFI 分区位于 `/dev/disk0s1`：
 
@@ -100,7 +100,7 @@ OpenCore 具有较高可配置性，但我们不关心真实的硬件。本文�
 user@users-Mac ~ % diskutil list/dev/disk0 (internal, physical):   #:                       TYPE NAME                    SIZE       IDENTIFIER   0:      GUID_partition_scheme                        *69.8 GB    disk0   1:                        EFI EFI                     209.7 MB   disk0s1   2:                 Apple_APFS Container disk1         69.6 GB    disk0s2/dev/disk1 (synthesized):   #:                       TYPE NAME                    SIZE       IDENTIFIER   0:      APFS Container Scheme -                      +69.6 GB    disk1                                 Physical Store disk0s2   1:                APFS Volume macos - Data            43.2 GB    disk1s1   2:                APFS Volume Preboot                 385.6 MB   disk1s2   3:                APFS Volume Recovery                623.2 MB   disk1s3   4:                APFS Volume VM                      1.1 MB     disk1s4   5:                APFS Volume macos                   16.0 GB    disk1s5   6:              APFS Snapshot com.apple.bless.4099... 16.0 GB    disk1s5s1
 ```
 
-下载 OpenCore-v13.iso.gz<sup>[11]</sup> 并通过 `gzip -d OpenCore-v13.iso.gz` 解压。查看分区映射以确定镜像块大小及 EFI 分区偏移量和大小：
+下载 [OpenCore-v13.iso.gz](https://github.com/thenickdude/KVM-Opencore/releases/download/v13/OpenCore-v13.iso.gz) 并通过 `gzip -d OpenCore-v13.iso.gz` 解压。查看分区映射以确定镜像块大小及 EFI 分区偏移量和大小：
 
 ```
 user@users-Mac ~ % hdiutil pmap ./OpenCore-v13.isoMEDIA: ""; Size 150 MB [307200 x 512]; Max Transfer Blocks 2048SCHEME: 1 GPT, "GPT Partition Scheme" [16]SECTION: 1 Type:'MAP'; Size 150 MB [307200 x 512]; Offset 34 Blocks (307133 + 67) x 512ID Type                 Offset       Size         Name                      (1)-- -------------------- ------------ ------------ -------------------- -------- 1 EFI                            40       307120 disk image
@@ -122,7 +122,7 @@ index 8537ca8..a46de97 100755--- a/Users/user/mnt/EFI/OC/config.plist+++ b/Users
 
 macOS 启动时会通过读取系统管理控制器（SMC）的值验证是否运行在正版 Mac 上。我们需要获取该值并在后续 Qemu 启动时传递。获取方法：
 
-- 从此站点下载 smc\_read.c 源代码<sup>[12]</sup>
+- [从此站点下载 smc_read.c 源代码](https://web.archive.org/web/20200603015401/http://www.osxbook.com/book/bonus/chapter7/tpmdrmmyth/)
 - 编译：`gcc -Wall -o smc_read smc_read.c -framework IOKit`
 - 运行：`./smc_read`
 
@@ -130,10 +130,10 @@ macOS 启动时会通过读取系统管理控制器（SMC）的值验证是否�
 
 ## 通过 Qemu 启动 macOS
 
-- 在宿主机 macOS 上安装 Homebrew<sup>[13]</sup>
+- 在宿主机 macOS 上安装 [Homebrew](https://brew.sh/)
 - 在宿主机 macOS 上安装 `qemu`
 - 转换虚拟机磁盘为 qcow2 格式（宿主机的磁盘路径类似 `~/Virtual\ Machines.localized/macOS-11.5-20G71.vmwarevm/Virtual\ Disk.vmdk`）：`qemu-img convert -U ./Virtual\ Disk.vmdk -O qcow2 ~/115/mac_hdd.qcow`
-- 由于 Homebrew 未提供 OVMF，需从 Ubuntu 下载 \`ovmf\` 包<sup>[14]</sup>。解压：`ar -xv ./ovmf_2020.11-4_all.deb` 和 `tar -xvf ./data.tar.xz`，最后移动：`mv ./usr/share/OVMF /usr/local/share/OVMF`
+- 由于 Homebrew 未提供 OVMF，需[从 Ubuntu 下载 `ovmf` 包](https://packages.ubuntu.com/hirsute/ovmf)。解压：`ar -xv ./ovmf_2020.11-4_all.deb` 和 `tar -xvf ./data.tar.xz`，最后移动：`mv ./usr/share/OVMF /usr/local/share/OVMF`
 
 启动 Qemu（替换 `<YOUR_APPLE_SMC_HERE>` 和磁盘路径中的用户名）：
 
@@ -183,60 +183,6 @@ git clone https://github.com/google/syzkallercd syzkallermake HOSTOS=darwin HOST
 
 本文由 **HCTT 翻译团队** 原创翻译，**华中科技大学开放原子开源俱乐部** 荣誉推出。
 
-参考资料
-
-\[1\]
-
-此页面查看苹果最新的源代码发布: *[https://opensource.apple.com/](https://opensource.apple.com/)*
-
-\[2\]
-
-苹果官方创建可引导安装介质的方法: *[https://support.apple.com/en-us/HT201372](https://support.apple.com/en-us/HT201372)*
-
-\[3\]
-
-克隆 Munkis 的 macadmin-script 仓库: *[https://github.com/munki/macadmin-scripts](https://github.com/munki/macadmin-scripts)*
-
-\[4\]
-
-afrojer@: *[https://twitter.com/afrojer](https://twitter.com/afrojer)*
-
-\[5\]
-
-最新指南适用于 macOS 11.2: *[https://web.archive.org/web/20210524205524/https://kernelshaman.blogspot.com/2021/02/building-xnu-for-macos-112-intel-apple.html](https://web.archive.org/web/20210524205524/https://kernelshaman.blogspot.com/2021/02/building-xnu-for-macos-112-intel-apple.html)*
-
-\[6\]
-
-苹果 Xcode 版本存档（需 Apple ID 登录）: *[https://developer.apple.com/download/all/?q=xcode](https://developer.apple.com/download/all/?q=xcode)*
-
-\[7\]
-
-本文撰写时的存档链接: *[https://web.archive.org/web/20210210224511/https://jeremya.com/sw/Makefile.xnudeps](https://web.archive.org/web/20210210224511/https://jeremya.com/sw/Makefile.xnudeps)*
-
-\[8\]
-
-参考原始博客文章获取特定版本依赖项的详细信息: *[https://kernelshaman.blogspot.com/2021/02/building-xnu-for-macos-112-intel-apple.html](https://kernelshaman.blogspot.com/2021/02/building-xnu-for-macos-112-intel-apple.html)*
-
 \[9\]
 
 必要的 XNU 补丁: *0001-fuzzing.patch*
-
-\[10\]
-
-本文使用此预构建版本，已配置为在 Qemu 中工作: *[https://github.com/thenickdude/KVM-Opencore/releases](https://github.com/thenickdude/KVM-Opencore/releases)*
-
-\[11\]
-
-OpenCore-v13.iso.gz: *[https://github.com/thenickdude/KVM-Opencore/releases/download/v13/OpenCore-v13.iso.gz](https://github.com/thenickdude/KVM-Opencore/releases/download/v13/OpenCore-v13.iso.gz)*
-
-\[12\]
-
-从此站点下载 smc\_read.c 源代码: *[https://web.archive.org/web/20200603015401/http://www.osxbook.com/book/bonus/chapter7/tpmdrmmyth/](https://web.archive.org/web/20200603015401/http://www.osxbook.com/book/bonus/chapter7/tpmdrmmyth/)*
-
-\[13\]
-
-Homebrew: *[https://brew.sh/](https://brew.sh/)*
-
-\[14\]
-
-从 Ubuntu 下载 `ovmf` 包: *[https://packages.ubuntu.com/hirsute/ovmf](https://packages.ubuntu.com/hirsute/ovmf)*

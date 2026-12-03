@@ -9,7 +9,7 @@ header:
   overlay_filter: 0.25
 ---
 
-自从成为 Linux 内核 Reviewer 后，我发现经常有需求去提交内核补丁集，然而，补丁集可能存在问题需要修复，但并不是最后一个commit，即不符合 git commit --amend 的条件。我们以如下 commit 列表为例进行说明，如果commit 5e43fda6c7e3 的代码提交信息有问题需要修改，则需要使用交互式变基(interactive rebase<sup>[1]</sup>)来完成。
+自从成为 Linux 内核 Reviewer 后，我发现经常有需求去提交内核补丁集，然而，补丁集可能存在问题需要修复，但并不是最后一个commit，即不符合 git commit --amend 的条件。我们以如下 commit 列表为例进行说明，如果commit 5e43fda6c7e3 的代码提交信息有问题需要修改，则需要使用交互式变基([interactive rebase](https://juejin.cn/post/7038093620628422669))来完成。
 
 ```
 # 查看提交历史，找到要修改的提交之前的那个提交$ git log --onelinece5603d746e1 (HEAD -> update_process) docs/zh_CN: update the translation of process/5.Posting.rst5e43fda6c7e3 docs/zh_CN: update the translation of process/2.Process.rst6cc2550da7eb docs/zh_CN: update the translation of process/7.AdvancedTopics.rst1c3590dfdbf0 docs/zh_CN: update the translation of process/6.Followthrough.rsta9a9c7f57db1 docs/zh_CN: update the translation of process/1.Intro.rst
@@ -55,9 +55,3 @@ Git 自动会打开新的编辑器修改代码提交信息：
 ```
 git rebase --abort
 ```
-
-参考资料
-
-\[1\]
-
-interactive rebase: *[https://juejin.cn/post/7038093620628422669](https://juejin.cn/post/7038093620628422669)*

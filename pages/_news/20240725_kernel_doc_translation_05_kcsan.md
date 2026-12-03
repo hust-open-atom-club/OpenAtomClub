@@ -11,7 +11,7 @@ header:
 
 ## 内核并发检测器（KCSAN）
 
-内核并发检测器（KCSAN）是一个动态竞争检测器，依赖编译时插桩，并且使用基于观察点的采样方法来检测竞争。KCSAN 的主要目的是检测 数据竞争<sup>[1]</sup>。
+内核并发检测器（KCSAN）是一个动态竞争检测器，依赖编译时插桩，并且使用基于观察点的采样方法来检测竞争。KCSAN 的主要目的是检测 [数据竞争](https://hctt.hust.openatom.club/posts/kernel/dev-tools/kcsan#)。
 
 ## 使用
 
@@ -47,7 +47,7 @@ KCSAN 提供了一些其他配置选项来自定义行为（查阅 `lib/Kconfig.
 
 对于一些特定的访问，函数，编译单元或者整个子系统，可能需要禁用数据竞争检测。对于静态黑名单，有如下可用的参数：
 
-- KCSAN 支持使用 `data_race(expr)` 注解，这个注解告诉 KCSAN 任何由访问 `expr` 所引起的数据竞争都应该被忽略，其产生的行为后果被认为是安全的。请查阅 "Marking Shared-Memory Accesses" in the LKMM<sup>[2]</sup> 获得更多信息。
+- KCSAN 支持使用 `data_race(expr)` 注解，这个注解告诉 KCSAN 任何由访问 `expr` 所引起的数据竞争都应该被忽略，其产生的行为后果被认为是安全的。请查阅 ["Marking Shared-Memory Accesses" in the LKMM](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/tools/memory-model/Documentation/access-marking.txt) 获得更多信息。
 - 与 `data_race(...)` 相似，可以使用类型限定符 `__data_racy` 来标记一个变量，所有访问该变量而导致的数据竞争都是故意为之且应该被 KCSAN 忽略:
 
     ```
@@ -59,7 +59,7 @@ KCSAN 提供了一些其他配置选项来自定义行为（查阅 `lib/Kconfig.
     __no_kcsanvoid foo(void) {    ...
     ```
 
-    为了动态限制生成报告的函数，查阅 Debug文件系统接口<sup>[3]</sup> 黑名单/白名单特性。
+    为了动态限制生成报告的函数，查阅 [Debug文件系统接口](https://hctt.hust.openatom.club/posts/kernel/dev-tools/kcsan/#debug-) 黑名单/白名单特性。
 - 为特定的编译单元禁用数据竞争检测，将下列参数加入到 `Makefile` 中:
 
     ```
@@ -100,7 +100,7 @@ KCSAN 提供了一些其他配置选项来自定义行为（查阅 `lib/Kconfig.
 
 ## 数据竞争
 
-在一次执行中，如果两个内存访问存在*冲突*，在不同的线程中并发执行，并且至少 有一个访问是 *简单访问*，则它们就形成了 *数据竞争*。如果它们访问了同一个内存地址并且至少有一个是写操作，则称它们存在*冲突*。有关更详细的讨论和定义，见 "Plain Accesses and Data Races" in the LKMM<sup>[4]</sup>。
+在一次执行中，如果两个内存访问存在*冲突*，在不同的线程中并发执行，并且至少 有一个访问是 *简单访问*，则它们就形成了 *数据竞争*。如果它们访问了同一个内存地址并且至少有一个是写操作，则称它们存在*冲突*。有关更详细的讨论和定义，见 ["Plain Accesses and Data Races" in the LKMM](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/tools/memory-model/Documentation/explanation.txt#n1922)。
 
 ### 与 Linux 内核内存一致性模型（LKMM）的关系
 
@@ -120,7 +120,7 @@ KCSAN 可以识别 *被标记的原子操作* （ `READ_ONCE`, `WRITE_ONCE` , `a
 
 KCSAN 需要观测两个并发访问。特别重要的是，我们想要（a）增加观测到竞争的机会（尤其是很少发生的竞争），以及（b）能够实际观测到这些竞争。我们可以通过（a）注入不同的延迟，以及（b）使用地址观测点（或断点）来实现。
 
-如果我们在设置了地址观察点的情况下故意延迟一个内存访问，然后观察到观察点被触发，那么两个对同一地址的访问就发生了竞争。使用硬件观察点，这是 DataCollider<sup>[5]</sup> 中采用的方法。与 DataCollider 不同，KCSAN 不使用硬件观察点，而是依赖于编译器插装和“软观测点”。
+如果我们在设置了地址观察点的情况下故意延迟一个内存访问，然后观察到观察点被触发，那么两个对同一地址的访问就发生了竞争。使用硬件观察点，这是 [DataCollider](http://usenix.org/legacy/events/osdi10/tech/full_papers/Erickson.pdf) 中采用的方法。与 DataCollider 不同，KCSAN 不使用硬件观察点，而是依赖于编译器插装和“软观测点”。
 
 在 KCSAN 中，观察点是通过一种高效的编码实现的，该编码将访问类型、大小和地址存储在一个长整型变量中；使用“软观察点”的好处是具有可移植性和更大的灵活性。然后，KCSAN 依赖于编译器对普通访问的插桩。对于每个插桩的普通访问：
 
@@ -163,7 +163,7 @@ int x, flag;void T1(void){    x = 1;                  // data race!    WRITE_ONC
 
 ## 考虑的替代方案
 
-一个内核数据竞争检测的替代方法是 Kernel Thread Sanitizer(KTSAN)<sup>[6]</sup>。KTSAN 是一个基于先行发型（happens-before）关系的数据竞争检测器，它显式地建立内存操作之间的先后发生顺序，这可以用来确定数据竞争<sup>[7]</sup>章节中定义的数据竞争问题。
+一个内核数据竞争检测的替代方法是 [Kernel Thread Sanitizer(KTSAN)](https://github.com/google/ktsan/wiki)。KTSAN 是一个基于先行发型（happens-before）关系的数据竞争检测器，它显式地建立内存操作之间的先后发生顺序，这可以用来确定[数据竞争](https://hctt.hust.openatom.club/posts/kernel/dev-tools/kcsan/#)章节中定义的数据竞争问题。
 
 为了建立正确的先行发生关系，KTSAN 必须了解 LKMM 的所有排序规则和同步原语。不幸的是，任何遗漏都会导致大量的假阳性，这在包含众多自定义同步机制的内核上下文中特别有害。为了跟踪前因后果关系，KTSAN 的实现需要为每个内存位置提供元数据（影子内存），这意味着每页内存对应 4 页影子内存，在大型系统上可能会带来数十 GiB 的开销。
 
@@ -174,33 +174,3 @@ int x, flag;void T1(void){    x = 1;                  // data race!    WRITE_ONC
 选题：tttturtle-russ 译者：tttturtle-russ 校对：mudongliang
 
 本文由 **HCTT 翻译团队** 原创翻译，**华中科技大学开放原子开源俱乐部** 荣誉推出。
-
-### 参考资料
-
-\[1\]
-
-数据竞争: *[https://hctt.hust.openatom.club/posts/kernel/dev-tools/kcsan#](https://hctt.hust.openatom.club/posts/kernel/dev-tools/kcsan#)数据竞争*
-
-\[2\]
-
-"Marking Shared-Memory Accesses" in the LKMM: *[https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/tools/memory-model/Documentation/access-marking.txt](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/tools/memory-model/Documentation/access-marking.txt)*
-
-\[3\]
-
-Debug文件系统接口: *[https://hctt.hust.openatom.club/posts/kernel/dev-tools/kcsan/#debug-](https://hctt.hust.openatom.club/posts/kernel/dev-tools/kcsan/#debug-)文件系统接口*
-
-\[4\]
-
-"Plain Accesses and Data Races" in the LKMM: *[https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/tools/memory-model/Documentation/explanation.txt#n1922](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/tools/memory-model/Documentation/explanation.txt#n1922)*
-
-\[5\]
-
-DataCollider: *[http://usenix.org/legacy/events/osdi10/tech/full\_papers/Erickson.pdf](http://usenix.org/legacy/events/osdi10/tech/full_papers/Erickson.pdf)*
-
-\[6\]
-
-Kernel Thread Sanitizer(KTSAN): *[https://github.com/google/ktsan/wiki](https://github.com/google/ktsan/wiki)*
-
-\[7\]
-
-数据竞争: *[https://hctt.hust.openatom.club/posts/kernel/dev-tools/kcsan/#](https://hctt.hust.openatom.club/posts/kernel/dev-tools/kcsan/#)数据竞争*

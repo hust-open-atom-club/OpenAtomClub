@@ -13,11 +13,11 @@ header:
 
 ## GCC
 
-获取最新的 `arm-linux-gnueabihf-gcc` 工具。最新的 Debian 发行版中提供的版本为 7.2.0，这对于本文的工作来说已经足够。你也可以点击这里<sup>[1]</sup>来下载Linaro编译器。
+获取最新的 `arm-linux-gnueabihf-gcc` 工具。最新的 Debian 发行版中提供的版本为 7.2.0，这对于本文的工作来说已经足够。你也可以点击[这里](https://www.linaro.org/downloads)来下载Linaro编译器。
 
 ## 内核
 
-以下指令已在 `v4.16.1` 上进行测试。请首先检查补丁"arm: port KCOV to arm"<sup>[2]</sup>是否已经应用或回溯过，随后使用如下命令创建内核配置：
+以下指令已在 `v4.16.1` 上进行测试。请首先检查补丁"[arm: port KCOV to arm](https://groups.google.com/d/msg/syzkaller/zLThPHplyIc/9ncfpRvVCAAJ)"是否已经应用或回溯过，随后使用如下命令创建内核配置：
 
 ```
 make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- vexpress_defconfig
@@ -29,7 +29,7 @@ make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- vexpress_defconfig
 CONFIG_KCOV=yCONFIG_DEBUG_INFO=yCONFIG_DEVTMPFS_MOUNT=yCONFIG_NAMESPACES=yCONFIG_USER_NS=yCONFIG_UTS_NS=yCONFIG_IPC_NS=yCONFIG_PID_NS=yCONFIG_NET_NS=y
 ```
 
-也可以查看一些通用的内核配置建议<sup>[3]</sup>。
+也可以查看一些通用的内核配置[建议](https://github.com/google/syzkaller/blob/master/docs/linux/kernel_configs.md)。
 
 随后使用以下命令构建内核：
 
@@ -39,7 +39,7 @@ make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi-
 
 ## 映像
 
-我们使用 buildroot 来创建磁盘映像。你可以点击此处<sup>[4]</sup>来获取 buildroot。以下指令已在 buildroot `c665c7c9cd6646b135cdd9aa7036809f7771ab80` 上进行测试。首先运行：
+我们使用 buildroot 来创建磁盘映像。你可以点击[此处](https://buildroot.uclibc.org/download.html)来获取 buildroot。以下指令已在 buildroot `c665c7c9cd6646b135cdd9aa7036809f7771ab80` 上进行测试。首先运行：
 
 ```
 make qemu_arm_vexpress_defconfigmake menuconfig
@@ -91,7 +91,7 @@ ssh 命令应该能够成功登录。
 
 ## syzkaller
 
-按照这里<sup>[5]</sup>描述的步骤构建 syzkaller，将目标架构设置为 `arm` ：
+按照[这里](https://github.com/google/syzkaller/blob/master/docs/linux/setup.md#go-and-syzkaller)描述的步骤构建 syzkaller，将目标架构设置为 `arm` ：
 
 ```
 make TARGETOS=linux TARGETARCH=arm
@@ -114,25 +114,3 @@ make TARGETOS=linux TARGETARCH=arm
 选题： jxlpzqc 译者： apowerfulmei 校对： QGrain
 
 本文由 **HCTT 翻译团队** 原创翻译，**华中科技大学开放原子开源俱乐部**荣誉推出。
-
-### 参考资料
-
-\[1\]
-
-*[https://www.linaro.org/downloads](https://www.linaro.org/downloads)*
-
-\[2\]
-
-补丁: *[https://groups.google.com/d/msg/syzkaller/zLThPHplyIc/9ncfpRvVCAAJ](https://groups.google.com/d/msg/syzkaller/zLThPHplyIc/9ncfpRvVCAAJ)*
-
-\[3\]
-
-建议: *[https://github.com/google/syzkaller/blob/master/docs/linux/kernel\_configs.md](https://github.com/google/syzkaller/blob/master/docs/linux/kernel_configs.md)*
-
-\[4\]
-
-*[https://buildroot.uclibc.org/download.html](https://buildroot.uclibc.org/download.html)*
-
-\[5\]
-
-*[https://github.com/google/syzkaller/blob/master/docs/linux/setup.md#go-and-syzkaller](https://github.com/google/syzkaller/blob/master/docs/linux/setup.md#go-and-syzkaller)*

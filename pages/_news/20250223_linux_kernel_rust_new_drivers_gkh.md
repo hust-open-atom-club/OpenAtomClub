@@ -9,7 +9,7 @@ header:
   overlay_filter: 0.25
 ---
 
-Linux内核社区关于是否引入Rust语言的讨论仍在继续。尽管部分内核维护者持反对意见，但Linux创始人Linus Torvalds已明确表示，他将支持在内核中引入Rust代码。而Linux内核的二把手Greg Kroah-Hartman更是Rust语言的坚定支持者。他在最新的Linux内核邮件列表（LKML）<sup>[1]</sup>中详细阐述了Rust语言的优势，并呼吁新的内核代码和驱动程序应优先使用Rust而非C语言。
+Linux内核社区关于是否引入Rust语言的讨论仍在继续。尽管部分内核维护者持反对意见，但Linux创始人Linus Torvalds已明确表示，他将支持在内核中引入Rust代码。而Linux内核的二把手Greg Kroah-Hartman更是Rust语言的坚定支持者。他在最新的Linux内核邮件列表([LKML](https://www.phoronix.com/news/Greg-KH-On-New-Rust-Code))中详细阐述了Rust语言的优势，并呼吁新的内核代码和驱动程序应优先使用Rust而非C语言。
 
 Greg指出，内核中大多数漏洞（数量而非严重性）都源于C语言中那些“愚蠢的小边缘情况”，而这些情况在Rust中根本不存在。例如，简单的内存覆盖、错误路径清理、忘记检查错误值以及释放后使用错误等。他认为，引入Rust可以消除这些问题，让开发者和维护者有更多时间专注于真正的漏洞（如逻辑问题和竞态条件）。
 
@@ -19,7 +19,7 @@ Greg还提到，尽管Rust并非万能，但它确实在很多方面提供了帮
 
 最后，他呼吁社区保持开放心态，拥抱新技术，以确保Linux在未来20年乃至更长时间内的持续成功。
 
-以下是Greg Kroah-Hartman的原文翻译<sup>[2]</sup>：
+以下是Greg Kroah-Hartman的[原文翻译](https://zhuanlan.zhihu.com/p/25038539264?utm_campaign=shareopn&utm_medium=social&utm_psn=1876023206046994432&utm_source=wechat_session)：
 
 “作为过去 15 年以上几乎看到每一个内核错误修复和安全问题的人（希望它们都最终进入了稳定树，我们有时会错过一些，因为维护者/开发者忘记将它们标记为错误修复），并且看到每一个内核的CVE发布的人，我想我可以在这个话题上发表意见。
 
@@ -53,13 +53,3 @@ Greg K-H”
 
 - **洛佳**：我认为Rust并非是开发系统软件的唯一选择，但其完善的语法规范、丰富的生态和内存安全约束，是越来越多内核等系统软件开始使用Rust的契机，这一点在研究项目和从零开发的新的工业内核中尤为显著。
 - plucky：以前写C时，指针越界、内存泄漏让我 debug 到怀疑人生，而 Rust 的编译器像「严格但靠谱的队友」，逼我一开始就写出安全的代码。Greg 说 Rust 能消灭那些 C 的 “愚蠢小错误”，我深有同感 —— 毕竟谁没被 use-after-free 坑过呢！虽然内核混用两种语言听起来像在代码里搞「双语教学」，但大佬们敢啃这块硬骨头，说明 Rust 的价值够硬核。反正我站 Rust，毕竟未来写 OS 和驱动时能少掉几根头发，还能理直气壮地说：“看，我和 Linux 内核用同款语言！” （手动狗头）
-
-### 参考资料
-
-\[1\]
-
-**完整 LKML 帖子**: *[https://www.phoronix.com/news/Greg-KH-On-New-Rust-Code](https://www.phoronix.com/news/Greg-KH-On-New-Rust-Code),*
-
-\[2\]
-
-**Greg Kroah-Hartman 提出了用 Rust 编写新 Linux 内核驱动程序的有力理由**: *[https://zhuanlan.zhihu.com/p/25038539264?utm\_campaign=shareopn&utm\_medium=social&utm\_psn=1876023206046994432&utm\_source=wechat\_session](https://zhuanlan.zhihu.com/p/25038539264?utm_campaign=shareopn&utm_medium=social&utm_psn=1876023206046994432&utm_source=wechat_session),*

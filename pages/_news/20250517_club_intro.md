@@ -9,7 +9,6 @@ overlay_filter: 0.25
 ---
 
 
-
 ## 俱乐部成立初衷
 华科开放原子开源俱乐部是一个致力于促进开源文化发展、贡献优秀开源软件的活跃社区。我们坚信开源文化的重要性，相信共同的开源目标将会使我们变得更加强大和有影响力。因此，我们积极投入人力物力开展开源操作系统社区贡献，引导学校老师学生参与开源活动，向开源社区做出自己的贡献。
 
@@ -25,19 +24,15 @@ overlay_filter: 0.25
 
 ![image](/assets/images/20250908/640.jpg)
 
-
 ## 组织架构与运作模式
 
 俱乐部组织架构如下：
 
 ![image](/assets/images/20250908/641.jpg)
 
-
 目前俱乐部的日常工作主要由四个部门负责：宣传部、编辑部、技术部，以及综合办公室。下面对各部门进行简要介绍。
 
-
 首先是宣传部和编辑部。这两个部门主要负责对俱乐部的活动进行宣传和撰写活动推文等。
-
 
 然后是作为我们俱乐部中坚力量的技术部。其下又细分为七个SIG组，分别负责镜像站运维、RUSTSBI、Dojo、Linux内核、RT-thread、HCTT和OpenHarmony。以下是各小组主要负责的工作内容和目标：
 
@@ -55,60 +50,51 @@ overlay_filter: 0.25
 
 **OpenHarmony SIG 组：**致力于学习和发展OpenHarmony开源操作系统，通过技术交流、项目合作和社区活动，合力推动开源生态发展，探索技术前沿。
 
-
 综合办公室的成员都是我们学院的老师，负责俱乐部日常活动的指导工作，和俱乐部的财务管理工作。
 
 ## 明星项目和特色活动
 
-💻HUST Mirror[1]
+[💻HUST Mirror](https://github.com/hust-open-atom-club/hust-mirrors)
 
 华中科技大学开源镜像站
 
 ![image](/assets/images/20250908/mxxm1.jpg)
 
-
-Mirror CLI[2]
-
+[Mirror CLI](https://github.com/hust-open-atom-club/hustmirror-cli)
 
 一键换源的命令行工具：支持 Ubuntu，Debian，Deepin，PyPI 等多个发行版及工具
 
 ![image](/assets/images/20250908/mxxm2.jpg)
 
-RustSBI[3]
+[RustSBI](https://github.com/hust-open-atom-club/rustsbi)
 
 针对国产RISC-V架构的安全引导程序项目
 
 ![image](/assets/images/20250908/mxxm3.jpg)
 
-
-Linux内核揭密[4]
+[Linux内核揭密](https://github.com/hust-open-atom-club/linux-insides-zh/)
 
 分享对 Linux 内核机理的一些浅见，帮助读者理解 Linux 内核机理和其他底层内容。
 
 ![image](/assets/images/20250908/mxxm4.jpg)
 
-HCTT翻译团队[5]
+[HCTT翻译团队](https://github.com/hust-open-atom-club/TranslateProject)
 
 HCTT(HUST openatom Club Translation Team) 是“华科开放原子开源俱乐部”的翻译团队
 
 ![image](/assets/images/20250908/mxxm5.jpg)
 
-
-pwn.hust.college教育实践平台[6]
+[pwn.hust.college教育实践平台](https://github.com/hust-open-atom-club/dojo/)
 
 一个基于神奇宝贝动画设计的趣味教育平台，供学生团体学习和动手实践网络空间安全安全的核心概念。
 
 ![image](/assets/images/20250908/mxxm6.jpg)
 
-
-Linux内核贡献高校排行榜[7]
+[Linux内核贡献高校排行榜](https://github.com/hust-open-atom-club/linux-edu-rank/)
 
 利用高校域名对 Linux 内核开源贡献进行排行，鼓励大家积极向 Linux 内核开展开源贡献。
 
 ![image](/assets/images/20250908/mxxm7.jpg)
-
-
-
 
 ## 特色活动
 
@@ -122,7 +108,6 @@ Linux内核贡献高校排行榜[7]
 
 ![image](/assets/images/20250908/kygfxl3.jpg)
 
-
 ### 开源操作系统训练营系列
 
 我们俱乐部和联合清华大学共同发起了2024年秋冬季开源操作系统武汉地区的线下训练营活动，重点聚焦于操作系统内核开发，为了激发同学们对Rust编程语言和操作系统知识的学习热情，俱乐部精心策划了一系列（共八期）线上宣讲会，与线下学习活动同步举行。（[开源操作系统训练营](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3790590134685319175#wechat_redirect)）
@@ -132,8 +117,6 @@ Linux内核贡献高校排行榜[7]
 ![image](/assets/images/20250908/kyczxtxlyxl2.jpg)
 
 ![image](/assets/images/20250908/kyczxtxlyxl3.jpg)
-
-
 
 ### WHLUG线下沙龙系列
 
@@ -153,13 +136,11 @@ Linux内核贡献高校排行榜[7]
 
 ![image](/assets/images/20250908/jchd1.jpg)
 
-
 #### ***2024 CCF中国开源大会可信开源生态分论坛***
 
 承办 CCF中国开源大会可信开源生态分论坛，组织开展关于可信开源生态建设问题的讨论，聚焦开源软件安全漏洞治理、软件供应链安全风险和开源社区治理三大挑战。（[可信开源生态分论坛承办](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247485554&idx=1&sn=8af60eeff57c786de5bf86824f2c5f9d&token=1136141739&lang=zh_CN&scene=21#wechat_redirect)）
 
 ![image](/assets/images/20250908/jchd2.jpg)
-
 
 #### ***2024开放原子开发者大会高校开源开发者培养分论坛***
 
@@ -169,32 +150,10 @@ Linux内核贡献高校排行榜[7]
 
 ### 俱乐部官方账号
 
-bilibili账号：华科开放原子俱乐部[8]
+bilibili账号：[华科开放原子俱乐部](https://space.bilibili.com/3537107102468877?spm_id_from=333.337.0.0)
 
 ![image](/assets/images/20250908/bilibiliaccount.jpg)
-
 
 微信公众号：开源内核安全修炼
 
 [阅读原文](https://wj.qq.com/s2/14595910/5gvp/)
-
-
-
-### 参考资料
-
-[1] 💻HUST Mirror: https://github.com/hust-open-atom-club/hust-mirrors
-
-[2] Mirror CLI: https://github.com/hust-open-atom-club/hustmirror-cli
-
-[3] RustSBI: https://github.com/hust-open-atom-club/rustsbi
-
-[4] Linux内核揭密: https://github.com/hust-open-atom-club/linux-insides-zh/
-
-[5] HCTT翻译团队: https://github.com/hust-open-atom-club/TranslateProject
-
-[6] pwn.hust.college教育实践平台: https://github.com/hust-open-atom-club/dojo/
-
-[7] Linux内核贡献高校排行榜: https://github.com/hust-open-atom-club/linux-edu-rank/
-
-[8] 华科开放原子俱乐部: https://space.bilibili.com/3537107102468877?spm_id_from=333.337.0.0
-

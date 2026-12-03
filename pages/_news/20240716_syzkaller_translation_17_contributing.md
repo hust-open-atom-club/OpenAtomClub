@@ -11,21 +11,21 @@ header:
 
 ## 如何为 syzkaller 项目做贡献
 
-如果你想为本项目做出贡献，请按照下面的指南<sup>[1]</sup>提交拉取请求。
+如果你想为本项目做出贡献，请按照下面的[指南](https://github.com/google/syzkaller/tree/master/docs/)提交拉取请求。
 
-如果这是你第一次向 syzkaller 提交拉取请求，你需要签署 Google CLA<sup>[2]</sup>， 并在第一次提交时将自己添加到 AUTHORS<sup>[3]</sup>/CONTRIBUTORS<sup>[4]</sup> 文件中。
+如果这是你第一次向 syzkaller 提交拉取请求，你需要[签署 Google CLA](https://cla.developers.google.com/)， 并在第一次提交时将自己添加到 [AUTHORS](https://github.com/google/syzkaller/tree/master/AUTHORS)/[CONTRIBUTORS](https://github.com/google/syzkaller/tree/master/CONTRIBUTORS) 文件中。
 
 ## 工作内容
 
 扩展/改进 系统调用描述<sup>[5]</sup> 一直是个好主意。
 
-错误跟踪器<sup>[6]</sup> 中未分配的议题是值得去做的，但其中有些议题可能比较复杂。
+[错误跟踪器](https://github.com/google/syzkaller/issues) 中未分配的议题是值得去做的，但其中有些议题可能比较复杂。
 
-要贡献代码或系统调用描述，你至少需要能够构建并运行 syzkaller，请参阅此处<sup>[7]</sup>的说明。
+要贡献代码或系统调用描述，你至少需要能够构建并运行 syzkaller，请参阅[此处](https://github.com/google/syzkaller/tree/master/docs/setup.md)的说明。
 
 ## 指南
 
-如果您想做一些并不微小的事情，请先在 syzkaller@googlegroups.com<sup>[8]</sup> 邮件列表上简要描述，以便在高层面的方法/设计上达成一致，且避免贡献者之间的重复工作。
+如果您想做一些并不微小的事情，请先在 [syzkaller@googlegroups.com](https://groups.google.com/forum/#!forum/syzkaller) 邮件列表上简要描述，以便在高层面的方法/设计上达成一致，且避免贡献者之间的重复工作。
 
 将大改动拆分成逻辑上连贯的小提交。小的提交更容易、更快地进行审核和迭代。
 
@@ -45,7 +45,7 @@ header:
 dir/path: 单行描述<空行>扩展的多行描述，包括您要解决的问题以及如何解决问题。
 ```
 
-`dir/path` 是本次提交更改的主目录的相对路径（参见 提交历史<sup>[9]</sup> 中的示例）。如果多个软件包/目录发生重大改动，则允许使用以下格式：
+`dir/path` 是本次提交更改的主目录的相对路径（参见 [提交历史](https://github.com/google/syzkaller/commits/master) 中的示例）。如果多个软件包/目录发生重大改动，则允许使用以下格式：
 
 ```
 dir1/path1, dir2/path2: 单行描述
@@ -79,7 +79,7 @@ all: 单行描述
 
 ### 如何在 Github 上创建一个拉取请求
 
-- 首先，您需要一个自己的 syzkaller 复刻 git 仓库。导航到 github.com/google/syzkaller<sup>[10]</sup>，然后点击页面右上角的 "Fork" 按钮。这将创建 `https://github.com/YOUR_GITHUB_USERNAME/syzkaller` 仓库。
+- 首先，您需要一个自己的 syzkaller 复刻 git 仓库。导航到 [github.com/google/syzkaller](https://github.com/google/syzkaller)，然后点击页面右上角的 "Fork" 按钮。这将创建 `https://github.com/YOUR_GITHUB_USERNAME/syzkaller` 仓库。
 - 请切换到 syzkaller 主版本库，如果尚未进行这一步。最简单的方法是运行 `git clone https://github.com/google/syzkaller`，这将在当前工作目录中切换到该仓库。
 - 请记得 `export PATH=$GOPATH/bin:$PATH`，如果尚未导出 PATH 到环境变量。
 - 然后将您的仓库添加为附加源：
@@ -94,13 +94,13 @@ all: 单行描述
 - 将更改提交到本地。为此，你需要对所有更改的文件运行 `git add`，例如 `git add sys/linux/sys.txt`。你可以运行 `git status` 查看有哪些文件被修改/创建。当所有文件都添加完毕后（`git status` 显示 `Changes not staged for commit` 部分没有文件，并且 `Untracked files` 部分没有相关文件），运行 `git commit` 并在你的编辑器中输入提交描述。
 - 在本地运行测试（`make install_prerequisites`，然后执行 `make presubmit`）。
 - 使用 `git push my-origin my-branch` 将提交推送到 github 上的复刻仓库。
-- 导航至 github.com/google/syzkaller<sup>[11]</sup>，你会看到绿色的 `比较 & 拉取请求` 按钮，按下它。然后按 `创建拉取请求`。现在你的拉取请求应该会出现在拉取请求页面<sup>[12]</sup>上。
-- 如果你由于任何原因看不到 `创建拉取请求` 按钮，你可以手动创建拉取请求。为此，请导航至拉取请求页面<sup>[13]</sup>，按下 `新的拉取请求`，然后按下 `横叉比较` 并选择 `google/syzkaller`/`master` 作为基础，选择 `YOUR_GITHUB_USERNAME/syzkaller`/`my-branch` 作为比较，然后按下 `创建拉取请求`。
+- 导航至 [github.com/google/syzkaller](https://github.com/google/syzkaller)，你会看到绿色的 `比较 & 拉取请求` 按钮，按下它。然后按 `创建拉取请求`。现在你的拉取请求应该会出现在[拉取请求页面](https://github.com/google/syzkaller/pulls)上。
+- 如果你由于任何原因看不到 `创建拉取请求` 按钮，你可以手动创建拉取请求。为此，请导航至[拉取请求页面](https://github.com/google/syzkaller/pulls)，按下 `新的拉取请求`，然后按下 `横叉比较` 并选择 `google/syzkaller`/`master` 作为基础，选择 `YOUR_GITHUB_USERNAME/syzkaller`/`my-branch` 作为比较，然后按下 `创建拉取请求`。
 - 如果在创建了拉取请求后，你决定对 `my-branch` 中的提交进行变基（例如，将它们变基到更新的 master 上），则需要执行一次强制推送：`git push -f my-origin my-branch`。
 
 ### 使用 syz-env
 
-开发 syzkaller 需要安装大量工具（Go 工具链、C/C++ 交叉编译器、golangci-lint 等）。安装所有这些工具可能会很麻烦，例如由于软件包损坏/缺失。syz-env<sup>[14]</sup> 提供了一个基于 Docker 容器的密封开发环境。如果尚未安装 Docker，请参阅文档<sup>[15]</sup>，特别是关于启用 sudo-less<sup>[16]</sup> 的 Docker（Googlers 参见 go/docker）。
+开发 syzkaller 需要安装大量工具（Go 工具链、C/C++ 交叉编译器、golangci-lint 等）。安装所有这些工具可能会很麻烦，例如由于软件包损坏/缺失。[syz-env](https://github.com/google/syzkaller/tree/master/tools/syz-env) 提供了一个基于 Docker 容器的密封开发环境。如果尚未安装 Docker，请参阅[文档](https://docs.docker.com/engine/install)，特别是关于启用 [sudo-less](https://docs.docker.com/engine/install/linux-postinstall) 的 Docker（Googlers 参见 go/docker）。
 
 建议为 `syz-env` 脚本创建别名：
 
@@ -128,7 +128,7 @@ syz-env go test -short ./pkg/csource
 docker pull gcr.io/syzkaller/env
 ```
 
-如果你无法访问 `gcr.io` 登记处，在 `docker.pkg.github.com` 登记处中也有一个镜像。要使用它，你需要使用你的 Github 账户来\[验证 Docker\]([https://docs.github.com/en/packages/using-github-packages-with-your-projects-ecosystem/configuring-docker-for-use-with-github-packages](https://docs.github.com/en/packages/using-github-packages-with-your-projects-ecosystem/configuring-docker-for-use-with-github-packages) )：
+如果你无法访问 `gcr.io` 登记处，在 `docker.pkg.github.com` 登记处中也有一个镜像。要使用它，你需要使用你的 Github 账户来[验证 Docker](https://docs.github.com/en/packages/using-github-packages-with-your-projects-ecosystem/configuring-docker-for-use-with-github-packages)：
 
 ```
 docker login https://docker.pkg.github.com
@@ -140,71 +140,9 @@ docker login https://docker.pkg.github.com
 docker pull docker.pkg.github.com/google/syzkaller/envdocker tag docker.pkg.github.com/google/syzkaller/env gcr.io/syzkaller/env
 ```
 
-### 参考资料
-
-\[1\]
-
-指南: [https://github.com/google/syzkaller/tree/master/docs/](https://github.com/google/syzkaller/tree/master/docs/)*contributing.md#guidelines*
-
-\[2\]
-
-签署 Google CLA: *[https://cla.developers.google.com/](https://cla.developers.google.com/)*
-
-\[3\]
-
-AUTHORS: *[https://github.com/google/syzkaller/tree/master/AUTHORS](https://github.com/google/syzkaller/tree/master/AUTHORS)*
-
-\[4\]
-
-CONTRIBUTORS: *[https://github.com/google/syzkaller/tree/master/CONTRIBUTORS](https://github.com/google/syzkaller/tree/master/CONTRIBUTORS)*
-
 \[5\]
 
 系统调用描述: *syscall\_descriptions.md*
-
-\[6\]
-
-错误跟踪器: *[https://github.com/google/syzkaller/issues](https://github.com/google/syzkaller/issues)*
-
-\[7\]
-
-此处: *[https://github.com/google/syzkaller/tree/master/docs/setup.md](https://github.com/google/syzkaller/tree/master/docs/setup.md)*
-
-\[8\]
-
-syzkaller@googlegroups.com: *[https://groups.google.com/forum/#!forum/syzkaller](https://groups.google.com/forum/#!forum/syzkaller)*
-
-\[9\]
-
-提交历史: *[https://github.com/google/syzkaller/commits/master](https://github.com/google/syzkaller/commits/master)*
-
-\[10\]
-
-*[https://github.com/google/syzkaller](https://github.com/google/syzkaller)*
-
-\[11\]
-
-*[https://github.com/google/syzkaller](https://github.com/google/syzkaller)*
-
-\[12\]
-
-拉取请求页面: *[https://github.com/google/syzkaller/pulls](https://github.com/google/syzkaller/pulls)*
-
-\[13\]
-
-拉取请求页面: *[https://github.com/google/syzkaller/pulls](https://github.com/google/syzkaller/pulls)*
-
-\[14\]
-
-syz-env: *[https://github.com/google/syzkaller/tree/master/tools/syz-env](https://github.com/google/syzkaller/tree/master/tools/syz-env)*
-
-\[15\]
-
-文档: *[https://docs.docker.com/engine/install](https://docs.docker.com/engine/install)*
-
-\[16\]
-
-sudo-less: *[https://docs.docker.com/engine/install/linux-postinstall](https://docs.docker.com/engine/install/linux-postinstall)*
 
 译自：[https://github.com/google/syzkaller/blob/master/docs/contributing.md](https://github.com/google/syzkaller/blob/master/docs/contributing.md)
 

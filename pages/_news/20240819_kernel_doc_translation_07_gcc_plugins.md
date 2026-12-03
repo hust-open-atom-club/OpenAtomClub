@@ -13,13 +13,13 @@ header:
 
 ## 介绍
 
-GCC 插件是为编译器提供额外功能的可加载模块<sup>[1]</sup>。它们对于运行时插装和静态分析非常有用。我们可以在编译过程中通过回调<sup>[2]</sup>，GIMPLE<sup>[3]</sup>，IPA<sup>[4]</sup> 和 RTL Passes<sup>[5]</sup>（**译者注**：Pass 是编译器所采用的一种结构化技术，用于完成编译对象，如 IR，的分析、优化或转换等功能）来分析、修改和添加更多的代码。
+GCC 插件是为编译器提供额外功能的[可加载模块](https://gcc.gnu.org/onlinedocs/gccint/Plugins.html)。它们对于运行时插装和静态分析非常有用。我们可以在编译过程中通过[回调](https://gcc.gnu.org/onlinedocs/gccint/Plugin-API.html#Plugin-API)，[GIMPLE](https://gcc.gnu.org/onlinedocs/gccint/GIMPLE.html)，[IPA](https://gcc.gnu.org/onlinedocs/gccint/IPA.html) 和 [RTL Passes](https://gcc.gnu.org/onlinedocs/gccint/RTL.html)（**译者注**：Pass 是编译器所采用的一种结构化技术，用于完成编译对象，如 IR，的分析、优化或转换等功能）来分析、修改和添加更多的代码。
 
 内核的 GCC 插件基础设施支持构建树外模块、交叉编译和在单独的目录中构建。插件源文件必须由 C++ 编译器编译。
 
 目前 GCC 插件基础设施只支持一些架构。选择 "select HAVE\_GCC\_PLUGINS" 来查找支持 GCC 插件的架构。
 
-这个基础设施是从 grsecurity<sup>[6]</sup> 和 PaX<sup>[7]</sup> 移植过来的。
+这个基础设施是从 [grsecurity](https://grsecurity.net/) 和 [PaX](https://pax.grsecurity.net/) 移植过来的。
 
 ## 目的
 
@@ -112,33 +112,3 @@ GCC 插件位于 scripts/gcc-plugins/。你需要将插件源文件放在 script
 选题：tttturtle-russ 译者：yang-pengmai 校对：mudongliang
 
 本文由 **HCTT 翻译团队** 原创翻译，**华中科技大学开放原子开源俱乐部** 荣誉推出。
-
-### 参考资料
-
-\[1\]
-
-**可加载模块**: *[https://gcc.gnu.org/onlinedocs/gccint/Plugins.html](https://gcc.gnu.org/onlinedocs/gccint/Plugins.html)*
-
-\[2\]
-
-**回调**: *[https://gcc.gnu.org/onlinedocs/gccint/Plugin-API.html#Plugin-API](https://gcc.gnu.org/onlinedocs/gccint/Plugin-API.html#Plugin-API)*
-
-\[3\]
-
-**GIMPLE**: *[https://gcc.gnu.org/onlinedocs/gccint/GIMPLE.html](https://gcc.gnu.org/onlinedocs/gccint/GIMPLE.html)*
-
-\[4\]
-
-**IPA**: *[https://gcc.gnu.org/onlinedocs/gccint/IPA.html](https://gcc.gnu.org/onlinedocs/gccint/IPA.html)*
-
-\[5\]
-
-**RTL Passes**: *[https://gcc.gnu.org/onlinedocs/gccint/RTL.html](https://gcc.gnu.org/onlinedocs/gccint/RTL.html)*
-
-\[6\]
-
-**grsecurity**: *[https://grsecurity.net/](https://grsecurity.net/)*
-
-\[7\]
-
-**PaX**: *[https://pax.grsecurity.net/](https://pax.grsecurity.net/)*

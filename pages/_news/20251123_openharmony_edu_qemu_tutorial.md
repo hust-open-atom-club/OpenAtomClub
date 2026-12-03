@@ -9,7 +9,7 @@ header:
   overlay_filter: 0.25
 ---
 
-Refer to OpenHarmony EDU Dist Docs<sup>[1]</sup>
+Refer to [OpenHarmony EDU Dist Docs](https://gitee.com/open-harmony-edu-dist/EduDist_Docs)
 
 ## Vmware Configure
 
@@ -35,7 +35,7 @@ QEMU Version: 10.0.6
 
 没有使用系统包管理自带的QEMU包，通过下载源码自行编译：
 
-QEMU source: [https://download.qemu.org/qemu-10.0.6.tar.xz](https://download.qemu.org/qemu-10.0.6.tar.xz)<sup>[2]</sup>
+QEMU source: [https://download.qemu.org/qemu-10.0.6.tar.xz](https://download.qemu.org/qemu-10.0.6.tar.xz)
 
 QEMU Dependency:
 
@@ -144,13 +144,3 @@ OHOS QEMU Running:
 ```
 
 ![](/assets/images/20251123_openharmony_edu_qemu_tutorial/img-03.webp)
-
-参考资料
-
-\[1\]
-
-OpenHarmony EDU Dist Docs: *[https://gitee.com/open-harmony-edu-dist/EduDist\_Docs](https://gitee.com/open-harmony-edu-dist/EduDist_Docs)*
-
-\[2\]
-
-[https://download.qemu.org/qemu-10.0.6.tar.xz](https://download.qemu.org/qemu-10.0.6.tar.xz): *[https://download.qemu.org/qemu-10.0.6.tar.xz](https://download.qemu.org/qemu-10.0.6.tar.xz)*

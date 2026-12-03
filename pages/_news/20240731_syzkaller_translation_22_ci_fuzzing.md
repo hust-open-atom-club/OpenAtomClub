@@ -11,7 +11,7 @@ header:
 
 ## 持续集成模糊测试
 
-syz-ci<sup>[1]</sup> 命令为基于 syzakller 的持续模糊测试提供支持。它运行一些 syzkaller 管理器，并为这些管理器轮询并重建内核镜像，同时轮询并重建 syzkaller 二进制文件。
+[syz-ci](https://github.com/google/syzkaller/tree/master/syz-ci) 命令为基于 syzakller 的持续模糊测试提供支持。它运行一些 syzkaller 管理器，并为这些管理器轮询并重建内核镜像，同时轮询并重建 syzkaller 二进制文件。
 
 ---
 
@@ -22,9 +22,3 @@ syz-ci<sup>[1]</sup> 命令为基于 syzakller 的持续模糊测试提供支持
 选题： jxlpzqc 译者： mudongliang 校对： gitveg
 
 本文由 **HCTT 翻译团队** 原创翻译，**华中科技大学开放原子开源俱乐部**荣誉推出。
-
-### **参考资料**
-
-\[1\]
-
-syz-ci: *[https://github.com/google/syzkaller/tree/master/syz-ci](https://github.com/google/syzkaller/tree/master/syz-ci)*

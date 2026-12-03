@@ -23,11 +23,11 @@ header:
 
 - 如果 syzkaller 在虚拟机启动后不久就打印出 `failed to copy binary` 错误：
 
-- 如果你使用的是 Buildroot 镜像，并且错误输出包含 `subsystem request failed on channel 0` 这一行，这可能是由于 OpenSSH 9.0 更改<sup>[1]</sup> 强制使用 SFTP 协议。升级你的 Buildroot 镜像到最新版本，并确保在其中启用了 SFTP。
+- 如果你使用的是 Buildroot 镜像，并且错误输出包含 `subsystem request failed on channel 0` 这一行，这可能是由于 [OpenSSH 9.0 更改](https://www.openssh.com/txt/release-9.0) 强制使用 SFTP 协议。升级你的 Buildroot 镜像到最新版本，并确保在其中启用了 SFTP。
 
-另外，也可以查看 Linux 内核特定的故障排除建议<sup>[2]</sup>。
+另外，也可以查看 [Linux 内核特定的故障排除建议](https://github.com/google/syzkaller/blob/master/docs/linux/troubleshooting.md)。
 
-如果上述方法都没有帮助，可以在 错误跟踪器（bug tracker）<sup>[3]</sup> 上提交 bug，或者直接在 syzkaller@googlegroups.com 邮件列表上询问我们。如果可以，请附上你使用的 syzkaller 版本号和启用了 `-debug` 标志的 `syz-manager` 输出。
+如果上述方法都没有帮助，可以在 [错误跟踪器（bug tracker）](https://github.com/google/syzkaller/issues) 上提交 bug，或者直接在 syzkaller@googlegroups.com 邮件列表上询问我们。如果可以，请附上你使用的 syzkaller 版本号和启用了 `-debug` 标志的 `syz-manager` 输出。
 
 ---
 
@@ -36,17 +36,3 @@ header:
 选题：jxlpzqc 译者：mudongliang 校对：QGrain
 
 本文由 **HCTT 翻译团队**原创翻译，**华中科技大学开放原子开源俱乐部**荣誉推出。
-
-### 参考资料
-
-\[1\]
-
-OpenSSH 9.0 更改: *[https://www.openssh.com/txt/release-9.0](https://www.openssh.com/txt/release-9.0)*
-
-\[2\]
-
-Linux 内核特定的故障排除建议: *[https://github.com/google/syzkaller/blob/master/docs/linux/troubleshooting.md](https://github.com/google/syzkaller/blob/master/docs/linux/troubleshooting.md)*
-
-\[3\]
-
-错误跟踪器（bug tracker）: *[https://github.com/google/syzkaller/issues](https://github.com/google/syzkaller/issues)*

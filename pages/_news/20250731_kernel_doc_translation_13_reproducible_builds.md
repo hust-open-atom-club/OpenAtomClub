@@ -11,7 +11,7 @@ header:
 
 通常希望使用相同工具集构建相同源代码是可重现的，即，输出始终完全相同。这使得能够验证二进制分发或嵌入式系统的构建基础设施未被篡改。这样也更容易验证源代码或工具的更改不会影响最终生成的二进制文件。
 
-可重现构建项目<sup>[1]</sup>提供了有关该主题的更多信息。本文档涵盖了构建内核可能不可重现的各种原因，以及如何避免这些问题。
+[可重现构建项目](https://reproducible-builds.org/)提供了有关该主题的更多信息。本文档涵盖了构建内核可能不可重现的各种原因，以及如何避免这些问题。
 
 ## 时间戳
 
@@ -23,7 +23,7 @@ header:
 
 默认情况下，时间戳为当前时间或内核头文件的修改时间。这个内容必须使用 KBUILD\_BUILD\_TIMESTAMP<sup>[2]</sup> 变量进行覆盖。如果你从某个 git 提交进行构建， 可以使用其提交日期。
 
-内核 *不* 使用 `__DATE__` 和 `__TIME__` 宏，并在使用这些宏时启用警告。 如果你合并的外部代码使用这些宏，则必须通过设置 SOURCE\_DATE\_EPOCH<sup>[3]</sup> 环境变量来覆盖它们对应的时间戳。
+内核 *不* 使用 `__DATE__` 和 `__TIME__` 宏，并在使用这些宏时启用警告。 如果你合并的外部代码使用这些宏，则必须通过设置 [SOURCE_DATE_EPOCH](https://reproducible-builds.org/docs/source-date-epoch/) 环境变量来覆盖它们对应的时间戳。
 
 ## 用户，主机
 
@@ -35,7 +35,7 @@ header:
 
 根据使用的编译器，`__FILE__` 宏在树外构建中也可能扩展为绝对文件名。Kbuild 自动使用 `-fmacro-prefix-map` 选项来防止这种情况，前提是它被支持。
 
-可重现构建网站提供了有关这些 prefix-map 选项<sup>[6]</sup> 的更多信息。
+可重现构建网站提供了有关这些 [prefix-map 选项](https://reproducible-builds.org/docs/build-path/) 的更多信息。
 
 ## 在源包中的生成文件
 
@@ -74,19 +74,9 @@ header:
 
 本文由**HCTT 翻译团队**原创翻译，**华中科技大学开放原子开源俱乐部**荣誉推出。
 
-参考资料
-
-\[1\]
-
-可重现构建项目: *[https://reproducible-builds.org/](https://reproducible-builds.org/)*
-
 \[2\]
 
 KBUILD\_BUILD\_TIMESTAMP: *kbuild.html#kbuild-build-timestamp*
-
-\[3\]
-
-SOURCE\_DATE\_EPOCH: *[https://reproducible-builds.org/docs/source-date-epoch/](https://reproducible-builds.org/docs/source-date-epoch/)*
 
 \[4\]
 
@@ -95,7 +85,3 @@ KBUILD\_BUILD\_USER 和 KBUILD\_BUILD\_HOST: *kbuild.html#kbuild-build-user-kbui
 \[5\]
 
 KCFLAGS: *kbuild.html#kcflags*
-
-\[6\]
-
-prefix-map 选项: *[https://reproducible-builds.org/docs/build-path/](https://reproducible-builds.org/docs/build-path/)*

@@ -9,7 +9,7 @@ header:
   overlay_filter: 0.25
 ---
 
-Kmemleak (Kernel Memory Leak Detector) 提供了一个类似可追踪的垃圾收集器<sup>[1]</sup>的方法来检测可能的内核内存泄漏。与之不同的是，孤立对象不会被释放，只会在 `/sys/kernel/debug/kmemleak` 中报告。相似的方法也在 Valgrind 工具（`memcheck --leak-chekc`）中使用过，用来检测用户空间应用中的内存泄露。
+Kmemleak (Kernel Memory Leak Detector) 提供了一个类似[可追踪的垃圾收集器](https://en.wikipedia.org/wiki/Tracing_garbage_collection)的方法来检测可能的内核内存泄漏。与之不同的是，孤立对象不会被释放，只会在 `/sys/kernel/debug/kmemleak` 中报告。相似的方法也在 Valgrind 工具（`memcheck --leak-chekc`）中使用过，用来检测用户空间应用中的内存泄露。
 
 ## 用法
 
@@ -72,7 +72,7 @@ Kmemleak (Kernel Memory Leak Detector) 提供了一个类似可追踪的垃圾�
 
 ## 基础算法
 
-通过 \`kmalloc()\`<sup>[2]</sup>，\`vmalloc()\`<sup>[3]</sup>， \`kmem\_cache\_alloc()\`<sup>[4]</sup> 以及其他同类函数进行的内存分配行为均被跟踪，其指针以及额外的信息（如大小和栈追踪等）被存储在红黑树中。对应的内存释放函数调用也被追踪，并从 kmemleak 数据结构中移除相应指针。
+通过 [`kmalloc()`](https://docs.kernel.org/core-api/mm-api.html#c.kmalloc)，[`vmalloc()`](https://docs.kernel.org/core-api/mm-api.html#c.vmalloc)， [`kmem_cache_alloc()`](https://docs.kernel.org/core-api/mm-api.html#c.kmem_cache_alloc) 以及其他同类函数进行的内存分配行为均被跟踪，其指针以及额外的信息（如大小和栈追踪等）被存储在红黑树中。对应的内存释放函数调用也被追踪，并从 kmemleak 数据结构中移除相应指针。
 
 对于一个已分配的内存块，如果通过扫描内存（包括保存寄存器）的方式没有发现任何指针指向它的起始地址或者其中的任何位置，则认为这块内存是孤立的。这意味着内核无法将该内存块的地址传递给一个释放内存函数，这块内存便被认为泄露了。
 
@@ -175,21 +175,3 @@ Kmemleak 会报告假阳性。这可能发生在某些被分配的内存块不�
 ```
 
 用 `rmmod kmemleak_test` 移除模块时也会触发 kmemleak 的结果输出。
-
-### 参考链接
-
-\[1\]
-
-可追踪的垃圾收集器: *[https://en.wikipedia.org/wiki/Tracing\_garbage\_collection](https://en.wikipedia.org/wiki/Tracing_garbage_collection)*
-
-\[2\]
-
-kmalloc: *[https://docs.kernel.org/core-api/mm-api.html#c.kmalloc](https://docs.kernel.org/core-api/mm-api.html#c.kmalloc)*
-
-\[3\]
-
-vmalloc: *[https://docs.kernel.org/core-api/mm-api.html#c.vmalloc](https://docs.kernel.org/core-api/mm-api.html#c.vmalloc)*
-
-\[4\]
-
-kmem\_cache\_alloc: *[https://docs.kernel.org/core-api/mm-api.html#c.kmem\_cache\_alloc](https://docs.kernel.org/core-api/mm-api.html#c.kmem_cache_alloc)*

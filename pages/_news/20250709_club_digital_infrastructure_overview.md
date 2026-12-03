@@ -72,22 +72,4 @@ header:
 
 ## 其它项目
 
-此外，我们还翻译了外网一些介绍Linux 内核机理的帖子，搭建了一个知识分享平台<sup>[1]</sup>;搭建了一个提供x86指令集参考的平台<sup>[2]</sup>、一个基于open-webui+ollama部署的大模型访问平台<sup>[3]</sup>和支持微信公众号、知乎等文章格式的markdown在线编辑网页<sup>[4]</sup>。
-
-参考资料
-
-\[1\]
-
-知识分享平台: *[https://docs.hust.openatom.club/linux-insides-zh/](https://docs.hust.openatom.club/linux-insides-zh/)*
-
-\[2\]
-
-提供x86指令集参考的平台: *[https://x86.hust.openatom.club/](https://x86.hust.openatom.club/)*
-
-\[3\]
-
-大模型访问平台: *[https://chat.hust.openatom.club/](https://chat.hust.openatom.club/)*
-
-\[4\]
-
-markdown在线编辑网页: *[https://editor.hust.openatom.club/](https://editor.hust.openatom.club/)*
+此外，我们还翻译了外网一些介绍Linux 内核机理的帖子，搭建了一个[知识分享平台](https://docs.hust.openatom.club/linux-insides-zh/);搭建了一个[提供x86指令集参考的平台](https://x86.hust.openatom.club/)、一个基于open-webui+ollama部署的[大模型访问平台](https://chat.hust.openatom.club/)和支持微信公众号、知乎等文章格式的[markdown在线编辑网页](https://editor.hust.openatom.club/)。

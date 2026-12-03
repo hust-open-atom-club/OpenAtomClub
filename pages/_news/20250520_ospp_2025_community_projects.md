@@ -13,11 +13,11 @@ header:
 
 ## 项目简介
 
-**项目名称：**镜像站文档与 CLI 工具代码自动同步生成工具的研发<sup>[1]</sup>
+**项目名称：**[镜像站文档与 CLI 工具代码自动同步生成工具的研发](https://summer-ospp.ac.cn/org/prodetail/25d040553)
 
 **项目编号：** 25d040553
 
-**项目简述：**hust-mirrors<sup>[2]</sup> 是华中科技大学开源镜像站<sup>[3]</sup>的前端项目，包括镜像站点的页面以及文档，hustmirror-cli<sup>[4]</sup>是一款能够帮助支持 POSIX shell 的操作系统快速换源的小工具。
+**项目简述：**[hust-mirrors](https://github.com/hust-open-atom-club/hust-mirrors) 是[华中科技大学开源镜像站](https://mirrors.hust.edu.cn/)的前端项目，包括镜像站点的页面以及文档，[hustmirror-cli](https://github.com/hust-open-atom-club/hustmirror-cli)是一款能够帮助支持 POSIX shell 的操作系统快速换源的小工具。
 
 但是，目前该项目存在帮助文档未能及时更新，部分关键镜像源文档缺失，CLI 工具和文档不统一等问题，为解决本问题，本选题目标为提供一套能够使得 CLI 工具和文档保持统一的工具，以维护常见软件源的文档和 CLI 工具。
 
@@ -43,21 +43,3 @@ header:
 **导师邮箱：** jxlpzqc@qq.com
 
 **报名时间：** 2025年6月9日截止
-
-相关链接
-
-\[1\]
-
-镜像站文档与 CLI 工具代码自动同步生成工具的研发: *[https://summer-ospp.ac.cn/org/prodetail/25d040553](https://summer-ospp.ac.cn/org/prodetail/25d040553)*
-
-\[2\]
-
-hust-mirrors: *[https://github.com/hust-open-atom-club/hust-mirrors](https://github.com/hust-open-atom-club/hust-mirrors)*
-
-\[3\]
-
-华中科技大学开源镜像站: *[https://mirrors.hust.edu.cn/](https://mirrors.hust.edu.cn/)*
-
-\[4\]
-
-华中科技大学开源镜像站: *[https://github.com/hust-open-atom-club/hustmirror-cli](https://github.com/hust-open-atom-club/hustmirror-cli)*

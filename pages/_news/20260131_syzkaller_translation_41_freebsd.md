@@ -67,7 +67,7 @@ c++ executor/executor.cc -o syz-executor -O1 -lpthread -DGOOS_freebsd=1 -DGOARCH
 
 ## 设置 FreeBSD 虚拟机
 
-建议从 FreeBSD 的快照镜像<sup>[1]</sup>开始操作。根据需求获取适用于 QEMU 的 QCOW2 磁盘镜像，或适用于 GCE、bhyve 的 raw 镜像。 获取 FreeBSD 内核源码副本并放置于 `/usr/src`。通常需扩展虚拟机磁盘空间。启动虚拟机前执行：
+建议从 FreeBSD 的[快照镜像](https://ftp.freebsd.org/pub/FreeBSD/snapshots/VM-IMAGES/14.0-CURRENT/amd64/Latest/)开始操作。根据需求获取适用于 QEMU 的 QCOW2 磁盘镜像，或适用于 GCE、bhyve 的 raw 镜像。 获取 FreeBSD 内核源码副本并放置于 `/usr/src`。通常需扩展虚拟机磁盘空间。启动虚拟机前执行：
 
 ```
 # truncate -s 15G $IMAGEFILE
@@ -213,9 +213,3 @@ booting test machines...wait for the connection from test machine...machine chec
 选题：jxlpzqc 译者：CAICAIIs 校对：yinchunyuan
 
 本文由 **HCTT 翻译团队** 原创翻译，**华中科技大学开放原子开源俱乐部** 荣誉推出。
-
-参考资料
-
-\[1\]
-
-快照镜像: *[https://ftp.freebsd.org/pub/FreeBSD/snapshots/VM-IMAGES/14.0-CURRENT/amd64/Latest/](https://ftp.freebsd.org/pub/FreeBSD/snapshots/VM-IMAGES/14.0-CURRENT/amd64/Latest/)*

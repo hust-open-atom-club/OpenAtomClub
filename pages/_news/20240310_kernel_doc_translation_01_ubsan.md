@@ -13,7 +13,7 @@ header:
 
 UBSAN 使用编译时插桩捕捉未定义行为。编译器在可能导致未定义行为的操作前插入特定检查代码。如果检查失败，即，检测到未定义行为，则 \_\_ubsan\_handle\* 函数将被调用打印错误信息。
 
-GCC 自 4.9.x \[1\] (详见 **`-fsanitize=undefined`** 选项及其子选项)之后引入这一特性。GCC 5.x 版本实现了更多检查器 \[2\]。
+GCC 自 [4.9.x](https://gcc.gnu.org/onlinedocs/gcc-4.9.0/gcc/Debugging-Options.html)  (详见 **`-fsanitize=undefined`** 选项及其子选项)之后引入这一特性。GCC 5.x 版本实现了[更多检查器](https://gcc.gnu.org/onlinedocs/gcc/Debugging-Options.html) 。
 
 ## **报告样例**
 
@@ -63,8 +63,4 @@ UBSAN_SANITIZE := nCopy
 
 未对齐的内存访问检测由单独的选项 CONFIG\_UBSAN\_ALIGNMENT 控制。在支持非对齐访问（CONFIG\_HAVE\_EFFICIENT\_UNALIGNED\_ACCESS=y）的架构上，该选项默认关闭，但仍可在配置中启用，只是要注意这会产生大量 UBSAN 报告。
 
-选题人员：慕冬亮 翻译人员：慕冬亮 校验人员：宋静怡  
-
-\[1\]:[https://gcc.gnu.org/onlinedocs/gcc-4.9.0/gcc/Debugging-Options.html](https://gcc.gnu.org/onlinedocs/gcc-4.9.0/gcc/Debugging-Options.html)
-
-\[2\]:[https://gcc.gnu.org/onlinedocs/gcc/Debugging-Options.html](https://gcc.gnu.org/onlinedocs/gcc/Debugging-Options.html)
+选题人员：慕冬亮 翻译人员：慕冬亮 校验人员：宋静怡

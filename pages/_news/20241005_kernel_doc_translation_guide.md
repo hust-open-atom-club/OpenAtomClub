@@ -9,9 +9,9 @@ header:
   overlay_filter: 0.25
 ---
 
-建议大家基于 lwn.git<sup>[1]</sup> 的 docs-next 分支开展补丁编写工作。
+建议大家基于 [lwn.git](https://mirrors.hust.edu.cn/git/lwn.git) 的 docs-next 分支开展补丁编写工作。
 
-**首先**请阅读中文排版指北<sup>[2]</sup>，内核的翻译要求的基础是建立在这上面的，**这很重要！！！**。
+**首先**请阅读[中文排版指北](https://github.com/hust-open-atom-club/TranslateProject/wiki/4.2-%E4%B8%AD%E6%96%87%E6%8E%92%E7%89%88%E6%8C%87%E5%8C%97)，内核的翻译要求的基础是建立在这上面的，**这很重要！！！**。
 
 1. 内核文档通常对中文翻译有如下要求：
 
@@ -79,22 +79,8 @@ git send-email --to="hust-os-kernel-patches@googlegroups.com" /path/to/your/patc
 git send-email \   --to-cmd="$(pwd)/scripts/get_maintainer.pl --nogit --nogit-fallback --norolestats --nol" \   --cc-cmd="$(pwd)/scripts/get_maintainer.pl --nogit --nogit-fallback --norolestats --nom" \   --cc="hust-os-kernel-patches@googlegroups.com" \   /path/to/your/patch
 ```
 
-也可以使用我们的脚本\`submit2kernel.sh\`<sup>[3]</sup>一键提交。
+也可以使用我们的脚本[`submit2kernel.sh`](https://github.com/hust-open-atom-club/hctt-scripts/blob/master/submit2kernel.sh)一键提交。
 
 ```
 cd /path/to/your/translate_projectsubmit2kernel.sh /path/to/your/patch
 ```
-
-参考资料
-
-\[1\]
-
-lwn.git: *[https://mirrors.hust.edu.cn/git/lwn.git](https://mirrors.hust.edu.cn/git/lwn.git)*
-
-\[2\]
-
-中文排版指北: *[https://github.com/hust-open-atom-club/TranslateProject/wiki/4.2-%E4%B8%AD%E6%96%87%E6%8E%92%E7%89%88%E6%8C%87%E5%8C%97](https://github.com/hust-open-atom-club/TranslateProject/wiki/4.2-%E4%B8%AD%E6%96%87%E6%8E%92%E7%89%88%E6%8C%87%E5%8C%97)*
-
-\[3\]
-
-`submit2kernel.sh`: *[https://github.com/hust-open-atom-club/hctt-scripts/blob/master/submit2kernel.sh](https://github.com/hust-open-atom-club/hctt-scripts/blob/master/submit2kernel.sh)*

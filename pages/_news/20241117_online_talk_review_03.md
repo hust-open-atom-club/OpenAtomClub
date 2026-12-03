@@ -57,17 +57,9 @@ Dragon OS，作为一个专为云计算服务场景设计的系统，旨在运�
 
 本次华科线上宣讲第三期活动聚焦eBPF，相信同学们通过本次宣讲对eunomia-bpf社区也有了进一步的了解，后续我们还将继续开展一系列的线上宣讲，也希望大家能密切关注、积极参与。
 
-宣讲回放：b站链接\[1\]
+宣讲回放：[b站链接](https://www.bilibili.com/video/BV1NNUYY8E7r?spm_id_from=333.788.videopod.sections&vd_source=ae115ac7125d35a3214b2d8361d52eff)
 
-宣讲PPT：可以在华科开放原子俱乐部官方GitHub账号下载\[2\]或者在网盘下载\[3\]
-
-### 参考资料
-
-**\[1\] b站链接**: [https://www.bilibili.com/video/BV1NNUYY8E7r?spm\_id\_from=333.788.videopod.sections&vd\_source=ae115ac7125d35a3214b2d8361d52eff](https://www.bilibili.com/video/BV1NNUYY8E7r?spm_id_from=333.788.videopod.sections&vd_source=ae115ac7125d35a3214b2d8361d52eff)
-
-**\[2\] GitHub账号下载**: [https://github.com/hust-open-atom-club/docs](https://github.com/hust-open-atom-club/docs)
-
-**\[3\] 网盘下载**: [https://pan.quark.cn/s/414fb2365b80](https://pan.quark.cn/s/414fb2365b80)
+宣讲PPT：可以在华科开放原子俱乐部官方[GitHub账号下载](https://github.com/hust-open-atom-club/docs)或者在[网盘下载](https://pan.quark.cn/s/414fb2365b80)
 
 ## 主办单位
 

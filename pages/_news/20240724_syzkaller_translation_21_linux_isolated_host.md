@@ -41,7 +41,7 @@ CONFIG_KCOV=yCONFIG_DEBUG_INFO=yCONFIG_KASAN=yCONFIG_KASAN_INLINE=y
 
 ## 可选：重用现有的 SSH 连接
 
-在大多数情况下，您应该使用 SSH 密钥连接到目标机器。隔离配置支持 SSH 密钥，如通用设置<sup>[1]</sup>中所述。
+在大多数情况下，您应该使用 SSH 密钥连接到目标机器。隔离配置支持 SSH 密钥，如通用[设置](https://github.com/hust-open-atom-club/TranslateProject/blob/master/sources/syzkaller/linux/setup.md)中所述。
 
 如果您无法使用 SSH 密钥，您应该配置您的管理机器以重用现有的 SSH 连接。
 
@@ -63,7 +63,7 @@ Host * ControlMaster auto ControlPath ~/.ssh/control:%h:%p:%r
 
 ## Syzkaller
 
-按照这里<sup>[2]</sup>描述的步骤构建 syzkaller。
+按照[这里](https://github.com/hust-open-atom-club/TranslateProject/blob/master/sources/syzkaller/linux/setup.md#go-and-syzkaller)描述的步骤构建 syzkaller。
 
 使用以下配置：
 
@@ -87,21 +87,7 @@ Host * ControlMaster auto ControlPath ~/.ssh/control:%h:%p:%r
 ./bin/syz-manager -config=my.cfg
 ```
 
-如果在启动 syz-manager 后遇到问题，请考虑使用 -debug 标志运行它。同时参阅此页面<sup>[3]</sup>以获取故障排除提示。
-
-### 参考资料
-
-\[1\]
-
-设置: *[https://github.com/hust-open-atom-club/TranslateProject/blob/master/sources/syzkaller/linux/setup.md](https://github.com/hust-open-atom-club/TranslateProject/blob/master/sources/syzkaller/linux/setup.md)*
-
-\[2\]
-
-*[https://github.com/hust-open-atom-club/TranslateProject/blob/master/sources/syzkaller/linux/setup.md#go-and-syzkaller](https://github.com/hust-open-atom-club/TranslateProject/blob/master/sources/syzkaller/linux/setup.md#go-and-syzkaller)*
-
-\[3\]
-
-*[https://github.com/google/syzkaller/blob/master/docs/troubleshooting.md](https://github.com/google/syzkaller/blob/master/docs/troubleshooting.md)*
+如果在启动 syz-manager 后遇到问题，请考虑使用 -debug 标志运行它。同时参阅[此页面](https://github.com/google/syzkaller/blob/master/docs/troubleshooting.md)以获取故障排除提示。
 
 ---
 

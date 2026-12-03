@@ -11,7 +11,7 @@ header:
 
 ## **程序语法**
 
-Syzkaller 使用一种紧凑的的领域特定语言（DSL）来记录其执行的程序（如记录到 log0 等输出文件）、测试其代码并将程序持久化地存储在语料库中（指corpus.db）。此页面提供了对相关程序语法的简要描述。一些有用的信息也可以在样例程序<sup>[1]</sup>和程序的反序列化<sup>[2]</sup>中找到。
+Syzkaller 使用一种紧凑的的领域特定语言（DSL）来记录其执行的程序（如记录到 log0 等输出文件）、测试其代码并将程序持久化地存储在语料库中（指corpus.db）。此页面提供了对相关程序语法的简要描述。一些有用的信息也可以在[样例程序](https://github.com/google/syzkaller/tree/master/sys/linux/test)和[程序的反序列化](https://github.com/google/syzkaller/blob/master/prog/encoding.go)中找到。
 
 连同执行选项，该 DSL 提供了 syz-executor 运行一个程序所需要的一切。
 
@@ -84,7 +84,3 @@ r0 = openat(0xffffffffffffff9c, &AUTO='./file1\x00', 0x42, 0x1ff)write(r0, &AUTO
 **选题：** dzm91\_hust **译者：** QGrain **校对：**hai119
 
 本文由 HCTT 翻译团队原创翻译，华中科技大学开放原子开源俱乐部荣誉推出。
-
-\[1\]:[https://github.com/google/syzkaller/tree/master/sys/linux/test](https://github.com/google/syzkaller/tree/master/sys/linux/test)
-
-\[2\]:[https://github.com/google/syzkaller/blob/master/prog/encoding.go](https://github.com/google/syzkaller/blob/master/prog/encoding.go)

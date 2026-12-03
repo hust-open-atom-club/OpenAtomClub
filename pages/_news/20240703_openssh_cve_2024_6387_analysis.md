@@ -9,13 +9,13 @@ header:
   overlay_filter: 0.25
 ---
 
-近几天，OpenSSH 爆出了一个非常严重的安全漏洞<sup>[1]</sup>，该漏洞可导致未授权的 root 权限任意代码执行，即 Unauthorized root RCE。部分媒体评估称，该漏洞预计将影响超过 1400 万台使用含有该漏洞的计算机设备，其中以 Linux 发行版为主。该漏洞主要影响版本为 \[8.5p1, 9.8p1)，在 9.8p1 版本中 OpenSSH 将其修复，可通过 OpenSSH release notes 查看。这个漏洞的影响是毁灭性的，它可以在基于 glibc 的 Linux 系统上远程利用，获得未经授权的 Root 级别代码执行。更令人担忧的是，sshd 以完全特权运行，且未沙箱化，这使得攻击面更加严峻。目前，针对搭载 glibc 的 32 位 Linux 发行版的漏洞 PoC 已经发布，根据漏洞发现者披露，该漏洞在 64 位 Linux 中很可能也可以进行利用，对于 MacOS 与 Windows 也有一定的潜在风险。
+近几天，OpenSSH 爆出了一个非常严重的[安全漏洞](https://www.qualys.com/2024/07/01/cve-2024-6387/regresshion.txt)，该漏洞可导致未授权的 root 权限任意代码执行，即 Unauthorized root RCE。部分媒体评估称，该漏洞预计将影响超过 1400 万台使用含有该漏洞的计算机设备，其中以 Linux 发行版为主。该漏洞主要影响版本为 \[8.5p1, 9.8p1)，在 9.8p1 版本中 OpenSSH 将其修复，可通过 OpenSSH release notes 查看。这个漏洞的影响是毁灭性的，它可以在基于 glibc 的 Linux 系统上远程利用，获得未经授权的 Root 级别代码执行。更令人担忧的是，sshd 以完全特权运行，且未沙箱化，这使得攻击面更加严峻。目前，针对搭载 glibc 的 32 位 Linux 发行版的漏洞 PoC 已经发布，根据漏洞发现者披露，该漏洞在 64 位 Linux 中很可能也可以进行利用，对于 MacOS 与 Windows 也有一定的潜在风险。
 
 下面对该漏洞进行简要分析，分析使用的 OpenSSH 版本：9.7p1。
 
 ## 1\. 漏洞成因
 
-这个漏洞可以看做是 CVE-2006-5051 的重演，该漏洞在 8.5p1 版本被引入，产生的原因是在 commit 752250c<sup>[2]</sup> 中错误地删除了 sigdie() 函数中的一条语句 `#ifdef DO_LOG_SAFE_IN_SIGHAND`，该函数在`SIGALRM`信号的 handler 函数中被直接调用。因此实际上该漏洞对于 \<4.4p1 版本的 OpenSSH 也有效。
+这个漏洞可以看做是 CVE-2006-5051 的重演，该漏洞在 8.5p1 版本被引入，产生的原因是在 [commit 752250c](https://github.com/openssh/openssh-portable/commit/752250caabda3dd24635503c4cd689b32a650794#diff-cac4c5e540bb96b16908efb139929424aa8065d1acaa0af3791e19aa775bbf42) 中错误地删除了 sigdie() 函数中的一条语句 `#ifdef DO_LOG_SAFE_IN_SIGHAND`，该函数在`SIGALRM`信号的 handler 函数中被直接调用。因此实际上该漏洞对于 \<4.4p1 版本的 OpenSSH 也有效。
 
 ![](/assets/images/20240703_openssh_cve_2024_6387_analysis/img-01.webp)
 
@@ -77,13 +77,13 @@ OpenSSH 实现了对于 SSH 协议的所有解析逻辑，在本漏洞中，需�
 
 Glibc 将一块用户可用堆内存（称为 chunk）的大小保存在其前面（低地址）的位置，当用户程序需要释放 chunk 时，glibc 将根据这块内存的大小将 chunk 链入不同的链表中（这些链表称为 bins）。根据功能不同，glibc 将这些 bins 分为几类：tcache、fastbin、small bin、large bin、unsorted bin。
 
-Glibc 的内存分配主要通过 `_int_malloc` 函数实现，释放则主要通过 `_int_free` 实现。在网址<sup>[3]</sup>中可以找到所有版本的 glibc 源码，感兴趣的读者可自行查看。下面介绍与本漏洞相关的一些内存分配特性：
+Glibc 的内存分配主要通过 `_int_malloc` 函数实现，释放则主要通过 `_int_free` 实现。在[网址](https://elixir.bootlin.com/linux/latest/source)中可以找到所有版本的 glibc 源码，感兴趣的读者可自行查看。下面介绍与本漏洞相关的一些内存分配特性：
 
 在内存分配过程中，glibc 首先会从 tcache、fastbin、small bin 中查找，如果没有找到合适的 chunk，则会遍历 unsorted bin 进行查找。unsorted bin 中可保存任意大小的较大的 chunk，遍历过程中，如果发现不等于分配需求的 chunk，会根据其大小将其转移到合适的 small bin/large bin 中。当 unsorted bin 遍历完毕后，如果还是没有找到合适的 chunk，则会尝试在 large bins 中寻找可用的大 chunk 并拆分之。这个拆分操作需要满足多个前提条件，这里不是重点。拆分完成后，剩余的 chunk 将会保存为 last remainder，该 chunk 将被放在 unsorted bin 的开头位置，它将在下一次遍历 unsorted bin 时优先被考虑分配。需要注意的是，**remainder chunk 是在其拆分完成后设置其 size 字段的****。**在 remainder chunk 被切分出来后，但没有设置 size 前，对 size 字段进行修改，即可实际上控制这个 chunk 的大小，可以让这个 chunk 与后面的 chunk 重叠。在 size 字段被正确修改前立即将该 chunk 分配出去，即可完成对堆内存的破坏。
 
 为了保证其他的内存分配操作不会破坏所需的堆内存布局，客户端可以通过多次发送公钥数据包填充 `tcache`，为了提升利用的成功率，在公钥文件不大于 256KB 的情况下，可以生成 27 个 large-small holes 结构，large hole 的大小为 8KB，small hole 的大小为 320B。该结构作为该漏洞利用的关键结构，在后文将详细解释。
 
-## 3\. POC<sup>[4]</sup>
+## [3. POC](https://github.com/lflare/cve-2024-6387-poc)
 
 下面分析 POC 中的关键代码逻辑。通过下面的分析可以帮助读者彻底了解该漏洞的利用方式、
 
@@ -169,21 +169,3 @@ struct _IO_codecvt        // glibc 2.36, /libio/libio.h, line 114  _IO_iconv_t  
 ## 5\. 总结
 
 CVE-2024-6387 是一个高危的未授权任意代码远程执行漏洞，虽然目前的攻击方式较为复杂，攻击成功所需时间较长，但其危害仍不容忽视。建议升级 OpenSSH 至 9.8v1 及更高版本，或通过防火墙等方式缓解风险。
-
-### 参考资料
-
-\[1\]
-
-*[https://www.qualys.com/2024/07/01/cve-2024-6387/regresshion.txt](https://www.qualys.com/2024/07/01/cve-2024-6387/regresshion.txt)*
-
-\[2\]
-
-*[https://github.com/openssh/openssh-portable/commit/752250caabda3dd24635503c4cd689b32a650794#diff-cac4c5e540bb96b16908efb139929424aa8065d1acaa0af3791e19aa775bbf42](https://github.com/openssh/openssh-portable/commit/752250caabda3dd24635503c4cd689b32a650794#diff-cac4c5e540bb96b16908efb139929424aa8065d1acaa0af3791e19aa775bbf42)*
-
-\[3\]
-
-[https://elixir.bootlin.com/linux/latest/source](https://elixir.bootlin.com/linux/latest/source)
-
-\[4\]
-
-*[https://github.com/lflare/cve-2024-6387-poc](https://github.com/lflare/cve-2024-6387-poc)*

@@ -22,7 +22,7 @@ header:
 
 这两个函数在 `executor/executor.cc` 中被调用，主要负责执行系统调用程序，并管理程序运行的线程。
 
-`executor_GOOS.h` 还包含与该操作系统相关的函数，例如允许它收集覆盖率信息、检测位宽等的函数（例如：executor\_linux.h<sup>[1]</sup>）。
+`executor_GOOS.h` 还包含与该操作系统相关的函数，例如允许它收集覆盖率信息、检测位宽等的函数（例如：[executor_linux.h](https://github.com/google/syzkaller/blob/master/executor/executor_linux.h)）。
 
 目标内核将根据 `executor/executor.cc` 文件中定义的宏调用预期的函数。
 
@@ -58,7 +58,7 @@ header:
 
 ## Syzkaller 描述与伪系统调用
 
-查看 描述<sup>[2]</sup> 与 伪系统调用<sup>[3]</sup>.
+查看 [描述](https://github.com/google/syzkaller/blob/master/docs/syscall_descriptions.md) 与 [伪系统调用](https://github.com/google/syzkaller/blob/master/docs/pseudo_syscalls.md).
 
 ---
 
@@ -67,17 +67,3 @@ header:
 选题：jxlpzqc 译者：ElizaXiao 校对：mudongliang
 
 本文由 **HCTT 翻译团队** 原创翻译，**华中科技大学开放原子开源俱乐部** 荣誉推出。
-
-### 参考资料
-
-\[1\]
-
-**executor\_linux.h**: *[https://github.com/google/syzkaller/blob/master/executor/executor\_linux.h](https://github.com/google/syzkaller/blob/master/executor/executor_linux.h)*
-
-\[2\]
-
-**描述**: *[https://github.com/google/syzkaller/blob/master/docs/syscall\_descriptions.md](https://github.com/google/syzkaller/blob/master/docs/syscall_descriptions.md)*
-
-\[3\]
-
-**伪系统调用**: *[https://github.com/google/syzkaller/blob/master/docs/pseudo\_syscalls.md](https://github.com/google/syzkaller/blob/master/docs/pseudo_syscalls.md)*

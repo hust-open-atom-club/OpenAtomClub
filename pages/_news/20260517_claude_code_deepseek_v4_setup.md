@@ -55,7 +55,7 @@ claude --version
 
 ## 第二步：获取 API Key
 
-前往 DeepSeek 开放平台<sup>[1]</sup> 注册并登录账号，进入控制台，点击“API keys”。
+前往 [DeepSeek 开放平台](https://platform.deepseek.com/usage) 注册并登录账号，进入控制台，点击“API keys”。
 
 ![](/assets/images/20260517_claude_code_deepseek_v4_setup/img-01.webp)
 
@@ -103,7 +103,7 @@ cd 你的项目目录claude
 
 ## 第四步：验证切换是否生效
 
-启动 Claude Code 后，随便问一个问题，比如“你是什么模型？”。随后，打开用量信息<sup>[2]</sup>页面，如果其中出现了消耗记录，则说明配置已生效。
+启动 Claude Code 后，随便问一个问题，比如“你是什么模型？”。随后，打开[用量信息](https://platform.deepseek.com/usage)页面，如果其中出现了消耗记录，则说明配置已生效。
 
 至此，本文就结束了。你已成功在 Claude Code 中配置了上下文长度 1M 的 `deepseek-v4` 模型。选择 `OPUS` 和 `SONNET` 模型时，实际由 `deepseek-v4-pro` 来回应；选择 `Haiku` 模型时，则由 `deepseek-v4-flash` 来回应。
 
@@ -120,13 +120,3 @@ cd 你的项目目录claude
 ```
 
 但根据我个人的使用体验，对于日常开发中的大多数需求来说，DeepSeek-V4 Pro 已完全够用。
-
-Reference
-
-\[1\]
-
-DeepSeek 开放平台: *[https://platform.deepseek.com/usage](https://platform.deepseek.com/usage)*
-
-\[2\]
-
-用量信息: *[https://platform.deepseek.com/usage](https://platform.deepseek.com/usage)*

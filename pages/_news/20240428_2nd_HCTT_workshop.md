@@ -28,14 +28,11 @@ header:
 3. HCTT官网地址：https://hctt.openatom.club
 4. 请在活动结束之前不要长时间离场；活动结束后会合影留念
 5. 本次活动要求自带电脑，其它硬件设备由活动提供
-6. 参与活动请提前阅读内核文档翻译[1]，并下载 lwn.git 内核仓库[2]
-
-
+6. 参与活动请提前阅读[内核文档翻译](https://github.com/hust-open-atom-club/TranslateProject/wiki/3.1-%E5%86%85%E6%A0%B8%E6%96%87%E6%A1%A3%E7%BF%BB%E8%AF%91%E6%8C%87%E5%8D%97)，并下载 [lwn.git 内核仓库](https://mirrors.hust.edu.cn/git/lwn.git)
 
 报名链接：
 
 https://ixy0caf7465.feishu.cn/share/base/form/shrcnEJitADxgajFd8qhGCocW9d
-
 
 飞书线上会议：
 
@@ -46,10 +43,3 @@ https://ixy0caf7465.feishu.cn/share/base/form/shrcnEJitADxgajFd8qhGCocW9d
 组织者: 慕冬亮，刘浩阳
 
 会议链接：https://vc.feishu.cn/j/624304672
-
-
-
-
-[1]: https://github.com/hust-open-atom-club/TranslateProject/wiki/3.1-%E5%86%85%E6%A0%B8%E6%96%87%E6%A1%A3%E7%BF%BB%E8%AF%91%E6%8C%87%E5%8D%97
-
-[2]: https://mirrors.hust.edu.cn/git/lwn.git

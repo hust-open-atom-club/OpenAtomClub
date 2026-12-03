@@ -11,9 +11,9 @@ header:
 
 ## 报告 Linux 内核错误
 
-在报告错误之前，请确保没有其他人已经重复报告过它. 最简单的方法是在 syzkaller 邮件列表<sup>[1]</sup>, syzkaller-bugs 邮件列表<sup>[2]</sup> 和 syzbot dashboard<sup>[3]</sup> 中搜索内核栈跟踪中存在的关键栈帧。
+在报告错误之前，请确保没有其他人已经重复报告过它. 最简单的方法是在 [syzkaller 邮件列表](https://groups.google.com/forum/#!forum/syzkaller), [syzkaller-bugs 邮件列表](https://groups.google.com/forum/#!forum/syzkaller-bugs) 和 [syzbot dashboard](https://syzkaller.appspot.com/upstream) 中搜索内核栈跟踪中存在的关键栈帧。
 
-请将发现的错误报告给 Linux 内核维护人员。要找出负责特定内核子系统的维护者列表，请使用 get\_maintainer.pl<sup>[4]</sup> 脚本：`./scripts/get_maintainer.pl -f guilty_file.c`。请将 `syzkaller@googlegroups.com` 添加到抄送列表。确保在报告中明确指出发生错误的确切内核分支和版本号。因为许多内核邮件列表不接受 HTML 格式的邮件，所以在发送报告时请使用纯文本模式。
+请将发现的错误报告给 Linux 内核维护人员。要找出负责特定内核子系统的维护者列表，请使用 [get_maintainer.pl](https://github.com/torvalds/linux/blob/master/scripts/get_maintainer.pl) 脚本：`./scripts/get_maintainer.pl -f guilty_file.c`。请将 `syzkaller@googlegroups.com` 添加到抄送列表。确保在报告中明确指出发生错误的确切内核分支和版本号。因为许多内核邮件列表不接受 HTML 格式的邮件，所以在发送报告时请使用纯文本模式。
 
 在提交报告前需要字斟句酌。如今，Linux 维护者被日益增加的 bug 报告所淹没，因此仅仅增加报告的提交量无助于解决内核错误本身。因此，您的报告越详细越具有可操作性，解决它的可能性就越大。请注意，人们更关心内核崩溃，如释放后使用（use-after-frees）或严重错误（panics）而非仅仅是 INFO 错误信息或者类似的信息，除非从报告中清楚地指出了到底在哪里出现了什么具体问题。如果有停顿（stalls）或挂起异常（hangs），只有在它们发生得足够频繁或能够定位错误原因时才报告它们。
 
@@ -23,7 +23,7 @@ header:
 
 ## 报告安全漏洞
 
-如果您确信发现的内核错误会带来潜在的安全威胁，请考虑按照以下说明进行操作。请注意，这些说明是基于我正在进行的工作和对当前过程的理解。现在这里<sup>[6]</sup>正在讨论这个说明。
+如果您确信发现的内核错误会带来潜在的安全威胁，请考虑按照以下说明进行操作。请注意，这些说明是基于我正在进行的工作和对当前过程的理解。[现在这里](http://seclists.org/oss-sec/2017/q3/242)正在讨论这个说明。
 
 如果您不想陷入这个复杂的披露过程，您可以：
 
@@ -44,7 +44,7 @@ header:
 要报告次要安全漏洞（例如本地拒绝服务（DOS）或本地信息泄漏），您应当：
 
 1. 如上所述，向内核开发人员公开报告错误，并等待错误修复被提交。或者，您可以自己开发并发送修复程序。
-2. 通过网页表单<sup>[7]</sup>向 MITRE 请求 CVE。描述内核错误的详细信息，并在请求中添加指向修复的链接 (`patchwork.kernel.org`, `git.kernel.org` 或者 `github.com`).
+2. 通过[网页表单](https://cveform.mitre.org/)向 MITRE 请求 CVE。描述内核错误的详细信息，并在请求中添加指向修复的链接 (`patchwork.kernel.org`, `git.kernel.org` 或者 `github.com`).
 3. 分配 CVE 后，将内核错误详细信息、CVE 编号和修复链接发送到 `oss-security@lists.openwall.com`.
 
 ### 报告主要安全漏洞
@@ -95,32 +95,6 @@ header:
 
 本文由 HCTT 翻译团队 原创翻译，华中科技大学开放原子开源俱乐部荣誉推出。
 
-### 参考资料
-
-\[1\]
-
-syzkaller 邮件列表: *[https://groups.google.com/forum/#!forum/syzkaller](https://groups.google.com/forum/#!forum/syzkaller)*
-
-\[2\]
-
-syzkaller-bugs 邮件列表: *[https://groups.google.com/forum/#!forum/syzkaller-bugs](https://groups.google.com/forum/#!forum/syzkaller-bugs)*
-
-\[3\]
-
-syzbot dashboard: *[https://syzkaller.appspot.com/upstream](https://syzkaller.appspot.com/upstream)*
-
-\[4\]
-
-get\_maintainer.pl: *[https://github.com/torvalds/linux/blob/master/scripts/get\_maintainer.pl](https://github.com/torvalds/linux/blob/master/scripts/get_maintainer.pl)*
-
 \[5\]
 
 如何执行它们: */docs/executing\_syzkaller\_programs.md*
-
-\[6\]
-
-*[http://seclists.org/oss-sec/2017/q3/242](http://seclists.org/oss-sec/2017/q3/242)*
-
-\[7\]
-
-网页表单: *[https://cveform.mitre.org/](https://cveform.mitre.org/)*

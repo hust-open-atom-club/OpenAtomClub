@@ -9,7 +9,7 @@ header:
   overlay_filter: 0.25
 ---
 
-`syz-verifier` 目前存在故障，无法进行编译/使用，请查看 待办事项列表中的问题<sup>[1]</sup>。
+`syz-verifier` 目前存在故障，无法进行编译/使用，请查看 [待办事项列表中的问题](https://github.com/google/syzkaller/issues/5976)。
 
 ## syz-verifier
 
@@ -72,12 +72,6 @@ ERRNO mismatches found for program:[=] io_uring_register$IORING_REGISTER_PERSONA
 选题：jxlpzqc 译者：Kozmosa 校对：yinchunyuan
 
 本文由 **HCTT翻译团队** 原创翻译，**华中科技大学开放原子开源俱乐部**荣誉推出。
-
-参考资料
-
-\[1\]
-
-待办事项列表中的问题: *[https://github.com/google/syzkaller/issues/5976](https://github.com/google/syzkaller/issues/5976)*
 
 \[2\]
 

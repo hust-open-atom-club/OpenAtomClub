@@ -15,7 +15,7 @@ header:
 
 本教程使用硬件：**HH-SCDAYU200** 套件
 
-以下描述摘自HiHope官网<sup>[1]</sup>
+以下描述摘自[HiHope官网](http://www.hihope.org/pro/pro1.aspx?mtt=54)
 
 - 基于瑞芯微 RK3568，集成双核心架构 GPU 以及高效能 NPU ；
 - 板载四核 64 位 Cortex-A55 处理器，采用 22nm 先进工艺，主频高达 2.0GHz；
@@ -187,7 +187,7 @@ hb set  #可交互式项目目标配置hb build
 
 下载HiHope官方提供的固件烧录工具`RKDevTool.exe`：
 
-RKDevTool.exe - Gitee<sup>[2]</sup>打开工具后如图：
+[RKDevTool.exe - Gitee](https://gitee.com/hihope_iot/docs/tree/master/HiHope_DAYU200/%E7%83%A7%E5%86%99%E5%B7%A5%E5%85%B7%E5%8F%8A%E6%8C%87%E5%8D%97)打开工具后如图：
 
 ![](/assets/images/20251027_openharmony_build_flash_dayu200/img-01.webp)
 
@@ -247,13 +247,3 @@ c. 松开按键， 稍等几秒后点击执行进行烧录
 ```
 pip3 uninstall ohos-buildpip3 install build/hb
 ```
-
-参考资料
-
-\[1\]
-
-HiHope官网: *[http://www.hihope.org/pro/pro1.aspx?mtt=54](http://www.hihope.org/pro/pro1.aspx?mtt=54)*
-
-\[2\]
-
-RKDevTool.exe - Gitee: *[https://gitee.com/hihope\_iot/docs/tree/master/HiHope\_DAYU200/%E7%83%A7%E5%86%99%E5%B7%A5%E5%85%B7%E5%8F%8A%E6%8C%87%E5%8D%97](https://gitee.com/hihope_iot/docs/tree/master/HiHope_DAYU200/%E7%83%A7%E5%86%99%E5%B7%A5%E5%85%B7%E5%8F%8A%E6%8C%87%E5%8D%97)*

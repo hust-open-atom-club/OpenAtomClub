@@ -25,7 +25,7 @@ OpenHarmony 主线代码持续演进。除了固定的 Release 版本外，OpenH
 
 ### 一、下载原始构建产物
 
-进入OpenHarmony CI 每日构建页面：每日构建 | OpenHarmony CI<sup>[1]</sup>，选择项目 `openharmony`、分支 `master`，可以查看当前主线的不同构建流水线。
+进入OpenHarmony CI 每日构建页面：[每日构建 | OpenHarmony CI](https://dcp.openharmony.cn/workbench/cicd/dailybuild/dailylist)，选择项目 `openharmony`、分支 `master`，可以查看当前主线的不同构建流水线。
 
 ![](/assets/images/20260905_openharmony_master_qemu_tutorial/img-01.webp)
 
@@ -138,7 +138,7 @@ $dst = 'D:\OHOS_VM\images'$required = 'Image', 'ramdisk.img', 'system.img', 'ven
 
 ### 1\. 下载并安装 Windows 版 QEMU
 
-进入 QEMU 官方下载页面：QEMU for Windows – Installers (64 bit)<sup>[2]</sup>，并下载QEMU安装程序：
+进入 QEMU 官方下载页面：[QEMU for Windows – Installers (64 bit)](https://qemu.weilnetz.de/w64/)，并下载QEMU安装程序：
 
 ![](/assets/images/20260905_openharmony_master_qemu_tutorial/img-05.webp)
 
@@ -174,7 +174,7 @@ D:\Program Files\qemu
 python --version
 ```
 
-可以在Download Python |<sup>[3]</sup>Python.org<sup>[4]</sup>下载符合要求的版本。
+可以在[Download Python |](https://www.python.org/downloads/)[Python.org](http://Python.org)下载符合要求的版本。
 
 ## 第三部分 启动虚拟机
 
@@ -299,21 +299,3 @@ python $launcher --profile $profile --images $images --qemu-dir $qemuDir reset -
 \> ❝
 \> 
 \> 注意：启动器默认对每个 qcow2 驱动使用 `cache=none`（即 Windows 上的 O\_DIRECT 直写）。在部分 Windows 环境下，`qemu-img info` 能正常识别镜像文件，但 `qemu-system` 用 `cache=none` 打开时却报 `Image is not in qcow2 format`，这是 O\_DIRECT 直写与 qcow2/raw backing 组合不兼容所致。加 `--disk-cache writeback` 改为回写缓存即可稳定启动；`writeback` 会在 QEMU 关闭时把写入刷到磁盘，不推荐用 `unsafe`，因为存在数据丢失风险。备选方案是设置环境变量 `QEMU_DISK_CACHE=writeback`。
-
-Reference
-
-\[1\]
-
-每日构建 | OpenHarmony CI: *[https://dcp.openharmony.cn/workbench/cicd/dailybuild/dailylist](https://dcp.openharmony.cn/workbench/cicd/dailybuild/dailylist)*
-
-\[2\]
-
-QEMU for Windows – Installers (64 bit): *[https://qemu.weilnetz.de/w64/](https://qemu.weilnetz.de/w64/)*
-
-\[3\]
-
-Download Python |: *[https://www.python.org/downloads/](https://www.python.org/downloads/)*
-
-\[4\]
-
-Python.org: *[http://Python.org](http://Python.org)*

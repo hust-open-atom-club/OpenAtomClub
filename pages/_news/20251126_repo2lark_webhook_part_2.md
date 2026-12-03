@@ -11,7 +11,7 @@ header:
 
 ## 利用 Repo2Lark 转发 Github Webhook 事件到飞书
 
-在上一篇文章中，我们介绍了 Repo2Lark 的工作原理和本地部署方法，接下来我们将详细介绍 Repo2Lark 转发 Webhook 事件的详细步骤。除本篇文章之外，读者还可自行参考[这篇文章](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247487767&idx=1&sn=c0e20a100a2e9ddf0af453ec5d5c8562&scene=21#wechat_redirect)和 Github<sup>[1]</sup> 上给出的配置方法。需注意，如果是本地部署 Repo2Lark，使用时需要进行内网穿透。所以比较推荐使用 Zeabur 上的公网环境，接下来也通过公网环境进行演示。
+在上一篇文章中，我们介绍了 Repo2Lark 的工作原理和本地部署方法，接下来我们将详细介绍 Repo2Lark 转发 Webhook 事件的详细步骤。除本篇文章之外，读者还可自行参考[这篇文章](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247487767&idx=1&sn=c0e20a100a2e9ddf0af453ec5d5c8562&scene=21#wechat_redirect)和 [Github](https://github.com/jingfelix/Repo2Lark) 上给出的配置方法。需注意，如果是本地部署 Repo2Lark，使用时需要进行内网穿透。所以比较推荐使用 Zeabur 上的公网环境，接下来也通过公网环境进行演示。
 
 ## 创建飞书群聊机器人
 
@@ -60,9 +60,3 @@ git commit --allow-empty -m "your commit message" #这是用来创建一个空�
 ![](/assets/images/20251126_repo2lark_webhook_part_2/img-07.webp)
 
 如果出现错误，可以按照这一篇和[上一篇文章](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247488170&idx=1&sn=15147b97462d01d020b59ec26a886abd&scene=21#wechat_redirect)给出的步骤逐步排查。
-
-参考资料
-
-\[1\]
-
-Github 源代码地址: *[https://github.com/jingfelix/Repo2Lark](https://github.com/jingfelix/Repo2Lark)*

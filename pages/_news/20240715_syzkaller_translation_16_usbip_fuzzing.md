@@ -28,7 +28,7 @@ CONFIG_USBIP_CORE=yCONFIG_USBIP_VHCI_HCD=yCONFIG_USBIP_VHCI_HC_PORTS=8CONFIG_USB
 
 ### 伪系统调用
 
-目前，Syzkaller 定义了一个 USB/IP 伪系统调用和一个 USB/IP 特定的写系统调用（参见此处<sup>[1]</sup>获取伪系统调用和此处<sup>[2]</sup>获取其 syzkaller 描述）：
+目前，Syzkaller 定义了一个 USB/IP 伪系统调用和一个 USB/IP 特定的写系统调用（参见[此处](https://github.com/google/syzkaller/blob/master/executor/common_linux.h)获取伪系统调用和[此处](https://github.com/google/syzkaller/blob/master/sys/linux/usbip.txt)获取其 syzkaller 描述）：
 
 `syz_usbip_server_init` 设置 USB/IP 服务器。它创建一对连接的套接字并打开 `/sys/devices/platform/vhci_hcd.0/attach` 文件。随后，这个伪系统调用将 USB/IP 客户端的套接字描述符以及用于 USB/IP 连接的端口号、USB 设备 ID 和 USB 设备速度写入该文件，以便 USB/IP 客户端和服务器之间开始通信，并且客户端的内核可以从服务器接收 USB/IP 数据包。
 
@@ -38,13 +38,3 @@ CONFIG_USBIP_CORE=yCONFIG_USBIP_VHCI_HCD=yCONFIG_USBIP_VHCI_HC_PORTS=8CONFIG_USB
 
 1. 对 USB/IP 的服务器端进行模糊测试。
 2. 收集来自 USB/IP 内核代码的覆盖率。
-
-### 参考资料
-
-\[1\]
-
-*[https://github.com/google/syzkaller/blob/master/executor/common\_linux.h](https://github.com/google/syzkaller/blob/master/executor/common_linux.h)*
-
-\[2\]
-
-*[https://github.com/google/syzkaller/blob/master/sys/linux/usbip.txt](https://github.com/google/syzkaller/blob/master/sys/linux/usbip.txt)*

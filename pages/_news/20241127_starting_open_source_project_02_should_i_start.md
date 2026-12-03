@@ -31,7 +31,7 @@ header:
 
 在某些时候，我创建了一个自己正在使用的自定义 UIAlertView，我决定将它开源。所以我修改它使其更有活力，并把它上传到了 GitHub。我还写了我的第一个文档，解释给其他开发人员如何在他们的项目中使用它。很可能没有人会去使用它，因为它是一个简单的项目，但我的贡献让我感觉很好。
 
-— @mavris, “自学的软件开发者：为什么开源对我们那么重要”<sup>[1]</sup>
+— @mavris, [“自学的软件开发者：为什么开源对我们那么重要”](https://medium.com/rocknnull/self-taught-software-engineers-why-open-source-is-important-to-us-fe2a3473a576)
 
 随着你的项目增长，你的社区可能不仅需要你的代码。回应问题，审查代码和传播你的项目都会成为开源项目中的重要任务。
 
@@ -45,26 +45,12 @@ header:
 
 当你开始开源一个项目时，确保您的管理流程考虑到您项目周围社区的贡献和能力很重要。不要害怕让那些没有在你的企业中受雇的贡献者参与项目的关键部分 - 尤其如果他们是频繁的贡献者的话。
 
-— @captainsafia, “所以你想开源一个项目，是吗？”<sup>[2]</sup>
+— @captainsafia, [“所以你想开源一个项目，是吗？”](https://dev.to/captainsafia/so-you-wanna-open-source-a-project-eh-5779)
 
 ### 加入其他项目
 
 如果你的目标是学习如何与他人合作或了解开源的工作方式，请考虑为现有项目做出贡献。从你已经使用并喜欢的项目开始。像修复拼写错误或更新文档简单的事也能为项目做出贡献。
 
-如果你不知道如何开始成为贡献者，请查看我们的如何贡献开源指南。<sup>[3]\<br\></sup>
+如果你不知道如何开始成为贡献者，请查看我们的[如何贡献开源指南](https://opensource.guide/zh-hans/how-to-contribute/)。
 
 转载自：Open Source Guides([https://opensource.guide/zh-hans/starting-a-project/](https://opensource.guide/zh-hans/starting-a-project/))
-
-参考资料
-
-\[1\]
-
-“自学的软件开发者：为什么开源对我们那么重要”: *[https://medium.com/rocknnull/self-taught-software-engineers-why-open-source-is-important-to-us-fe2a3473a576](https://medium.com/rocknnull/self-taught-software-engineers-why-open-source-is-important-to-us-fe2a3473a576)*
-
-\[2\]
-
-“所以你想开源一个项目，是吗？”: *[https://dev.to/captainsafia/so-you-wanna-open-source-a-project-eh-5779](https://dev.to/captainsafia/so-you-wanna-open-source-a-project-eh-5779)*
-
-\[3\]
-
-如何贡献开源指南。: *[https://opensource.guide/zh-hans/how-to-contribute/](https://opensource.guide/zh-hans/how-to-contribute/)*

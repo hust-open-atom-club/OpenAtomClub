@@ -31,7 +31,7 @@ header:
 ./tools/testing/kunit/kunit.py run --make_options LLVM=1 --arch x86_64 --kconfig_add CONFIG_RUST=y
 ```
 
-或者，KUnit 也可以在内核启动时以内置方式运行。获取更多 KUnit 信息，请参阅KUnit - Linux Kernel Unit Testing<sup>[1]</sup>。 关于内核内置与命令行测试的详细信息，请参阅 KUnit Architecture<sup>[2]</sup>。
+或者，KUnit 也可以在内核启动时以内置方式运行。获取更多 KUnit 信息，请参阅[KUnit - Linux Kernel Unit Testing](https://docs.kernel.org/dev-tools/kunit/index.html)。 关于内核内置与命令行测试的详细信息，请参阅 [KUnit Architecture](https://docs.kernel.org/dev-tools/kunit/architecture.html)。
 
 要使用这些 KUnit 文档测试，需要在内核配置中启用以下选项：
 
@@ -57,7 +57,7 @@ CONFIG_KUNIT   Kernel hacking -> Kernel Testing and Coverage -> KUnit - Enable s
 KTAP version 11..1    KTAP version 1    # Subtest: rust_doctests_kernel    1..59    # rust_doctest_kernel_build_assert_rs_0.location: rust/kernel/build_assert.rs:13    ok 1 rust_doctest_kernel_build_assert_rs_0    # rust_doctest_kernel_build_assert_rs_1.location: rust/kernel/build_assert.rs:56    ok 2 rust_doctest_kernel_build_assert_rs_1    # rust_doctest_kernel_init_rs_0.location: rust/kernel/init.rs:122    ok 3 rust_doctest_kernel_init_rs_0    ...    # rust_doctest_kernel_types_rs_2.location: rust/kernel/types.rs:150    ok 59 rust_doctest_kernel_types_rs_2# rust_doctests_kernel: pass:59 fail:0 skip:0 total:59# Totals: pass:59 fail:0 skip:0 total:59ok 1 rust_doctests_kernel
 ```
 
-文档测试中，也可以正常使用运算符 ?<sup>[3]</sup> ，例如：
+文档测试中，也可以正常使用运算符 [?](https://doc.rust-lang.org/reference/expressions/operator-expr.html) ，例如：
 
 ```
 /// ```/// # use kernel::{spawn_work_item, workqueue};/// spawn_work_item!(workqueue::system(), || pr_info!("x\n"))?;/// # Ok::<(), Error>(())/// ```
@@ -75,7 +75,7 @@ Rust 测试中常用的断言宏是来自 Rust 标准库（`core`）中的 `asse
 
 当前有一个限制：KUnit 不支持在其他任务中执行断言。 因此，如果断言真的失败了，我们只是简单地把错误打印到内核日志里。 另外，文档测试不适用于非公开的函数。
 
-作为文档中的测试示例，应当像 “实际代码” 一样编写。 例如：不要使用 `unwrap()` 或 `expect()`，请使用 ?<sup>[4]</sup> 运算符。 更多背景信息，请参阅：
+作为文档中的测试示例，应当像 “实际代码” 一样编写。 例如：不要使用 `unwrap()` 或 `expect()`，请使用 [?](https://doc.rust-lang.org/reference/expressions/operator-expr.html) 运算符。 更多背景信息，请参阅：
 
 \> ★
 \> 
@@ -99,7 +99,7 @@ Rust 测试中常用的断言宏是来自 Rust 标准库（`core`）中的 `asse
 KTAP version 1# Subtest: rust_kernel_mymod# speed: normal1..1# test_f.speed: normalok 1 test_fok 1 rust_kernel_mymod
 ```
 
-与文档测试类似，`assert!` 和 `assert_eq!` 宏被映射回 KUnit 并且不会发生 panic。 同样，支持 ?<sup>[5]</sup> 运算符， 测试函数可以什么都不返回（单元类型 `()`）或 `Result`（任何 `Result<T, E>`）。例如：
+与文档测试类似，`assert!` 和 `assert_eq!` 宏被映射回 KUnit 并且不会发生 panic。 同样，支持 [?](https://doc.rust-lang.org/reference/expressions/operator-expr.html) 运算符， 测试函数可以什么都不返回（单元类型 `()`）或 `Result`（任何 `Result<T, E>`）。例如：
 
 ```
 #[kunit_tests(rust_kernel_mymod)]mod tests {    use super::*;    #[test]    fn test_g() -> Result {        let x = g()?;        assert_eq!(x, 30);        Ok(())    }}
@@ -143,36 +143,10 @@ Kselftests 会在内核源码树中构建，以便在运行相同版本内核的
 make TARGETS="rust" kselftest
 ```
 
-请参阅 Linux Kernel Selftests<sup>[6]</sup> 文档以获取更多信息。
+请参阅 [Linux Kernel Selftests](https://docs.kernel.org/dev-tools/kselftest.html) 文档以获取更多信息。
 
 译自：[https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/rust/testing.rst](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/rust/testing.rst)
 
 选题：mudongliang 译者：benx-guo 校对：mudongliang
 
 本文由 **HCTT 翻译团队** 原创翻译，**华中科技大学开放原子开源俱乐部**荣誉推出。
-
-参考资料
-
-\[1\]
-
-KUnit - Linux Kernel Unit Testing: *[https://docs.kernel.org/dev-tools/kunit/index.html](https://docs.kernel.org/dev-tools/kunit/index.html)*
-
-\[2\]
-
-KUnit Architecture: *[https://docs.kernel.org/dev-tools/kunit/architecture.html](https://docs.kernel.org/dev-tools/kunit/architecture.html)*
-
-\[3\]
-
-The question mark operator: *[https://doc.rust-lang.org/reference/expressions/operator-expr.html](https://doc.rust-lang.org/reference/expressions/operator-expr.html)#the\-question-mark-operator*
-
-\[4\]
-
-The question mark operator: *[https://doc.rust-lang.org/reference/expressions/operator-expr.html](https://doc.rust-lang.org/reference/expressions/operator-expr.html)#the\-question-mark-operator*
-
-\[5\]
-
-The question mark operator: *[https://doc.rust-lang.org/reference/expressions/operator-expr.html](https://doc.rust-lang.org/reference/expressions/operator-expr.html)#the\-question-mark-operator*
-
-\[6\]
-
-Linux Kernel Selftests: *[https://docs.kernel.org/dev-tools/kselftest.html](https://docs.kernel.org/dev-tools/kselftest.html)*

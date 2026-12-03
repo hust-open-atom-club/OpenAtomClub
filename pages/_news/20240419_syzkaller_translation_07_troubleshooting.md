@@ -65,9 +65,9 @@ CONFIG_CMDLINE_BOOL=yCONFIG_CMDLINE="net.ifnames=0"
 
 将 kcov 测试程序的十六进制输出传递给 **`addr2line -a -i -f -e $VMLINUX`**（其中 **`VMLINUX`** 是 vmlinux 文件，从 **`kernel_obj`** 配置值获取），以确认内核符号可用。
 
-也可以查看此处<sup>[1]</sup>了解通用的故障排除建议。
+也可以查看[此处](https://github.com/google/syzkaller/docs/troubleshooting.md)了解通用的故障排除建议。
 
-如果以上方法都没有帮助，请在错误追踪器<sup>[2]</sup>上提交错误，或直接通过 syzkaller@googlegroups.com 邮件列表询问我们。请在问题中包含您使用的 syzkaller 版本和 **`-debug`** 标志启用时的 **`syz-manager`** 输出（如果适用的话）。
+如果以上方法都没有帮助，请在[错误追踪器](https://github.com/google/syzkaller/issues)上提交错误，或直接通过 syzkaller@googlegroups.com 邮件列表询问我们。请在问题中包含您使用的 syzkaller 版本和 **`-debug`** 标志启用时的 **`syz-manager`** 输出（如果适用的话）。
 
 ---
 
@@ -76,7 +76,3 @@ CONFIG_CMDLINE_BOOL=yCONFIG_CMDLINE="net.ifnames=0"
 **选题：** jxlpzqc **译者：** wyywwi **校对：**mudongliang
 
 本文由 HCTT 翻译团队原创翻译，华中科技大学开放原子开源俱乐部荣誉推出。
-
-\[1\][https://github.com/google/syzkaller/docs/troubleshooting.md](https://github.com/google/syzkaller/docs/troubleshooting.md)
-
-\[2\][https://github.com/google/syzkaller/issues](https://github.com/google/syzkaller/issues)

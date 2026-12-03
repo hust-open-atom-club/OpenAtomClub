@@ -9,7 +9,7 @@ header:
   overlay_filter: 0.25
 ---
 
-syzkaller 已支持对网络栈的外部模糊测试。这是通过使用 TUN/TAP<sup>[1]</sup> 接口来实现的. 它允许设置一个虚拟网络接口，并将从外部网络接收到的数据包发送到内核。这触发了真实数据包通过真实网络接口传递的相同路径(除了驱动层)。
+syzkaller 已支持对网络栈的外部模糊测试。这是通过使用 [TUN/TAP](https://www.kernel.org/doc/Documentation/networking/tuntap.txt) 接口来实现的. 它允许设置一个虚拟网络接口，并将从外部网络接收到的数据包发送到内核。这触发了真实数据包通过真实网络接口传递的相同路径(除了驱动层)。
 
 您需要启用 `CONFIG_TUN` 内核配置来开启外部网络模糊测试。关于如何设置虚拟接口，请参考 executor/common\_linux.h<sup>[2]</sup> 中的 `initialize_tun()` 函数。
 
@@ -17,7 +17,7 @@ syzkaller 已支持对网络栈的外部模糊测试。这是通过使用 TUN/TA
 
 由于模糊测试可能在同一个虚拟机实例内的多个执行器进程中进行，我们需要一种方式来隔离不同执行器的虚拟网络。目前，这是通过为每个执行器创建一个虚拟接口，并为这些接口分配不同的 MAC 地址、IPv4 地址和 IPv6 地址来实现。然后，模板描述利用 `proc` 类型来为每个执行器生成适当的地址。
 
-由于许多网络协议需要将校验和字段嵌入到数据包中，因此支持描述此类字段。这里存在一个 `csum` 类型，目前支持两种不同类型的校验和计算：Internet 校验和 the Internet checksum<sup>[4]</sup> : `csum[parent, inet, int16be]`, 以及类似于 TCP 的伪头部校验和: `csum[tcp_packet, pseudo, IPPROTO_TCP, int16be]`。在通过虚拟接口发送数据包之前，这些校验和会被计算并嵌入其中。这里还有一个很好的特性：当 syzkaller 生成 C 语言 reproducer 时，它也会生成代码并在运行时重新计算校验和。
+由于许多网络协议需要将校验和字段嵌入到数据包中，因此支持描述此类字段。这里存在一个 `csum` 类型，目前支持两种不同类型的校验和计算：Internet 校验和 [the Internet checksum](https://tools.ietf.org/html/rfc1071) : `csum[parent, inet, int16be]`, 以及类似于 TCP 的伪头部校验和: `csum[tcp_packet, pseudo, IPPROTO_TCP, int16be]`。在通过虚拟接口发送数据包之前，这些校验和会被计算并嵌入其中。这里还有一个很好的特性：当 syzkaller 生成 C 语言 reproducer 时，它也会生成代码并在运行时重新计算校验和。
 
 通过使用 `syz_emit_ethernet` and `syz_extract_tcp_res` 以下 syzkaller 程序能够建立基于 IPv4 的 TCP 连接：
 
@@ -43,12 +43,6 @@ mmap(&(0x7f0000000000/0x10000)=nil, (0x10000), 0x3, 0x32, 0xffffffffffffffff, 0x
 Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program nametcp6       0      0 :::20001                :::*                    LISTEN      5527/a.outtcp6       0      0 fe80::aa:20001          fe80::bb:20000          ESTABLISHED 5527/a.out
 ```
 
-### 参考资料
-
-\[1\]
-
-TUN/TAP: *[https://www.kernel.org/doc/Documentation/networking/tuntap.txt](https://www.kernel.org/doc/Documentation/networking/tuntap.txt)*
-
 \[2\]
 
 executor/common\_linux.h: */executor/common\_linux.h*
@@ -56,7 +50,3 @@ executor/common\_linux.h: */executor/common\_linux.h*
 \[3\]
 
 sys/linux/vnet.txt: */sys/linux/vnet.txt*
-
-\[4\]
-
-the Internet checksum: *[https://tools.ietf.org/html/rfc1071](https://tools.ietf.org/html/rfc1071)*

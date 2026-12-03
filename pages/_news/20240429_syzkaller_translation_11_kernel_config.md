@@ -9,7 +9,7 @@ header:
   overlay_filter: 0.25
 ---
 
-`syzkaller` 推荐的内核配置一览。参考配置详见 syzbot config<sup>[1]</sup>。
+`syzkaller` 推荐的内核配置一览。参考配置详见 [syzbot config](https://github.com/google/syzkaller/dashboard/config/linux/upstream-apparmor-kasan.config)。
 
 ## Syzkaller 功能
 
@@ -25,7 +25,7 @@ CONFIG_KCOV=yCONFIG_KCOV_INSTRUMENT_ALL=yCONFIG_KCOV_ENABLE_COMPARISONS=yCONFIG_
     kcov: support comparison operands collection    kcov: fix comparison callback signature
 ```
 
-使用 内核内存泄露检测器 (kmemleak)<sup>[2]</sup> 检测内存泄漏：
+使用 [内核内存泄露检测器 (kmemleak)](https://github.com/hust-open-atom-club/TranslateProject/blob/master/sources/kernel/20240301%20Kernel%20Memory%20Leak%20Detector.md) 检测内存泄漏：
 
 ```
 CONFIG_DEBUG_KMEMLEAK=y
@@ -57,13 +57,13 @@ CONFIG_USER_NS=y
 
 为了能够在虚拟机中运行，通常需要 `make kvm_guest.config`。
 
-tools/create-image.sh<sup>[3]</sup> 生成的 Debian 镜像还需要：
+[tools/create-image.sh](https://github.com/google/syzkaller/tools/create-image.sh) 生成的 Debian 镜像还需要：
 
 ```
 CONFIG_CONFIGFS_FS=yCONFIG_SECURITYFS=y
 ```
 
-推荐关闭如下配置（如果你的内核没有 arm64: setup: introduce kaslr\_offset()<sup>[4]</sup>和 kcov: make kcov work properly with KASLR enabled<sup>[5]</sup>两个代码提交，则如下配置必须关闭）：
+推荐关闭如下配置（如果你的内核没有 [arm64: setup: introduce kaslr_offset()](https://github.com/torvalds/linux/commit/7ede8665f27cde7da69e8b2fbeaa1ed0664879c5)和 [kcov: make kcov work properly with KASLR enabled](https://github.com/torvalds/linux/commit/4983f0ab7ffaad1e534b21975367429736475205)两个代码提交，则如下配置必须关闭）：
 
 ```
 # CONFIG_RANDOMIZE_BASE is not set
@@ -77,7 +77,7 @@ CONFIG_CMDLINE_BOOL=yCONFIG_CMDLINE="net.ifnames=0"
 
 ## 漏洞检测配置
 
-Syzkaller 可与KASAN<sup>[6]</sup> （内核上游配置为 `CONFIG_KASAN=y`），KTSAN<sup>[7]</sup> （原型可用），KMSAN<sup>[8]</sup> （原型可用），或者 KUBSAN<sup>[9]</sup> (内核上游配置为 `CONFIG_UBSAN=y`) 配合使用。
+Syzkaller 可与[KASAN](https://kernel.org/doc/html/latest/dev-tools/kasan.html) （内核上游配置为 `CONFIG_KASAN=y`），[KTSAN](https://github.com/google/ktsan) （原型可用），[KMSAN](https://github.com/google/kmsan) （原型可用），或者 [KUBSAN](https://kernel.org/doc/html/latest/dev-tools/ubsan.html) (内核上游配置为 `CONFIG_UBSAN=y`) 配合使用。
 
 为检测释放后使用和越界访问漏洞，启用 `KASAN`：
 
@@ -108,41 +108,3 @@ CONFIG_LOCKDEP=yCONFIG_PROVE_LOCKING=yCONFIG_DEBUG_ATOMIC_SLEEP=yCONFIG_PROVE_RC
 ```
 CONFIG_DEFAULT_HUNG_TASK_TIMEOUT=140CONFIG_RCU_CPU_STALL_TIMEOUT=100
 ```
-
-### 参考资料
-
-\[1\]
-
-syzbot config: *[https://github.com/google/syzkaller/dashboard/config/linux/upstream-apparmor-kasan.config](https://github.com/google/syzkaller/dashboard/config/linux/upstream-apparmor-kasan.config)*
-
-\[2\]
-
-内核内存泄露检测器 (kmemleak): *[https://github.com/hust-open-atom-club/TranslateProject/blob/master/sources/kernel/20240301%20Kernel%20Memory%20Leak%20Detector.md](https://github.com/hust-open-atom-club/TranslateProject/blob/master/sources/kernel/20240301%20Kernel%20Memory%20Leak%20Detector.md)*
-
-\[3\]
-
-tools/create-image.sh: *[https://github.com/google/syzkaller/tools/create-image.sh](https://github.com/google/syzkaller/tools/create-image.sh)*
-
-\[4\]
-
-arm64: setup: introduce kaslr\_offset(): *[https://github.com/torvalds/linux/commit/7ede8665f27cde7da69e8b2fbeaa1ed0664879c5](https://github.com/torvalds/linux/commit/7ede8665f27cde7da69e8b2fbeaa1ed0664879c5)*
-
-\[5\]
-
-kcov: make kcov work properly with KASLR enabled: *[https://github.com/torvalds/linux/commit/4983f0ab7ffaad1e534b21975367429736475205](https://github.com/torvalds/linux/commit/4983f0ab7ffaad1e534b21975367429736475205)*
-
-\[6\]
-
-KASAN: *[https://kernel.org/doc/html/latest/dev-tools/kasan.html](https://kernel.org/doc/html/latest/dev-tools/kasan.html)*
-
-\[7\]
-
-KTSAN: *[https://github.com/google/ktsan](https://github.com/google/ktsan)*
-
-\[8\]
-
-KMSAN: *[https://github.com/google/kmsan](https://github.com/google/kmsan)*
-
-\[9\]
-
-KUBSAN: *[https://kernel.org/doc/html/latest/dev-tools/ubsan.html](https://kernel.org/doc/html/latest/dev-tools/ubsan.html)*

@@ -11,15 +11,15 @@ header:
 
 (本文转载自知乎上Hammour Yue的文章：[https://zhuanlan.zhihu.com/p/618685170](https://zhuanlan.zhihu.com/p/618685170) )
 
-经过之前的讨论，对diffusion已经有了大致的认识，包括定义、训练过程、采样过程和相关的简单改进。为了更深入的学习，我们需要从不同的视角和更高维的观点来看待这个过程。在《概率视角下的生成模型<sup>[1]</sup>》这篇文章中已经从隐变量角度出发，从概率的视角推导和建模了diffusion模型，提供了跟加噪去噪理解diffusion不一样的观点，未来还需要探讨从得分匹配（Score Matching）和随机微分方程（Stochastic Differential Equation）的角度理解diffusion模型。
+经过之前的讨论，对diffusion已经有了大致的认识，包括定义、训练过程、采样过程和相关的简单改进。为了更深入的学习，我们需要从不同的视角和更高维的观点来看待这个过程。在《[概率视角下的生成模型](https://zhuanlan.zhihu.com/p/611466195)》这篇文章中已经从隐变量角度出发，从概率的视角推导和建模了diffusion模型，提供了跟加噪去噪理解diffusion不一样的观点，未来还需要探讨从得分匹配（Score Matching）和随机微分方程（Stochastic Differential Equation）的角度理解diffusion模型。
 
-这篇文章主要是沿着Yang Song大佬的这篇博客Generative Modeling by Estimating Gradients of the Data Distribution<sup>[2]</sup>，将得分匹配算法、郎之万方程采样等方法逐渐与diffusion联系起来，感兴趣的读者非常建议直接阅读原文！
+这篇文章主要是沿着Yang Song大佬的这篇博客[Generative Modeling by Estimating Gradients of the Data Distribution](https://yang-song.net/blog/2021/score/)，将得分匹配算法、郎之万方程采样等方法逐渐与diffusion联系起来，感兴趣的读者非常建议直接阅读原文！
 
 ## 重申基于MCMC的EBM模型
 
 首先再回想一下我们的最终目的：合理的建模并估计出数据分布 ，使其尽量逼近期望真实数据分布，这样就能从中采样，不断生成新的数据了。也可以不严格的说，只要能生成符合分布的数据，哪怕不知道的模型，那也相当于达到了我们的最终目的。在《概率视角下的生成模型》介绍过，EBM模型是假设，接着对 做出估计，估计的方法是优化Fisher散度：
 
-其中 ，称为得分（Score），并且可以利用一些方法等价求解<sup>[3]</sup>。神奇的是，我们可以利用朗之万方程（Langevin Equation）从 中采样得到 ：
+其中 ，称为得分（Score），并且可以利用一些方法[等价求解](https://www.jmlr.org/papers/volume6/hyvarinen05a/hyvarinen05a.pdf)。神奇的是，我们可以利用朗之万方程（Langevin Equation）从 中采样得到 ：
 
 其中 。当时，那么从任意分布采样得到的，经过足够多次迭代后，也就是时，。这个方程也可以这样理解，在分布的空间中（例如图1）的任意位置先随机初始化，每次迭代更新的新位置 () 是原来的位置 () 沿着梯度的方向走一小步 ()，接着再微微随机扰动一下 ()，反复迭代后，就会慢慢趋于稳定，逼近概率密度最大的值 ()。
 
@@ -80,17 +80,10 @@ alt text
 
 值得一提的是，对于训练过程：
 
-由于是由加噪声得来的，因此根据论文<sup>[4]</sup>，可以将损失函数写成：
+由于是由加噪声得来的，因此根据[论文](https://www.iro.umontreal.ca/~vincentp/Publications/smdae_techreport.pdf)，可以将损失函数写成：
 
 其中 服从正态分布，因此：
 
 与 (4) 相比，减少了一次求导运算。
 
 因此，基于得分匹配和朗之万方程的EBM模型和Diffusion的模型联系十分紧密，从另一个视角揭示了Diffusion模型的本质，方便我们更加深入理解和优化Diffusion模型。
-
-#### 引用链接
-
-`[1]` 概率视角下的生成模型: *[https://zhuanlan.zhihu.com/p/611466195](https://zhuanlan.zhihu.com/p/611466195)*  
-`[2]` Generative Modeling by Estimating Gradients of the Data Distribution: *[https://yang-song.net/blog/2021/score/](https://yang-song.net/blog/2021/score/)*  
-`[3]` Estimation-of-Non-Normalized-Statistical-Models-by-Score-Matching: *[https://www.jmlr.org/papers/volume6/hyvarinen05a/hyvarinen05a.pdf](https://www.jmlr.org/papers/volume6/hyvarinen05a/hyvarinen05a.pdf)。*  
-`[4]` A Connection Between Score Matching andDenoising Autoencoders: *[https://www.iro.umontreal.ca/~vincentp/Publications/smdae\_techreport.pdf](https://www.iro.umontreal.ca/~vincentp/Publications/smdae_techreport.pdf)*

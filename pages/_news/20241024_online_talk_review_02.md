@@ -58,20 +58,6 @@ A(龙进)：只要参与进来就会有贡献。比如，我们学校有一名�
 
 附：开源操作系统训练营-华科线上宣讲系列活动介绍
 
-宣讲回放：b站链接<sup>[1]</sup>
+宣讲回放：[b站链接](https://www.bilibili.com/video/BV1U3yqYKEJD/?spm_id_from=333.999.0.0&vd_source=ae115ac7125d35a3214b2d8361d52eff)
 
-宣讲PPT：可以在华科开放原子俱乐部官方GitHub账号下载<sup>[2]</sup>或者在网盘下载<sup>[3]</sup>
-
-参考资料
-
-\[1\]
-
-b站链接: *[https://www.bilibili.com/video/BV1U3yqYKEJD/?spm\_id\_from=333.999.0.0&vd\_source=ae115ac7125d35a3214b2d8361d52eff](https://www.bilibili.com/video/BV1U3yqYKEJD/?spm_id_from=333.999.0.0&vd_source=ae115ac7125d35a3214b2d8361d52eff)*
-
-\[2\]
-
-GitHub账号下载: *[https://github.com/hust-open-atom-club/docs](https://github.com/hust-open-atom-club/docs)*
-
-\[3\]
-
-网盘下载: *[https://pan.quark.cn/s/414fb2365b80](https://pan.quark.cn/s/414fb2365b80)*
+宣讲PPT：可以在华科开放原子俱乐部官方[GitHub账号下载](https://github.com/hust-open-atom-club/docs)或者在[网盘下载](https://pan.quark.cn/s/414fb2365b80)

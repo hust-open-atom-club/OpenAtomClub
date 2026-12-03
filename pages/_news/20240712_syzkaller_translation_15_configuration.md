@@ -11,20 +11,10 @@ header:
 
 ## 配置
 
-Syzkaller 系统中的 `syz-manager` 进程操作由一个配置文件控制，该文件在调用时通过 `-config` 选项传递。这个配置可基于示例<sup>[1]</sup>进行编写。文件为 JSON 格式，包含多个参数<sup>[2]</sup>。
+Syzkaller 系统中的 `syz-manager` 进程操作由一个配置文件控制，该文件在调用时通过 `-config` 选项传递。这个配置可基于[示例](https://github.com/google/syzkaller/blob/master/pkg/mgrconfig/testdata/qemu.cfg)进行编写。文件为 JSON 格式，包含[多个参数](https://github.com/google/syzkaller/blob/master/pkg/mgrconfig/config.go)。
 
 译自：[https://github.com/google/syzkaller/blob/master/docs/configuration.md](https://github.com/google/syzkaller/blob/master/docs/configuration.md)
 
 选题：jxlpzqc 译者：gitveg 校对：mudongliang
 
 本文由 **HCTT 翻译团队** 原创翻译，**华中科技大学开放原子开源俱乐部**荣誉推出。
-
-### 参考资料
-
-\[1\]
-
-*[https://github.com/google/syzkaller/blob/master/pkg/mgrconfig/testdata/qemu.cfg](https://github.com/google/syzkaller/blob/master/pkg/mgrconfig/testdata/qemu.cfg)*
-
-\[2\]
-
-*[https://github.com/google/syzkaller/blob/master/pkg/mgrconfig/config.go](https://github.com/google/syzkaller/blob/master/pkg/mgrconfig/config.go)*

@@ -8,7 +8,7 @@ header:
   overlay_filter: 0.25
 ---
 
-<a>Netlify</a><sup>[1]</sup>是一个前端应用部署平台，和其他同类产品一样，可以链接至GitHub、GitLab等代码托管平台，关联某个仓库，并且监听各种事件触发构建和部署。相比同样被广泛使用的Vercel，Netlify的免费版支持GitHub Organization下的仓库部署，同时拥有默认启用的Pull Request预览功能，因此更加适合小型学生团队使用。本文将介绍如何将一个托管在GitHub的前端项目部署在Netlify上，并且绑定自定义域名。
+[Netlify](https://www.netlify.com)是一个前端应用部署平台，和其他同类产品一样，可以链接至GitHub、GitLab等代码托管平台，关联某个仓库，并且监听各种事件触发构建和部署。相比同样被广泛使用的Vercel，Netlify的免费版支持GitHub Organization下的仓库部署，同时拥有默认启用的Pull Request预览功能，因此更加适合小型学生团队使用。本文将介绍如何将一个托管在GitHub的前端项目部署在Netlify上，并且绑定自定义域名。
 
 ### 创建项目
 
@@ -46,10 +46,3 @@ Netlify会要求验证域名的所有权，在域名对应的解析控制台添�
 点击“Awaiting External DNS”后，根据弹出窗口的提示为子域名设置CNAME解析记录，等待一段时间后刷新页面，应该就能看到子域名变绿，正常解析。
 
 最后，等待TLS证书生成，整个部署过程就完成了，现在我们应该可以通过自定义域名访问部署在Netlify上的前端服务。
-
-### 参考资料
-
-<i>Netlify: https://www.netlify.com</i>
-
-
-

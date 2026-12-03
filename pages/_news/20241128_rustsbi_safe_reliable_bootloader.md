@@ -183,8 +183,8 @@ RustSBI 社区积极拓展与其他社区的沟通与合作，主动提供代码
 | 合作团队 | 合作成效 | 资料链接 |
 | --- | --- | --- |
 | 清华大学 rCore团队 | 共同举办 rCore线下活动训练营和线上宣讲活动；RustSBI纳入清华大学“操作系统实验”课程教学内容 | rCore Tutorial Book (rCore操作系统教程)360-alpha版本 [7] |
-| 北京邮电大学RROS团队 | 就星地一体化生态共建与人造卫星平台引导方案达成初步合作共识，携手构建完整的Rust可信基，进而打造独立、自主、可控的操作系统 | 北京邮电大学官方新闻稿《面向下一代卫星平台 北邮人再获突破!》[8] |
-| 中国科学院软件研究所 | 与软件所就RISC-V生态达成合作，共同培养国内RISC-V开源开发人才 | "开源之夏"活动[9] |
+| 北京邮电大学RROS团队 | 就星地一体化生态共建与人造卫星平台引导方案达成初步合作共识，携手构建完整的Rust可信基，进而打造独立、自主、可控的操作系统 | 北京邮电大学官方新闻稿《[面向下一代卫星平台 北邮人再获突破!](https://mp.weixin.qq.com/s/GsEL8E-n3jk4VAoTzWvkAw)》 |
+| 中国科学院软件研究所 | 与软件所就RISC-V生态达成合作，共同培养国内RISC-V开源开发人才 | ["开源之夏"活动](https://summerospp.ac.cn/org/orgdetail/659abd4f-ab65-4e41-9ba1-6824cefc1e0c?lang=zh) |
 | 龙芯团队 | 共建龙芯latx架构下的RISC-V二进制翻译固件支持包。 | - |
 | 香山Nemu团队 | 与RustSBI项目共同建设RustSBI的Nemu支持包，以促进微架构模拟器Nemu的发展，更好服务于我国国产微架构的开发进程。 | - |
 
@@ -223,7 +223,3 @@ RustSBI 社区将不断举办多元化的开源活动，如技术讲座、开源
 ## 参考资料
 
 \[7\][https://rcoreos.cn/rCore-Tutorial-Book-v3/](https://rcoreos.cn/rCore-Tutorial-Book-v3/) "rCore Tutorial Book (rCore操作系统教程)360-alpha版本"
-
-\[8\][https://mp.weixin.qq.com/s/GsEL8E-n3jk4VAoTzWvkAw](https://mp.weixin.qq.com/s/GsEL8E-n3jk4VAoTzWvkAw) "北京邮电大学官方新闻稿《面向下一代卫星平台 北邮人再获突破!》"
-
-\[9\][https://summerospp.ac.cn/org/orgdetail/659abd4f-ab65-4e41-9ba1-6824cefc1e0c?lang=zh](https://summerospp.ac.cn/org/orgdetail/659abd4f-ab65-4e41-9ba1-6824cefc1e0c?lang=zh) "‘开源之夏’活动社区链接"

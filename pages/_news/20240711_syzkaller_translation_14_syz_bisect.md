@@ -15,11 +15,11 @@ header:
 
 使用 `` `make bisect` `` 构建 `` `syz-bisect` ``。
 
-在进行二分查找时，根据内核版本的不同，会使用不同的编译器。这些编译器可以在这里<sup>[1]</sup> 下载。
+在进行二分查找时，根据内核版本的不同，会使用不同的编译器。这些编译器可以在[这里](https://storage.googleapis.com/syzkaller/bisect_bin.tar.gz) 下载。
 
 安装 ccache 以加速二分查找过程中的内核编译。
 
-使用 create-image.sh<sup>[2]</sup> 创建用户空间 (chroot)。
+使用 [create-image.sh](https://github.com/google/syzkaller/blob/master/tools/create-image.sh) 创建用户空间 (chroot)。
 
 根据您的环境调整以下内容并创建配置文件：
 
@@ -56,9 +56,3 @@ syz-bisect 需要在指定的崩溃目录中找到 repro.cprog 或 repro.prog �
 选题：mudongliang 译者：MarkMrLi 校对：mudongliang
 
 本文由**HCTT 翻译团队**原创翻译，**华中科技大学开放原子开源俱乐部**荣誉推出。
-
-**参考资料**
-
-\[1\] 这里: [https://storage.googleapis.com/syzkaller/bisect\_bin.tar.gz](https://storage.googleapis.com/syzkaller/bisect_bin.tar.gz)
-
-\[2\] create-image.sh: [https://github.com/google/syzkaller/blob/master/tools/create-image.sh](https://github.com/google/syzkaller/blob/master/tools/create-image.sh)

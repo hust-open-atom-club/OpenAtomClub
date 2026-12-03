@@ -13,7 +13,7 @@ header:
 
 在 \[自由代码\] 下工作，让我学习到了职业生涯中非常重要的技能，无论是大学还是实际的工作，我认为从开源项目中得到的收获的远大于我的贡献！
 
-—— @errietta, "我为何是如此的热衷于为开源软件贡献力量"<sup>[1]</sup>
+—— @errietta, "[我为何是如此的热衷于为开源软件贡献力量](https://www.errietta.me/blog/open-source/)"
 
 为开源贡献力量，得到的回报就是能够学习到很多、受教很多、且能够锻炼任何你能够想到的经验。
 
@@ -43,10 +43,4 @@ header:
 
 在开源的世界里，作出贡献的不一定非得是花了很长时间拥有大量经验的人。你是否遇到过浏览某些网站发现有拼写错误，希望有人能修改它？其实，在开源的项目中，你只需要做就可以了。没有那么多的顾忌，开源让人们在很舒服的状态做事，而这才是这个世界应有的体验。
 
-转载自: Open Source Guides ([https://opensource.guide/zh-hans/how-to-contribute/](https://opensource.guide/zh-hans/how-to-contribute/))  
-
-参考资料
-
-\[1\]
-
-我为何是如此的热衷于为开源软件贡献力量: *[https://www.errietta.me/blog/open-source/](https://www.errietta.me/blog/open-source/)。*
+转载自: Open Source Guides ([https://opensource.guide/zh-hans/how-to-contribute/](https://opensource.guide/zh-hans/how-to-contribute/))

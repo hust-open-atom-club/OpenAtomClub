@@ -15,7 +15,7 @@ header:
 
 ### "开源"是什么意思？
 
-当一个项目被开源，这意味着**任何人都可以出于任何目的查看，使用，修改和分发你的项目**。这些权限通过开源许可<sup>[1]</sup>强制实施。
+当一个项目被开源，这意味着**任何人都可以出于任何目的查看，使用，修改和分发你的项目**。这些权限通过[开源许可](https://opensource.org/licenses)强制实施。
 
 开源是强大的，因为它降低了事物被采纳的障碍，使得我们的想法可以被迅速传播。
 
@@ -34,68 +34,22 @@ header:
 
 我从开源使用和协作中获得的最有价值的经验之一，就是在我面临许多与其他开发人员相同问题的过程中所建立的联系。
 
-— @kentcdodds,参与开源对我来说太棒了<sup>[2]</sup>
+— @kentcdodds,[参与开源对我来说太棒了](https://kentcdodds.com/blog/how-getting-into-open-source-has-been-awesome-for-me)
 
-个人或组织为何想要开源一个项目，有各种各样的原因<sup>[3]</sup>，例如：
+个人或组织为何想要开源一个项目，[有各种各样的原因](https://ben.balter.com/2015/11/23/why-open-source/)，例如：
 
-- **协作：** 开源项目可以接受世界各地人们的修改。例如 Exercism<sup>[4]</sup> 就是一个拥有350多个贡献者的练习平台。
-- **采用和重组：** 任何人几乎可以出于任何目的使用开源项目。人们甚至可以使用它来构建其他东西。例如，WordPress<sup>[5]</sup> 就是派生自一个名为 b2<sup>[6]</sup> 的现有项目。
-- **透明度：** 任何人都可以检查开源项目是否有错误或不一致。透明度对保加利亚<sup>[7]</sup> 或美国<sup>[8]</sup>等政府，银行或医疗保健等受监管行业以及 Let's Encrypt<sup>[9]</sup> 等安全软件都很重要。
+- **协作：** 开源项目可以接受世界各地人们的修改。例如 [Exercism](https://github.com/exercism/) 就是一个拥有350多个贡献者的练习平台。
+- **采用和重组：** 任何人几乎可以出于任何目的使用开源项目。人们甚至可以使用它来构建其他东西。例如，[WordPress](https://github.com/WordPress) 就是派生自一个名为 [b2](https://github.com/WordPress/book/blob/HEAD/Content/Part%201/2-b2-cafelog.md) 的现有项目。
+- **透明度：** 任何人都可以检查开源项目是否有错误或不一致。透明度对[保加利亚](https://medium.com/@bozhobg/bulgaria-got-a-law-requiring-open-source-98bf626cf70a) 或[美国](https://www.cio.gov/2016/08/11/peoples-code.html)等政府，银行或医疗保健等受监管行业以及 [Let's Encrypt](https://github.com/letsencrypt) 等安全软件都很重要。
 
-开源并不仅仅限于软件。您可以开源任何事物，从数据集到书本。查看 GitHub Explore<sup>[10]</sup> 来找找有什么是你可以开源的。
+开源并不仅仅限于软件。您可以开源任何事物，从数据集到书本。查看 [GitHub Explore](https://github.com/explore) 来找找有什么是你可以开源的。
 
 ### 开源是指"免费"吗？
 
 开源最大的吸引之一是它不花钱。但是，"免费"只是开源的总体价值的一小部分。
 
-因为开源许可证要求<sup>[11]</sup>任何人可以几乎出于任何目的使用，修改和共享您的项目，项目本身往往是免费的。如果该项目花钱使用，任何人也都可以合法地复制和使用免费版本。
+因为[开源许可证要求](https://opensource.org/osd-annotated)任何人可以几乎出于任何目的使用，修改和共享您的项目，项目本身往往是免费的。如果该项目花钱使用，任何人也都可以合法地复制和使用免费版本。
 
 因此，大多数开源项目是免费的，但"免费"不是开源定义的一部分。有些方法可以通过双重许可或有限功能间接地为开源项目收费，同时仍然遵守开源的官方定义。
 
-转载自：Open Source Guides([https://opensource.guide/zh-hans/starting-a-project/](https://opensource.guide/zh-hans/starting-a-project/))  
-
-参考资料
-
-\[1\]
-
-开源许可: *[https://opensource.org/licenses](https://opensource.org/licenses)*
-
-\[2\]
-
-参与开源对我来说太棒了: *[https://kentcdodds.com/blog/how-getting-into-open-source-has-been-awesome-for-me](https://kentcdodds.com/blog/how-getting-into-open-source-has-been-awesome-for-me)*
-
-\[3\]
-
-有各种各样的原因: *[https://ben.balter.com/2015/11/23/why-open-source/](https://ben.balter.com/2015/11/23/why-open-source/)*
-
-\[4\]
-
-Exercism: *[https://github.com/exercism/](https://github.com/exercism/)*
-
-\[5\]
-
-WordPress: *[https://github.com/WordPress](https://github.com/WordPress)*
-
-\[6\]
-
-b2: *[https://github.com/WordPress/book/blob/HEAD/Content/Part%201/2-b2-cafelog.md](https://github.com/WordPress/book/blob/HEAD/Content/Part%201/2-b2-cafelog.md)*
-
-\[7\]
-
-保加利亚: *[https://medium.com/@bozhobg/bulgaria-got-a-law-requiring-open-source-98bf626cf70a](https://medium.com/@bozhobg/bulgaria-got-a-law-requiring-open-source-98bf626cf70a)*
-
-\[8\]
-
-美国: *[https://www.cio.gov/2016/08/11/peoples-code.html](https://www.cio.gov/2016/08/11/peoples-code.html)*
-
-\[9\]
-
-Let's Encrypt: *[https://github.com/letsencrypt](https://github.com/letsencrypt)*
-
-\[10\]
-
-GitHub Explore: *[https://github.com/explore](https://github.com/explore)*
-
-\[11\]
-
-开源许可证要求: *[https://opensource.org/osd-annotated](https://opensource.org/osd-annotated)*
+转载自：Open Source Guides([https://opensource.guide/zh-hans/starting-a-project/](https://opensource.guide/zh-hans/starting-a-project/))

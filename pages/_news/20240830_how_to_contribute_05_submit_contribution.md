@@ -19,7 +19,7 @@ header:
 
  \[ 作为一名新手, \] 我很快的就意识到，我若是要关闭一条 issue 时，我不得不问更多的问题。我浏览了代码库，一旦我觉得有什么问题的时候，我就得需要更多的指点，瞧！在我得到所有的所需要的信息后，我就可以解决这个问题！
 
-— @shubheksha, 一名菜鸟进入开源世界的坎坷之旅<sup>[1]</sup>
+— @shubheksha, [一名菜鸟进入开源世界的坎坷之旅](https://www.freecodecamp.org/news/a-beginners-very-bumpy-journey-through-the-world-of-open-source-4d108d540b39/)
 
 在你开启一个 issue 或 PR 之前，或者是在聊天室问问题之前，请牢记下面所列出的几点建议，会让你的工作更加的高效。
 
@@ -73,13 +73,13 @@ header:
 
 在你创建 issue 和 PR 之前，请检查项目的贡献者文档（文件名通常叫做 CONTRIBUTING，或者就直接包含在README中），找一些你需要的较具体的东西，例如，他们会要求你遵循某个模版，或者是要求你使用某个测试。
 
-如果你做的是一个非常实际的贡献，在正式开启之前，先创建一个 issue。Watch 这个项目是很有帮助的（在 GitHub，\[点击 "Watch"\]([https://help.github.com/articles/watching-repositories/](https://help.github.com/articles/watching-repositories/) "点击 "Watch"")，所有的对话都会通知你），要让社区的成员们知道你要做的工作，免得你做了之后，再让他们知道，他们不同意，就浪费了。
+如果你做的是一个非常实际的贡献，在正式开启之前，先创建一个 issue。Watch 这个项目是很有帮助的（在 GitHub，[点击 "Watch"](https://help.github.com/articles/watching-repositories/)，所有的对话都会通知你），要让社区的成员们知道你要做的工作，免得你做了之后，再让他们知道，他们不同意，就浪费了。
 
 ![](/assets/images/20240830_how_to_contribute_05_submit_contribution/img-02.webp)
 
  你能够从单个的项目学习到 *很多* ，只要你踊跃的去使用，在 GitHub 上密切观察项目，并阅读每一个 issue 和 PR。
 
-— @gaearon 参与项目<sup>[2]</sup>
+— @gaearon [参与项目](https://twitter.com/dan_abramov/status/819555257055322112)
 
 ### 创建 issue
 
@@ -106,14 +106,14 @@ header:
 
 如果说项目是托管在 GitHub 上的，以下是我们总结出的提交 PR 的建议：
 
-- **Fork 代码仓库<sup>[3]</sup>** 并克隆到本地，在本地的仓库配置"上游"为远端仓库。这样你可以在提交你的 PR 时保持和"上游"同步，会减少很多解决冲突的时间。(更多关于同步的说明，请参考这里<sup>[4]</sup>.)
-- **创建一个分支<sup>[5]</sup>** 用于自己编辑。
+- **[Fork 代码仓库](https://guides.github.com/activities/forking/)** 并克隆到本地，在本地的仓库配置"上游"为远端仓库。这样你可以在提交你的 PR 时保持和"上游"同步，会减少很多解决冲突的时间。(更多关于同步的说明，请参考[这里](https://help.github.com/articles/syncing-a-fork/).)
+- **[创建一个分支](https://guides.github.com/introduction/flow/)** 用于自己编辑。
 - **参考任何相关的issue** 或者在你的 PR 中支持文档(比如. "Closes #37.")
 - **包含之前和之后的快照** 如果你的改动是包含了不同的 HTML/CSS。在你的 PR 中加入相应的图片。
 - **测试你的改动！** 若测试用例存在的话，跑一遍，以覆盖你的更改，若没有的话，则创建相应的用例。无论测试是否存在，一定要确保你的改动不会破坏掉现有的项目。
 - **和项目现有的风格保持一致** 尽你最大的努力，这也就是意味着在使用缩进、分号、以及注释很可能和你自己的风格大相径庭，但是为了节省维护者的精力，以及未来他人更好的理解和维护，还请你容忍一下。
 
-如果这是你第一次提交 PR。可以浏览 提交 PR<sup>[6]</sup>的文档，这是 @kentcdodds 专门为初次创建 PR 的人写的公开的资料。
+如果这是你第一次提交 PR。可以浏览 [提交 PR](http://makeapullrequest.com/)的文档，这是 @kentcdodds 专门为初次创建 PR 的人写的公开的资料。
 
 很不错，你做到了！恭贺你成为开源贡献者。我们希望这是一个良好的开端。
 
@@ -152,29 +152,3 @@ header:
 开源就是由你这样的人所铸造：一个 issue、一个 PR、一则回复、一次击掌。就是这么简单！
 
 转载自：Open Source Guides（[https://opensource.guide/zh-hans/how-to-contribute/](https://opensource.guide/zh-hans/how-to-contribute/)）
-
-参考资料
-
-\[1\]
-
-一名菜鸟进入开源世界的坎坷之旅: *[https://www.freecodecamp.org/news/a-beginners-very-bumpy-journey-through-the-world-of-open-source-4d108d540b39/](https://www.freecodecamp.org/news/a-beginners-very-bumpy-journey-through-the-world-of-open-source-4d108d540b39/)*
-
-\[2\]
-
-参与项目: *[https://twitter.com/dan\_abramov/status/819555257055322112](https://twitter.com/dan_abramov/status/819555257055322112)*
-
-\[3\]
-
-Fork 代码仓库: *[https://guides.github.com/activities/forking/](https://guides.github.com/activities/forking/)*
-
-\[4\]
-
-这里: *[https://help.github.com/articles/syncing-a-fork/](https://help.github.com/articles/syncing-a-fork/)*
-
-\[5\]
-
-创建一个分支: *[https://guides.github.com/introduction/flow/](https://guides.github.com/introduction/flow/)*
-
-\[6\]
-
-提交 PR: *[http://makeapullrequest.com/](http://makeapullrequest.com/)*

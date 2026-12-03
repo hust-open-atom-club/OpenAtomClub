@@ -13,7 +13,7 @@ header:
 
 如果你跟着了一条 issue，还发现了令人感到困惑的事情，这很正常，不是你一个人这样。这些工具需要大量的隐式的知识，但是总会有人带着你熟悉这些，当然你要找他们问对的问题。
 
-— @shaunagm, "如何为开源做贡献"<sup>[1]</sup>
+— @shaunagm, "[如何为开源做贡献](https://readwrite.com/2014/10/10/open-source-diversity-how-to-contribute/)"
 
 为开源做贡献，除了单词拼写错误之外，大多数时候就像是走在陌生人中间，浑身上下不适。这就像人们已经讨论西边的事情讨论得非常深入了，你突然开始讲东边的事情，肯定会让人感到不舒服。
 
@@ -39,7 +39,7 @@ header:
 
 靠谱的开源项目，一般都会有文档的，这些文档文件通常会在代码仓库的顶级目录列出。
 
-- **LICENSE:** 根据开源软件的定义，每一个开源项目必须是有开源许可协议<sup>[2]</sup>的. 可以这么认为：假如说某个项目源码开放，但是没有任何的许可协议，那么它就不能叫做开源。
+- **LICENSE:** 根据开源软件的定义，每一个开源项目必须是有[开源许可协议](https://choosealicense.com)的. 可以这么认为：假如说某个项目源码开放，但是没有任何的许可协议，那么它就不能叫做开源。
 - **README:** README 是一个介绍性的说明文件，对初次光临社区的人们表示欢迎，它通常会解释项目有何用处，为何发起，以及如何快速入门等。
 - **CONTRIBUTING:** README 文件帮助人们来认识项目，而 CONTRIBUTING 文件则是告诉人们对项目如何做贡献。它解释了目前项目需要什么样类型的贡献者，社区的流程是什么样的。并非所有的项目都会有这个文件，它某种程度上也是展示项目对于贡献者的友好程度。
 - **CODE\_OF\_CONDUCT:** 顾名思义，即是一些参与社区时的一些礼仪、说话方式、行为等，让社区形成一种友好的氛围，不是所有的项目都会撰写行为准则文件，它某种程度上也是展示项目对于贡献者的友好程度。
@@ -53,13 +53,3 @@ header:
 - **即时在线聊天:** 有一些项目会使用聊天频道（诸如 Slack 或 IRC），从而能够随意的谈话、协作和快速交流。
 
 转载自：Open Source Guides（[https://opensource.guide/zh-hans/how-to-contribute/](https://opensource.guide/zh-hans/how-to-contribute/)）
-
-参考资料
-
-\[1\]
-
-如何为开源做贡献: *[https://readwrite.com/2014/10/10/open-source-diversity-how-to-contribute/](https://readwrite.com/2014/10/10/open-source-diversity-how-to-contribute/)*
-
-\[2\]
-
-开源许可协议: *[https://choosealicense.com](https://choosealicense.com)*

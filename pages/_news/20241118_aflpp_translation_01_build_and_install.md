@@ -13,7 +13,7 @@ header:
 
 ## 在 x86 架构的 Linux 上
 
-通过 docker 来安装已经预编译好的 AFL++ 是一个非常简便的方法：你可以使用 Dockerfile<sup>[1]</sup> ，或者直接从 Docker Hub 拉取（适用于 x86\_64 和 arm64 架构）：
+通过 docker 来安装已经预编译好的 AFL++ 是一个非常简便的方法：你可以使用 [Dockerfile](https://github.com/AFLplusplus/AFLplusplus/blob/stable/Dockerfile) ，或者直接从 Docker Hub 拉取（适用于 x86\_64 和 arm64 架构）：
 
 ```
 docker pull aflplusplus/aflplusplus:latestdocker run -ti -v /location/of/your/target:/src aflplusplus/aflplusplus  
@@ -54,7 +54,7 @@ make source-only
 - unit：运行单元测试（基于 cmocka）
 - help：展示构建选项
 
-除非你使用的是 macOS 系统<sup>[2]</sup>，否则你还可以通过传递 `PERFORMANCE=1` 参数给 make 来构建 AFL++ 二进制文件的静态链接版本：
+除非你使用的是 [macOS 系统](https://developer.apple.com/library/archive/qa/qa1118/_index.html)，否则你还可以通过传递 `PERFORMANCE=1` 参数给 make 来构建 AFL++ 二进制文件的静态链接版本：
 
 ```
 make PERFORMANCE=1
@@ -64,7 +64,7 @@ make PERFORMANCE=1
 
 - PERFORMANCE - 编译带有性能选项可以使二进制文件不会迁移到其它系统。推荐（除了在 macOS 上）！
 - STATIC - 编译 AFL++ 的静态链接（不要在 macOS 上进行）
-- CODE\_COVERAGE - 编译目标以测试代码覆盖率(详见 README.llvm.md<sup>[3]</sup>)
+- CODE\_COVERAGE - 编译目标以测试代码覆盖率([详见 README.llvm.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/instrumentation/README.llvm.md))
 - ASAN\_BUILD - 编译并启用地址 sanitizer，用于调试
 - UBSAN\_BUILD - 编译 AFL++ 工具，并启用未定义行为的 sanitizer，用于调试
 - DEBUG - 没有优化，-ggdb3，对所有的警告使用 -Werror
@@ -92,7 +92,7 @@ macOS 系统支持 AFL++ 插桩使用 SYSV 共享内存，但是默认设置的�
 sudo afl-system-config
 ```
 
-在 [https://www.spy-hill.com/help/apple/SharedMemory.html](https://www.spy-hill.com/help/apple/SharedMemory.html)<sup>[4]</sup> 中可以看到关于共享内存设置以及如何使它们永久生效的文档。
+在 [https://www.spy-hill.com/help/apple/SharedMemory.html](https://www.spy-hill.com/help/apple/SharedMemory.html) 中可以看到关于共享内存设置以及如何使它们永久生效的文档。
 
 接下来，为了构建 AFL++，需要从 brew 安装以下包：
 
@@ -146,21 +146,3 @@ macOS 默认的自带的崩溃报告守护进程会导致模糊测试出现问�
 选题： Souls-R 译者： codefashion007 校对： shandianchengzi
 
 本文由 **HCTT 翻译团队** 原创翻译，**华中科技大学开放原子开源俱乐部**荣誉推出。
-
-### 参考资料
-
-\[1\]
-
-*[https://github.com/AFLplusplus/AFLplusplus/blob/stable/Dockerfile](https://github.com/AFLplusplus/AFLplusplus/blob/stable/Dockerfile)*
-
-\[2\]
-
-*[https://developer.apple.com/library/archive/qa/qa1118/\_index.html](https://developer.apple.com/library/archive/qa/qa1118/_index.html)*
-
-\[3\]
-
-*[https://github.com/AFLplusplus/AFLplusplus/blob/stable/instrumentation/README.llvm.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/instrumentation/README.llvm.md)*
-
-\[4\]
-
-*[https://www.spy-hill.com/help/apple/SharedMemory.html](https://www.spy-hill.com/help/apple/SharedMemory.html)*

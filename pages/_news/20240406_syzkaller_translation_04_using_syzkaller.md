@@ -39,7 +39,7 @@ syz-manager 进程将进入 VMs 并开始在其中进行模糊测试。\-config 
 
 选题：jxlpzqc 译者：moyihust 校对：mudongliang
 
-本文由 HCTT 翻译团队\[6\] 原创翻译，华中科技大学开放原子开源俱乐部\[7\]荣誉推出。
+本文由 [HCTT 翻译团队](https://github.com/hust-open-atom-club/translate-project) 原创翻译，[华中科技大学开放原子开源俱乐部](https://github.com/hust-open-atom-club)荣誉推出。
 
 ---
 
@@ -52,7 +52,3 @@ syz-manager 进程将进入 VMs 并开始在其中进行模糊测试。\-config 
 \[4\]:TranslateProject/sources/syzkaller/hub.md at master · hust-open-atom-club/TranslateProject (github.com)
 
 \[5\]:TranslateProject/sources/syzkaller/linux/reporting\_kernel\_bugs.md at master · hust-open-atom-club/TranslateProject (github.com)
-
-\[6\]:[https://github.com/hust-open-atom-club/translate-project](https://github.com/hust-open-atom-club/translate-project)  
-
-\[7\]:[https://github.com/hust-open-atom-club](https://github.com/hust-open-atom-club)

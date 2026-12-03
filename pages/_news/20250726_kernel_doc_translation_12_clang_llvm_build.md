@@ -13,9 +13,9 @@ header:
 
 ## 关于
 
-Linux 内核传统上一直使用 GNU 工具链（如 GCC 和 binutils）进行编译。持续的工作使得 Clang<sup>[1]</sup> 和 LLVM<sup>[2]</sup> 工具可作为可行的替代品。一些发行版，如 Android<sup>[3]</sup>、ChromeOS<sup>[4]</sup>、OpenMandriva<sup>[5]</sup> 和 Chimera Linux<sup>[6]</sup> 使用 Clang 编译的内核。谷歌和 Meta 的数据中心集群也运行由 Clang 编译的内核。
+Linux 内核传统上一直使用 GNU 工具链（如 GCC 和 binutils）进行编译。持续的工作使得 [Clang](https://clang.llvm.org/) 和 [LLVM](https://llvm.org/) 工具可作为可行的替代品。一些发行版，如 [Android](https://www.android.com/)、[ChromeOS](https://www.chromium.org/chromium-os)、[OpenMandriva](https://www.openmandriva.org/) 和 [Chimera Linux](https://chimera-linux.org/) 使用 Clang 编译的内核。谷歌和 Meta 的数据中心集群也运行由 Clang 编译的内核。
 
-LLVM 是由 C++ 对象实现的工具链组件集合<sup>[7]</sup>。 Clang 是 LLVM 的前端，支持 C 语言和内核所需的 GNU C 扩展，其发音为 "klang"，而非 "see-lang"。
+[LLVM 是由 C++ 对象实现的工具链组件集合](https://www.aosabook.org/en/llvm.html)。 Clang 是 LLVM 的前端，支持 C 语言和内核所需的 GNU C 扩展，其发音为 "klang"，而非 "see-lang"。
 
 ## 使用 LLVM 构建
 
@@ -128,18 +128,18 @@ LLVM 并不支持 Linux 内核所有可支持的架构，同样，即使 LLVM �
 
 ## 获取帮助
 
-- 网站<sup>[10]</sup>
-- 邮件列表<sup>[11]</sup>: \<llvm@lists.linux.dev\>\>
-- 旧邮件列表档案<sup>[12]</sup>
-- 问题跟踪器<sup>[13]</sup>
+- [网站](https://clangbuiltlinux.github.io/)
+- [邮件列表](https://lore.kernel.org/llvm/): \<llvm@lists.linux.dev\>\>
+- [旧邮件列表档案](https://groups.google.com/g/clang-built-linux)
+- [问题跟踪器](https://github.com/ClangBuiltLinux/linux/issues)
 - IRC: #clangbuiltlinux 在 irc.libera.chat
-- Telegram<sup>[14]</sup>: @ClangBuiltLinux
-- 维基<sup>[15]</sup>
-- 初学者问题<sup>[16]</sup>
+- [Telegram](https://t.me/ClangBuiltLinux): @ClangBuiltLinux
+- [维基](https://github.com/ClangBuiltLinux/linux/wiki)
+- [初学者问题](https://github.com/ClangBuiltLinux/linux/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
 
 ## 获取 LLVM
 
-我们在 kernel.org<sup>[17]</sup>提供预编译的稳定版 LLVM。 这些版本已经针对 Linux 内核构建，使用配置文件数据进行优化。相较于其他发行版中的 LLVM，它们应该能提高内核构建效率。
+我们在 [kernel.org](https://kernel.org/pub/tools/llvm/)提供预编译的稳定版 LLVM。 这些版本已经针对 Linux 内核构建，使用配置文件数据进行优化。相较于其他发行版中的 LLVM，它们应该能提高内核构建效率。
 
 以下是一些有助于从源代码构建 LLVM 或通过发行版的包管理器获取 LLVM 的链接。
 
@@ -159,36 +159,6 @@ LLVM 并不支持 Linux 内核所有可支持的架构，同样，即使 LLVM �
 
 本文由 **HCTT 翻译团队** 原创翻译，**华中科技大学开放原子开源俱乐部**荣誉推出。
 
-参考资料
-
-\[1\]
-
-Clang: *[https://clang.llvm.org/](https://clang.llvm.org/)*
-
-\[2\]
-
-LLVM: *[https://llvm.org/](https://llvm.org/)*
-
-\[3\]
-
-Android: *[https://www.android.com/](https://www.android.com/)*
-
-\[4\]
-
-ChromeOS: *[https://www.chromium.org/chromium-os](https://www.chromium.org/chromium-os)*
-
-\[5\]
-
-OpenMandriva: *[https://www.openmandriva.org/](https://www.openmandriva.org/)*
-
-\[6\]
-
-Chimera Linux: *[https://chimera-linux.org/](https://chimera-linux.org/)*
-
-\[7\]
-
-LLVM 是由 C++ 对象实现的工具链组件集合: *[https://www.aosabook.org/en/llvm.html](https://www.aosabook.org/en/llvm.html)*
-
 \[8\]
 
 KBUILD\_BUILD\_TIMESTAMP: *kbuild.html#kbuild-build-timestamp*
@@ -196,35 +166,3 @@ KBUILD\_BUILD\_TIMESTAMP: *kbuild.html#kbuild-build-timestamp*
 \[9\]
 
 Reproducible\_builds: *reproducible-builds.html#timestamps*
-
-\[10\]
-
-网站: *[https://clangbuiltlinux.github.io/](https://clangbuiltlinux.github.io/)*
-
-\[11\]
-
-邮件列表: *[https://lore.kernel.org/llvm/](https://lore.kernel.org/llvm/)*
-
-\[12\]
-
-旧邮件列表档案: *[https://groups.google.com/g/clang-built-linux](https://groups.google.com/g/clang-built-linux)*
-
-\[13\]
-
-问题跟踪器: *[https://github.com/ClangBuiltLinux/linux/issues](https://github.com/ClangBuiltLinux/linux/issues)*
-
-\[14\]
-
-Telegram: *[https://t.me/ClangBuiltLinux](https://t.me/ClangBuiltLinux)*
-
-\[15\]
-
-维基: *[https://github.com/ClangBuiltLinux/linux/wiki](https://github.com/ClangBuiltLinux/linux/wiki)*
-
-\[16\]
-
-初学者问题: *[https://github.com/ClangBuiltLinux/linux/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22](https://github.com/ClangBuiltLinux/linux/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)*
-
-\[17\]
-
-kernel.org: *[https://kernel.org/pub/tools/llvm/](https://kernel.org/pub/tools/llvm/)*

@@ -15,7 +15,7 @@ header:
 
 Common Vulnerabilities and Exposure(CVE®) 编号是作为一种明确的方式来识别、定义和登记公开披露的安全漏洞。随着时间的推移，它们在内核项目中的实用性已经下降，CVE 编号经常以不适当的方式和不适当的原因分配。因此，内核开发社区倾向于避免使用它们。然而，分配 CVE 和其他形式的安全标识符的持续压力，以及内核社区之外的个人和公司的持续滥用，已经清楚地表明内核社区应该控制这些 CVE 分配。
 
-Linux 内核开发团队确实有能力为潜在的 Linux 内核安全问题分配CVE。当然，CVE 的分配<sup>[1]</sup>独立于内核安全漏洞报送过程。
+Linux 内核开发团队确实有能力为潜在的 Linux 内核安全问题分配CVE。当然，[CVE 的分配](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/process/security-bugs.rst)独立于内核安全漏洞报送过程。
 
 所有分配给 Linux 内核的CVE列表可以在 Linux-cve 邮件列表的存档中找到，如 [https://lore.kernel.org/linux-cve-announce/](https://lore.kernel.org/linux-cve-announce/) 所示。要获得分配的 CVE 通知，请“订阅”该邮件列表。要获得分配的 CVE 通知，请订阅该邮件列表：`<https://subspace.kernel.org/subscribing.html>` 。
 
@@ -25,7 +25,7 @@ Linux 内核开发团队确实有能力为潜在的 Linux 内核安全问题分�
 
 注意，由于 Linux 内核在系统中的特殊地位，几乎任何漏洞都可能被利用来危害内核的安全性，但是当漏洞被修复后，利用的可能性通常不明显。因此，CVE 分配团队过于谨慎，并将 CVE 编号分配给他们识别的任何漏洞修复。这就解释了为什么 Linux 内核团队会发布大量的 CVE。
 
-如果 CVE 分配团队错过了任何用户认为应该分配 CVE 的特定修复，请发送电子邮件到cve@kernel.org，那里的团队将与您一起工作。请注意，不应将潜在的安全问题发送到此邮箱，它仅用于为已发布的内核树中的漏洞修复分配CVE。如果你觉得你发现了一个未修复的安全问题，请按照安全漏洞的报送流程<sup>[2]</sup>发送给 Linux 内核社区。
+如果 CVE 分配团队错过了任何用户认为应该分配 CVE 的特定修复，请发送电子邮件到cve@kernel.org，那里的团队将与您一起工作。请注意，不应将潜在的安全问题发送到此邮箱，它仅用于为已发布的内核树中的漏洞修复分配CVE。如果你觉得你发现了一个未修复的安全问题，请按照[安全漏洞的报送流程](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/process/security-bugs.rst)发送给 Linux 内核社区。
 
 Linux 内核中未修复的安全问题不会自动分配 CVE；只有在安全修复可用并应用于稳定内核树后，CVE 分配才会自动发生，并且它将通过安全修复的 Git 提交编号进行跟踪。如果有人希望在提交安全修复之前分配CVE，请联系内核 CVE 分配团队，从他们的一批保留编号中获得相应的CVE编号。
 
@@ -60,13 +60,3 @@ Linux 内核中未修复的安全问题不会自动分配 CVE；只有在安全�
 选题：mudongliang 译者：gitveg 校对：mudongliang 发布者：gitveg
 
 本文由 **HCTT 翻译团队** 原创翻译，**华中科技大学开放原子开源俱乐部** 荣誉推出。
-
-### 参考资料
-
-\[1\]
-
-**CVE 的分配**: *[https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/process/security-bugs.rst](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/process/security-bugs.rst)*
-
-\[2\]
-
-**安全漏洞的报送流程**: *[https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/process/security-bugs.rst](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/process/security-bugs.rst)*

@@ -13,7 +13,7 @@ header:
 
 ## 创建一个磁盘映像
 
-我们将使用 buildroot 来创建磁盘映像。 你可以从 这里<sup>[1]</sup> 获取 buildroot。 解压压缩包，并在其中执行 `make menuconfig`， 选择以下选项。
+我们将使用 buildroot 来创建磁盘映像。 你可以从 [这里](https://buildroot.uclibc.org/download.html) 获取 buildroot。 解压压缩包，并在其中执行 `make menuconfig`， 选择以下选项。
 
 ```
 Target options    Target Architecture - Aarch64 (little endian)Toolchain type    External toolchain - Linaro AArch64System Configuration[*] Enable root login with password        ( ) Root password = set your password using this option[*] Run a getty (login prompt) after boot  --->    TTY port - ttyAMA0Target packages    [*]   Show packages that are also provided by busybox    Networking applications        [*] dhcpcd        [*] iproute2        [*] opensshFilesystem images    [*] ext2/3/4 root filesystem        ext2/3/4 variant - ext3        exact size in blocks - 6000000    [*] tar the root filesystem
@@ -29,7 +29,7 @@ Target options    Target Architecture - Aarch64 (little endian)Toolchain type   
 
 ## 从 Linaro 获取 ARM64 工具链
 
-你需要一个支持 gcc 插件的 ARM64 内核。 如果没有，请从 Linaro 获取 ARM64 工具链。 从 这里<sup>[2]</sup> 获取 `gcc-linaro-6.1.1-2016.08-x86_64_aarch64-linux-gnu.tar.xz` 。 解压缩并将其 `bin/` 添加到你的 `PATH` 中。 如果你的电脑上已经安装了其他 ARM64 工具链，请确保新下载的工具链被优先使用。
+你需要一个支持 gcc 插件的 ARM64 内核。 如果没有，请从 Linaro 获取 ARM64 工具链。 从 [这里](https://releases.linaro.org/components/toolchain/binaries/6.1-2016.08/aarch64-linux-gnu/) 获取 `gcc-linaro-6.1.1-2016.08-x86_64_aarch64-linux-gnu.tar.xz` 。 解压缩并将其 `bin/` 添加到你的 `PATH` 中。 如果你的电脑上已经安装了其他 ARM64 工具链，请确保新下载的工具链被优先使用。
 
 ## 编译内核
 
@@ -120,16 +120,6 @@ CC=gcc-linaro-6.3.1-2017.05-x86_64_aarch64-linux-gnu/bin/aarch64-linux-gnu-g++ma
 此时，你应该能够访问 `localhost:56700` 并查看模糊测试的结果。
 
 如果在 `syz-manager` 启动后遇到问题，请考虑使用 `-debug` 标志运行它。 还可以查看 此页面<sup>[4]</sup> 获取故障排除提示。
-
-### 参考资料
-
-\[1\]
-
-这里: *[https://buildroot.uclibc.org/download.html](https://buildroot.uclibc.org/download.html)*
-
-\[2\]
-
-这里: *[https://releases.linaro.org/components/toolchain/binaries/6.1-2016.08/aarch64-linux-gnu/](https://releases.linaro.org/components/toolchain/binaries/6.1-2016.08/aarch64-linux-gnu/)*
 
 \[3\]
 

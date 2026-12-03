@@ -67,9 +67,9 @@ $ git bisect start$ git bisect bad                     # 当前版本有问题$ 
 有关进一步参考，请阅读：
 
 - `git-bisect` 的手册页
-- 使用 git bisect 对抗回归<sup>[2]</sup>
-- 使用 git bisect run 全自动二分查找<sup>[3]</sup>
-- 使用 git bisect 找出何时引入了错误<sup>[4]</sup>
+- [使用 git bisect 对抗回归](https://mirrors.edge.kernel.org/pub/software/scm/git/docs/git-bisect-lk2009.html)
+- [使用 git bisect run 全自动二分查找](https://lwn.net/Articles/317154/)
+- [使用 git bisect 找出何时引入了错误](https://webchick.tech/git-bisect)
 
 ---
 
@@ -84,15 +84,3 @@ $ git bisect start$ git bisect bad                     # 当前版本有问题$ 
 \[1\]
 
 二分查找: *你可以通过使用`git bisect start [BAD] [GOOD]`选择性地提供好或坏的参数。*
-
-\[2\]
-
-使用 git bisect 对抗回归: *[https://mirrors.edge.kernel.org/pub/software/scm/git/docs/git-bisect-lk2009.html](https://mirrors.edge.kernel.org/pub/software/scm/git/docs/git-bisect-lk2009.html)*
-
-\[3\]
-
-使用 git bisect run 全自动二分查找: *[https://lwn.net/Articles/317154/](https://lwn.net/Articles/317154/)*
-
-\[4\]
-
-使用 git bisect 找出何时引入了错误: *[https://webchick.tech/git-bisect](https://webchick.tech/git-bisect)*

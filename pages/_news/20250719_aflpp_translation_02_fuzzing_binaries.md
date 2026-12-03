@@ -51,15 +51,15 @@ cd qemu_mode./build_qemu_support.sh
 QEMU 模式存在约 50% 的性能损耗，但可通过以下优化方案显著提升速度：
 
 - **调整forkserver入口点**：通过 `AFL_ENTRYPOINT` 参数将 forkserver 的入口点移动至二进制文件的某个后续基本块，可提升 5-10% 速度。
-- **启用 persistent mode**：按照qemu\_mode/README.persistent.md<sup>[1]</sup>指南配置后，可提升 150-300% 的总体速度（即达到原始 QEMU 模式的 3-8 倍速度）。
+- **启用 persistent mode**：按照[qemu_mode/README.persistent.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/qemu_mode/README.persistent.md)指南配置后，可提升 150-300% 的总体速度（即达到原始 QEMU 模式的 3-8 倍速度）。
 - **限定插桩范围**：使用 `AFL_CODE_START`/`AFL_CODE_END` 环境变量仅对特定代码段进行插桩。
 
-更多使用说明及注意事项请参考qemu\_mode/README.md<sup>[2]</sup>。如果可以，建议启用 `persistent mode`，详见qemu\_mode/README.persistent.md<sup>[3]</sup>。需要注意的是，QEMU 模式的运行速度约为编译时插桩（compile-time instrumentation）的 1/5 至 1/2，且不利于并行化。
+更多使用说明及注意事项请参考[qemu_mode/README.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/qemu_mode/README.md)。如果可以，建议启用 `persistent mode`，详见[qemu_mode/README.persistent.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/qemu_mode/README.persistent.md)。需要注意的是，QEMU 模式的运行速度约为编译时插桩（compile-time instrumentation）的 1/5 至 1/2，且不利于并行化。
 
 其他替代方案包括：
 
-- honggfuzz：[https://github.com/google/honggfuzz](https://github.com/google/honggfuzz)<sup>[4]</sup>，现已支持 QEMU 模式，但其性能仅比原生 QEMU 提升约 1.5%。
-- 如果您希望快速定制个性化模糊测试工具，推荐使用我们的姊妹项目 libafl：[https://github.com/AFLplusplus/LibAFL](https://github.com/AFLplusplus/LibAFL)<sup>[5]</sup>，它同样支持 QEMU 模式，并提供更灵活的扩展接口。
+- honggfuzz：[https://github.com/google/honggfuzz](https://github.com/google/honggfuzz)，现已支持 QEMU 模式，但其性能仅比原生 QEMU 提升约 1.5%。
+- 如果您希望快速定制个性化模糊测试工具，推荐使用我们的姊妹项目 libafl：[https://github.com/AFLplusplus/LibAFL](https://github.com/AFLplusplus/LibAFL)，它同样支持 QEMU 模式，并提供更灵活的扩展接口。
 
 ### WINE + QEMU 模式
 
@@ -67,7 +67,7 @@ Wine 模式允许通过 QEMU 插桩技术运行 Win32 PE 格式的可执行文�
 
 该功能已集成在 AFL++ 中。
 
-更多信息请参考：qemu\_mode/README.wine.md<sup>[6]</sup>.
+更多信息请参考：[qemu_mode/README.wine.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/qemu_mode/README.wine.md).
 
 ### FRIDA 模式
 
@@ -79,13 +79,13 @@ Wine 模式允许通过 QEMU 插桩技术运行 Win32 PE 格式的可执行文�
 cd frida_modegmake
 ```
 
-更多说明和注意事项请参考：frida\_mode/README.md<sup>[7]</sup>.
+更多说明和注意事项请参考：[frida_mode/README.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/frida_mode/README.md).
 
-若条件允许，强烈建议您启用 `persistent mode`，具体配置详见instrumentation/README.persistent\_mode.md<sup>[8]</sup>。虽然该模式速度约为编译时插桩的 1/5 至 1/2，且并行化效率较低，但对于二进制目标程序的模糊测试场景，只要可用就能带来显著的速度提升。
+若条件允许，强烈建议您启用 `persistent mode`，具体配置详见[instrumentation/README.persistent_mode.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/instrumentation/README.persistent_mode.md)。虽然该模式速度约为编译时插桩的 1/5 至 1/2，且并行化效率较低，但对于二进制目标程序的模糊测试场景，只要可用就能带来显著的速度提升。
 
-FRIDA 模式还支持远程设备测试——例如针对iOS或Android设备的模糊测试，此时可借助[https://github.com/ttdennis/fpicker/](https://github.com/ttdennis/fpicker/)<sup>[9]</sup> 作为中间层（该工具底层仍调用 AFL++ 进行模糊测试）。
+FRIDA 模式还支持远程设备测试——例如针对iOS或Android设备的模糊测试，此时可借助[https://github.com/ttdennis/fpicker/](https://github.com/ttdennis/fpicker/) 作为中间层（该工具底层仍调用 AFL++ 进行模糊测试）。
 
-若您需要快速开发定制化模糊测试工具，我们强烈推荐姊妹项目 libafl：[https://github.com/AFLplusplus/LibAFL](https://github.com/AFLplusplus/LibAFL)<sup>[10]</sup>，它不仅支持 FRIDA 框架，还提供现成的工作示例可直接参考。
+若您需要快速开发定制化模糊测试工具，我们强烈推荐姊妹项目 libafl：[https://github.com/AFLplusplus/LibAFL](https://github.com/AFLplusplus/LibAFL)，它不仅支持 FRIDA 框架，还提供现成的工作示例可直接参考。
 
 ### Nyx 模式
 
@@ -93,7 +93,7 @@ Nyx 是一个基于 KVM 和 QEMU 构建的全系统仿真模糊测试环境，�
 
 对二进制目标程序进行模糊测试时，需要安装特定的 5.10 版本内核。
 
-更多信息请参考：nyx\_mode/README.md<sup>[11]</sup>.
+更多信息请参考：[nyx_mode/README.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/nyx_mode/README.md).
 
 ### Unicorn 模式
 
@@ -107,7 +107,7 @@ Unicorn 是 QEMU 的一个分支，因此其插桩机制与 QEMU 非常相似。
 cd unicorn_mode./build_unicorn_support.sh
 ```
 
-更多信息请参考：unicorn\_mode/README.md<sup>[12]</sup>.
+更多信息请参考：[unicorn_mode/README.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/unicorn_mode/README.md).
 
 ### 共享库
 
@@ -115,13 +115,13 @@ cd unicorn_mode./build_unicorn_support.sh
 
 另一种精确度较低且速度较慢的方案是使用 `utils/afl_untracer/` 工具集进行模糊测试，并以 `afl-untracer.c` 为模板进行适配。此方式比 FRIDA 模式速度显著更慢。
 
-更多信息请参考：utils/afl\_untracer/README.md<sup>[13]</sup>.
+更多信息请参考：[utils/afl_untracer/README.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/utils/afl_untracer/README.md).
 
 ### Coresight
 
 Coresight 是 ARM 针对 Intel PT 的解决方案。从 AFL++ v3.15 开始，Coresight 新增了基于 Coresight 的跟踪器实现（位于 `coresight_mode/` 目录），该模式相比 QEMU 具有更快的执行速度，但存在两个重要限制，不支持并行测试，目前一次只能追踪一个进程（当前版本仍处于开发阶段 WIP）。
 
-更多信息请参考：coresight\_mode/README.md<sup>[14]</sup>.
+更多信息请参考：[coresight_mode/README.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/coresight_mode/README.md).
 
 ## 二进制重写工具 Binary rewriters
 
@@ -133,7 +133,7 @@ ZAFL 是一款静态二进制重写平台，支持 x86-64 架构下的 C/C++ 二
 
 ZAFL 的基准插桩速度通常达到 afl-clang-fast 的 90-95%。
 
-项目地址：[https://git.zephyr-software.com/opensrc/zafl](https://git.zephyr-software.com/opensrc/zafl)<sup>[15]</sup>
+项目地址：[https://git.zephyr-software.com/opensrc/zafl](https://git.zephyr-software.com/opensrc/zafl)
 
 ### RetroWrite
 
@@ -147,7 +147,7 @@ RetroWrite 是一款可与 AFL++ 集成的静态二进制重写工具，适用�
 
 经 RetroWrite 静态插桩的二进制文件，其执行效率接近原生编译器插桩版本，并显著优于基于 QEMU 的插桩方案。
 
-项目地址：[https://github.com/HexHive/retrowrite](https://github.com/HexHive/retrowrite)<sup>[16]</sup>
+项目地址：[https://github.com/HexHive/retrowrite](https://github.com/HexHive/retrowrite)
 
 ### Dyninst
 
@@ -157,13 +157,13 @@ Dyninst 是与 Pintool 和 DynamoRIO 类似的二进制插桩框架，其核心�
 
 根据 afl-dyninst 的优化选项不同，插桩会导致 15%-35% 的性能下降。
 
-项目地址：[https://github.com/vanhauser-thc/afl-dyninst](https://github.com/vanhauser-thc/afl-dyninst)<sup>[17]</sup>
+项目地址：[https://github.com/vanhauser-thc/afl-dyninst](https://github.com/vanhauser-thc/afl-dyninst)
 
 ### Mcsema
 
 从理论上讲，您可以使用 Mcsema 将二进制文件反编译为 LLVM 中间表示（IR），再利用 LLVM 模式进行插桩。不过...祝您好运。
 
-项目地址：[https://github.com/lifting-bits/mcsema](https://github.com/lifting-bits/mcsema)<sup>[18]</sup>
+项目地址：[https://github.com/lifting-bits/mcsema](https://github.com/lifting-bits/mcsema)
 
 ## 二进制追踪工具 Binary tracers
 
@@ -177,17 +177,17 @@ Pintool 和 DynamoRIO 是两款动态插桩引擎，可在程序运行时获取�
 
 DynamoRIO 解决方案：
 
-- [https://github.com/vanhauser-thc/afl-dynamorio](https://github.com/vanhauser-thc/afl-dynamorio)<sup>[19]</sup>
-- [https://github.com/mxmssh/drAFL](https://github.com/mxmssh/drAFL)<sup>[20]</sup>
-- [https://github.com/googleprojectzero/winafl/](https://github.com/googleprojectzero/winafl/)<sup>[21]</sup>
+- [https://github.com/vanhauser-thc/afl-dynamorio](https://github.com/vanhauser-thc/afl-dynamorio)
+- [https://github.com/mxmssh/drAFL](https://github.com/mxmssh/drAFL)
+- [https://github.com/googleprojectzero/winafl/](https://github.com/googleprojectzero/winafl/)
 
     \<= 效果很好但仅支持 Windows 系统
 
 Pintool 解决方案：
 
-- [https://github.com/vanhauser-thc/afl-pin](https://github.com/vanhauser-thc/afl-pin)<sup>[22]</sup>
-- [https://github.com/mothran/aflpin](https://github.com/mothran/aflpin)<sup>[23]</sup>
-- [https://github.com/spinpx/afl\_pin\_mode](https://github.com/spinpx/afl_pin_mode)<sup>[24]</sup>
+- [https://github.com/vanhauser-thc/afl-pin](https://github.com/vanhauser-thc/afl-pin)
+- [https://github.com/mothran/aflpin](https://github.com/mothran/aflpin)
+- [https://github.com/spinpx/afl\_pin\_mode](https://github.com/spinpx/afl_pin_mode)
 
     \<= 仅支持旧版 Pintool 工具链
 
@@ -197,20 +197,20 @@ Pintool 解决方案：
 
 目前有两种基于 AFL 的 Intel PT 实现方案：
 
-1. [https://github.com/junxzm1990/afl-pt](https://github.com/junxzm1990/afl-pt)<sup>[25]</sup>\=\> 需要 Ubuntu 14.04.05（不含更新）+ 4.4 内核
-2. [https://github.com/hunter-ht-2018/ptfuzzer](https://github.com/hunter-ht-2018/ptfuzzer)<sup>[26]</sup>\=\> 需要 Ubuntu 14.04.05（不含更新）和 4.14/4.15内核，并启用 nopti 内核启动选项。相比前者（afl-pt）速度更快。
+1. [https://github.com/junxzm1990/afl-pt](https://github.com/junxzm1990/afl-pt)\=\> 需要 Ubuntu 14.04.05（不含更新）+ 4.4 内核
+2. [https://github.com/hunter-ht-2018/ptfuzzer](https://github.com/hunter-ht-2018/ptfuzzer)\=\> 需要 Ubuntu 14.04.05（不含更新）和 4.14/4.15内核，并启用 nopti 内核启动选项。相比前者（afl-pt）速度更快。
 
-此外，honggfuzz[https://github.com/google/honggfuzz](https://github.com/google/honggfuzz)<sup>[27]</sup> 也支持 Intel PT，但其 IPT（Intel PT）性能仅 6%，效率极低。
+此外，honggfuzz[https://github.com/google/honggfuzz](https://github.com/google/honggfuzz) 也支持 Intel PT，但其 IPT（Intel PT）性能仅 6%，效率极低。
 
 ## Non-AFL++ 解决方案
 
 还有很多二进制模糊测试框架。部分框架在 CTF 竞赛中表现优异，但对大型二进制文件支持欠佳，有些虽路径发现能力强却运行缓慢，还有些配置极为复杂：
 
-- Jackalope:[https://github.com/googleprojectzero/Jackalope](https://github.com/googleprojectzero/Jackalope)<sup>[28]</sup>
-- Manticore:[https://github.com/trailofbits/manticore](https://github.com/trailofbits/manticore)<sup>[29]</sup>
-- QSYM:[https://github.com/sslab-gatech/qsym](https://github.com/sslab-gatech/qsym)<sup>[30]</sup>
-- S2E: [https://github.com/S2E](https://github.com/S2E)<sup>[31]</sup>
-- TinyInst:[https://github.com/googleprojectzero/TinyInst](https://github.com/googleprojectzero/TinyInst)<sup>[32]</sup>
+- Jackalope:[https://github.com/googleprojectzero/Jackalope](https://github.com/googleprojectzero/Jackalope)
+- Manticore:[https://github.com/trailofbits/manticore](https://github.com/trailofbits/manticore)
+- QSYM:[https://github.com/sslab-gatech/qsym](https://github.com/sslab-gatech/qsym)
+- S2E: [https://github.com/S2E](https://github.com/S2E)
+- TinyInst:[https://github.com/googleprojectzero/TinyInst](https://github.com/googleprojectzero/TinyInst)
 - ... 欢迎补充其他优秀但未提及的框架！
 
 ## 结束语
@@ -222,133 +222,3 @@ Pintool 解决方案：
 选题：Souls-R 翻译：YunLongHaoYing 校对：SheepFifteen
 
 本文由 **HCTT 翻译团队** 原创翻译，**华中科技大学开放原子开源俱乐部** 荣誉推出。
-
-参考资料
-
-\[1\]
-
-qemu\_mode/README.persistent.md: *[https://github.com/AFLplusplus/AFLplusplus/blob/stable/qemu\_mode/README.persistent.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/qemu_mode/README.persistent.md)*
-
-\[2\]
-
-qemu\_mode/README.md: *[https://github.com/AFLplusplus/AFLplusplus/blob/stable/qemu\_mode/README.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/qemu_mode/README.md)*
-
-\[3\]
-
-qemu\_mode/README.persistent.md: *[https://github.com/AFLplusplus/AFLplusplus/blob/stable/qemu\_mode/README.persistent.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/qemu_mode/README.persistent.md)*
-
-\[4\]
-
-[https://github.com/google/honggfuzz](https://github.com/google/honggfuzz): *[https://github.com/google/honggfuzz](https://github.com/google/honggfuzz)*
-
-\[5\]
-
-[https://github.com/AFLplusplus/LibAFL](https://github.com/AFLplusplus/LibAFL): *[https://github.com/AFLplusplus/LibAFL](https://github.com/AFLplusplus/LibAFL)*
-
-\[6\]
-
-qemu\_mode/README.wine.md: *[https://github.com/AFLplusplus/AFLplusplus/blob/stable/qemu\_mode/README.wine.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/qemu_mode/README.wine.md)*
-
-\[7\]
-
-frida\_mode/README.md: *[https://github.com/AFLplusplus/AFLplusplus/blob/stable/frida\_mode/README.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/frida_mode/README.md)*
-
-\[8\]
-
-instrumentation/README.persistent\_mode.md: *[https://github.com/AFLplusplus/AFLplusplus/blob/stable/instrumentation/README.persistent\_mode.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/instrumentation/README.persistent_mode.md)*
-
-\[9\]
-
-[https://github.com/ttdennis/fpicker/](https://github.com/ttdennis/fpicker/): *[https://github.com/ttdennis/fpicker/](https://github.com/ttdennis/fpicker/)*
-
-\[10\]
-
-[https://github.com/AFLplusplus/LibAFL](https://github.com/AFLplusplus/LibAFL): *[https://github.com/AFLplusplus/LibAFL](https://github.com/AFLplusplus/LibAFL)*
-
-\[11\]
-
-nyx\_mode/README.md: *[https://github.com/AFLplusplus/AFLplusplus/blob/stable/nyx\_mode/README.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/nyx_mode/README.md)*
-
-\[12\]
-
-unicorn\_mode/README.md: *[https://github.com/AFLplusplus/AFLplusplus/blob/stable/unicorn\_mode/README.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/unicorn_mode/README.md)*
-
-\[13\]
-
-utils/afl\_untracer/README.md: *[https://github.com/AFLplusplus/AFLplusplus/blob/stable/utils/afl\_untracer/README.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/utils/afl_untracer/README.md)*
-
-\[14\]
-
-coresight\_mode/README.md: *[https://github.com/AFLplusplus/AFLplusplus/blob/stable/coresight\_mode/README.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/coresight_mode/README.md)*
-
-\[15\]
-
-[https://git.zephyr-software.com/opensrc/zafl](https://git.zephyr-software.com/opensrc/zafl): *[https://git.zephyr-software.com/opensrc/zafl](https://git.zephyr-software.com/opensrc/zafl)*
-
-\[16\]
-
-[https://github.com/HexHive/retrowrite](https://github.com/HexHive/retrowrite): *[https://github.com/HexHive/retrowrite](https://github.com/HexHive/retrowrite)*
-
-\[17\]
-
-[https://github.com/vanhauser-thc/afl-dyninst](https://github.com/vanhauser-thc/afl-dyninst): *[https://github.com/vanhauser-thc/afl-dyninst](https://github.com/vanhauser-thc/afl-dyninst)*
-
-\[18\]
-
-[https://github.com/lifting-bits/mcsema](https://github.com/lifting-bits/mcsema): *[https://github.com/lifting-bits/mcsema](https://github.com/lifting-bits/mcsema)*
-
-\[19\]
-
-[https://github.com/vanhauser-thc/afl-dynamorio](https://github.com/vanhauser-thc/afl-dynamorio): *[https://github.com/vanhauser-thc/afl-dynamorio](https://github.com/vanhauser-thc/afl-dynamorio)*
-
-\[20\]
-
-[https://github.com/mxmssh/drAFL](https://github.com/mxmssh/drAFL): *[https://github.com/mxmssh/drAFL](https://github.com/mxmssh/drAFL)*
-
-\[21\]
-
-[https://github.com/googleprojectzero/winafl/](https://github.com/googleprojectzero/winafl/): *[https://github.com/googleprojectzero/winafl/](https://github.com/googleprojectzero/winafl/)*
-
-\[22\]
-
-[https://github.com/vanhauser-thc/afl-pin](https://github.com/vanhauser-thc/afl-pin): *[https://github.com/vanhauser-thc/afl-pin](https://github.com/vanhauser-thc/afl-pin)*
-
-\[23\]
-
-[https://github.com/mothran/aflpin](https://github.com/mothran/aflpin): *[https://github.com/mothran/aflpin](https://github.com/mothran/aflpin)*
-
-\[24\]
-
-[https://github.com/spinpx/afl\_pin\_mode](https://github.com/spinpx/afl_pin_mode): *[https://github.com/spinpx/afl\_pin\_mode](https://github.com/spinpx/afl_pin_mode)*
-
-\[25\]
-
-[https://github.com/junxzm1990/afl-pt](https://github.com/junxzm1990/afl-pt): *[https://github.com/junxzm1990/afl-pt](https://github.com/junxzm1990/afl-pt)*
-
-\[26\]
-
-[https://github.com/hunter-ht-2018/ptfuzzer](https://github.com/hunter-ht-2018/ptfuzzer): *[https://github.com/hunter-ht-2018/ptfuzzer](https://github.com/hunter-ht-2018/ptfuzzer)*
-
-\[27\]
-
-[https://github.com/google/honggfuzz](https://github.com/google/honggfuzz): *[https://github.com/google/honggfuzz](https://github.com/google/honggfuzz)*
-
-\[28\]
-
-[https://github.com/googleprojectzero/Jackalope](https://github.com/googleprojectzero/Jackalope): *[https://github.com/googleprojectzero/Jackalope](https://github.com/googleprojectzero/Jackalope)*
-
-\[29\]
-
-[https://github.com/trailofbits/manticore](https://github.com/trailofbits/manticore): *[https://github.com/trailofbits/manticore](https://github.com/trailofbits/manticore)*
-
-\[30\]
-
-[https://github.com/sslab-gatech/qsym](https://github.com/sslab-gatech/qsym): *[https://github.com/sslab-gatech/qsym](https://github.com/sslab-gatech/qsym)*
-
-\[31\]
-
-[https://github.com/S2E](https://github.com/S2E): *[https://github.com/S2E](https://github.com/S2E)*
-
-\[32\]
-
-[https://github.com/googleprojectzero/TinyInst](https://github.com/googleprojectzero/TinyInst): *[https://github.com/googleprojectzero/TinyInst](https://github.com/googleprojectzero/TinyInst)*

@@ -23,7 +23,7 @@ Hello,syzbot found the following issue on:HEAD commit:    ae58226b89ac Add linux
 $ git checkout ae58226b89ac$ wget -O '.config' 'https://syzkaller.appspot.com/x/.config?x=45719eec4c74e6ba`$ make CC=clang LD=ld.lld olddefconfig$ make CC=clang LD=ld.lld -j$(nproc)
 ```
 
-你还需要一个可启动的磁盘镜像。目前 syzbot 使用基于 Buildroot 的小型镜像，你可以选择在本地构建build locally<sup>[1]</sup>或直接下载download<sup>[2]</sup>。
+你还需要一个可启动的磁盘镜像。目前 syzbot 使用基于 Buildroot 的小型镜像，你可以选择在本地构建build locally<sup>[1]</sup>或直接下载[download](https://storage.googleapis.com/syzkaller/images/buildroot_amd64_2024.09.gz)。
 
 下载并构建复现环境：
 
@@ -91,7 +91,7 @@ $ ssh -p 10022 -o UserKnownHostsFile=/dev/null  -o StrictHostKeyChecking=no -o I
 
 `-collide=1` 参数会强制在系统调用对并发执行时进行第二轮调用，以检测潜在的数据竞争问题。
 
-从版本修订 fd8caa54<sup>[5]</sup> 开始，该行为已改由 syzlang<sup>[6]</sup> 语言直接控制。如果您运行的是旧版本的复现程序，可能仍需显式设置 `-collide=1` 参数。
+从版本修订 [fd8caa54](https://github.com/google/syzkaller/commit/fd8caa5462e64f37cb9eebd75ffca1737dde447d) 开始，该行为已改由 syzlang<sup>[6]</sup> 语言直接控制。如果您运行的是旧版本的复现程序，可能仍需显式设置 `-collide=1` 参数。
 
 当您复现的程序包含如下格式的头部声明时：
 
@@ -106,7 +106,7 @@ $ ssh -p 10022 -o UserKnownHostsFile=/dev/null  -o StrictHostKeyChecking=no -o I
 
 ## 使用 ktest 工具
 
-ktest<sup>[7]</sup> 是 Linux 内核测试套件，提供了一套简化本地测试的基础设施。
+[ktest](https://evilpiepirate.org/git/ktest.git/tree/README.md) 是 Linux 内核测试套件，提供了一套简化本地测试的基础设施。
 
 其中特别集成了 `syzbot-repro.ktest` 测试用例，能够自动化完成构建指定版本内核、启动虚拟机环境、获取 syzbot 漏洞报告详情、执行复现测试的流程。
 
@@ -178,7 +178,7 @@ console output: https://syzkaller.appspot.com/x/log.txt?x=148914c0580000
 
 使用 `syz-prog2c` 工具将程序转换为可执行的 C 源码。如果崩溃在 `-threaded=0 -collide=0` 模式下仍能复现，那么生成的 C 程序也应该能触发相同崩溃。
 
-若上述方法无效，需模拟线程执行环境。可将各系统调用分配到独立线程中执行，示例参考：[https://groups.google.com/d/msg/syzkaller/fHZ42YrQM-Y/Z4Xf-BbUDgAJ](https://groups.google.com/d/msg/syzkaller/fHZ42YrQM-Y/Z4Xf-BbUDgAJ)<sup>[10]</sup>.
+若上述方法无效，需模拟线程执行环境。可将各系统调用分配到独立线程中执行，示例参考：[https://groups.google.com/d/msg/syzkaller/fHZ42YrQM-Y/Z4Xf-BbUDgAJ](https://groups.google.com/d/msg/syzkaller/fHZ42YrQM-Y/Z4Xf-BbUDgAJ).
 
 `syz-repro` 工具可部分自动化上述流程。您需要提供 manager 的配置文件和崩溃报告文件，可参考示例配置文件<sup>[11]</sup>：
 
@@ -200,10 +200,6 @@ console output: https://syzkaller.appspot.com/x/log.txt?x=148914c0580000
 
 build locally: */tools/create-buildroot-image.sh*
 
-\[2\]
-
-download: *[https://storage.googleapis.com/syzkaller/images/buildroot\_amd64\_2024.09.gz](https://storage.googleapis.com/syzkaller/images/buildroot_amd64_2024.09.gz)*
-
 \[3\]
 
 Syzkaller DSL: */docs/program\_syntax.md*
@@ -212,17 +208,9 @@ Syzkaller DSL: */docs/program\_syntax.md*
 
 构建 syzkaller: */docs/linux/setup.md#go\-and-syzkaller*
 
-\[5\]
-
-fd8caa54: *[https://github.com/google/syzkaller/commit/fd8caa5462e64f37cb9eebd75ffca1737dde447d](https://github.com/google/syzkaller/commit/fd8caa5462e64f37cb9eebd75ffca1737dde447d)*
-
 \[6\]
 
 syzlang: */docs/program\_syntax.md#async*
-
-\[7\]
-
-ktest: *[https://evilpiepirate.org/git/ktest.git/tree/README.md](https://evilpiepirate.org/git/ktest.git/tree/README.md)*
 
 \[8\]
 
@@ -231,10 +219,6 @@ ktest: *[https://evilpiepirate.org/git/ktest.git/tree/README.md](https://evilpie
 \[9\]
 
 Using a Syz reproducer: *#Using\-a-Syz-reproducer*
-
-\[10\]
-
-[https://groups.google.com/d/msg/syzkaller/fHZ42YrQM-Y/Z4Xf-BbUDgAJ](https://groups.google.com/d/msg/syzkaller/fHZ42YrQM-Y/Z4Xf-BbUDgAJ): *[https://groups.google.com/d/msg/syzkaller/fHZ42YrQM-Y/Z4Xf-BbUDgAJ](https://groups.google.com/d/msg/syzkaller/fHZ42YrQM-Y/Z4Xf-BbUDgAJ)*
 
 \[11\]
 

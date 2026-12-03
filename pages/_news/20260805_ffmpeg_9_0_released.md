@@ -123,26 +123,12 @@ Vulkan 是新一代低开销、跨平台的图形与计算 API，相比传统的
 
 **📎 推荐阅读**
 
-- 雷霄骅个人博客（归档）<sup>[1]</sup>
-- FFmpeg 官方文档<sup>[2]</sup>
-- FFmpeg 9.0 完整更新日志<sup>[3]</sup>
+- [雷霄骅个人博客（归档）](https://blog.csdn.net/leixiaohua1020)
+- [FFmpeg 官方文档](https://ffmpeg.org/documentation.html)
+- [FFmpeg 9.0 完整更新日志](https://git.ffmpeg.org/gitweb/ffmpeg.git/blob/refs/heads/release/9.0:/RELEASE_NOTES)
 
 ---
 
 *本文参考了 FFmpeg 官方发布说明及 OSC 开源社区报道。*
 
 Assisted-by:Kimi K2.6,Qwen-3.7
-
-Reference
-
-\[1\]
-
-雷霄骅个人博客（归档）: *[https://blog.csdn.net/leixiaohua1020](https://blog.csdn.net/leixiaohua1020)*
-
-\[2\]
-
-FFmpeg 官方文档: *[https://ffmpeg.org/documentation.html](https://ffmpeg.org/documentation.html)*
-
-\[3\]
-
-FFmpeg 9.0 完整更新日志: *[https://git.ffmpeg.org/gitweb/ffmpeg.git/blob/refs/heads/release/9.0:/RELEASE\_NOTES](https://git.ffmpeg.org/gitweb/ffmpeg.git/blob/refs/heads/release/9.0:/RELEASE_NOTES)*

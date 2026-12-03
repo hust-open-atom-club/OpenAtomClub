@@ -96,50 +96,16 @@ Sasha Levin 的布局也不止一个符号链接。10 月 8 日，他又发出�
 
 ## 🔗 参考来源
 
-1. Linux Kernel Developers Consider Adding AGENTS.md To Help Guide AI/LLM Agents — Phoronix<sup>[1]</sup>
-2. Linux kernel AGENTS.md patch is still unmerged after 22 messages — Code Central<sup>[2]</sup>
-3. Linux kernel 取消强制 Assisted-by 标签、合入 AGENTS.md 全程梳理 — THAI DATA<sup>[3]</sup>（含 LWN Maintainers Summit 数据）
-4. The 2026 Maintainers Summit — LWN.net<sup>[4]</sup>
-5. Linux Kernel AGENTS.md Proposal Tests Whether AI Agents Can Follow Human Rules — Remio<sup>[5]</sup>
-6. New AI Agent Resources Proposed For The Linux Kernel — Phoronix<sup>[6]</sup>（2026-10-08，agents/skills 与 find-fixes）
-7. Linux Foundation Estimates 25% Of New PRs To Be Low-Quality AI Slop — Phoronix<sup>[7]</sup>（2026-10-20）
-8. The Agentic AI Foundation: AGENTS.md, MCP 与 Linux 基金会治理 — Codex Knowledge Base<sup>[8]</sup>
+1. [Linux Kernel Developers Consider Adding AGENTS.md To Help Guide AI/LLM Agents — Phoronix](https://www.phoronix.com/news/Linux-Considers-AGENTS-MD)
+2. [Linux kernel AGENTS.md patch is still unmerged after 22 messages — Code Central](https://codecentral.io/linux-kernel-agents-md-patch/)
+3. [Linux kernel 取消强制 Assisted-by 标签、合入 AGENTS.md 全程梳理 — THAI DATA](https://thaidata.co.th/software/linux-kernel-assisted-by-tag-removed-agents-md/)（含 LWN Maintainers Summit 数据）
+4. [The 2026 Maintainers Summit — LWN.net](https://lwn.net/Articles/1099594/)
+5. [Linux Kernel AGENTS.md Proposal Tests Whether AI Agents Can Follow Human Rules — Remio](https://www.remio.ai/post/linux-kernel-agents-md-proposal-tests-whether-ai-agents-can-follow-human-rules)
+6. [New AI Agent Resources Proposed For The Linux Kernel — Phoronix](https://www.phoronix.com/)（2026-10-08，agents/skills 与 find-fixes）
+7. [Linux Foundation Estimates 25% Of New PRs To Be Low-Quality AI Slop — Phoronix](https://www.phoronix.com/)（2026-10-20）
+8. [The Agentic AI Foundation: AGENTS.md, MCP 与 Linux 基金会治理 — Codex Knowledge Base](https://codex.danielvaughan.com/2026/06/05/agentic-ai-foundation-agents-md-mcp-linux-foundation-codex-cli-developers/)
 9. 内核官方文档：`Documentation/process/coding-assistants.rst`、`generated-content.rst`（torvalds/linux）
 
 ---
 
 Assisted-by:Coze
-
-Reference
-
-\[1\]
-
-Linux Kernel Developers Consider Adding AGENTS.md To Help Guide AI/LLM Agents — Phoronix: *[https://www.phoronix.com/news/Linux-Considers-AGENTS-MD](https://www.phoronix.com/news/Linux-Considers-AGENTS-MD)*
-
-\[2\]
-
-Linux kernel AGENTS.md patch is still unmerged after 22 messages — Code Central: *[https://codecentral.io/linux-kernel-agents-md-patch/](https://codecentral.io/linux-kernel-agents-md-patch/)*
-
-\[3\]
-
-Linux kernel 取消强制 Assisted-by 标签、合入 AGENTS.md 全程梳理 — THAI DATA: *[https://thaidata.co.th/software/linux-kernel-assisted-by-tag-removed-agents-md/](https://thaidata.co.th/software/linux-kernel-assisted-by-tag-removed-agents-md/)*
-
-\[4\]
-
-The 2026 Maintainers Summit — LWN.net: *[https://lwn.net/Articles/1099594/](https://lwn.net/Articles/1099594/)*
-
-\[5\]
-
-Linux Kernel AGENTS.md Proposal Tests Whether AI Agents Can Follow Human Rules — Remio: *[https://www.remio.ai/post/linux-kernel-agents-md-proposal-tests-whether-ai-agents-can-follow-human-rules](https://www.remio.ai/post/linux-kernel-agents-md-proposal-tests-whether-ai-agents-can-follow-human-rules)*
-
-\[6\]
-
-New AI Agent Resources Proposed For The Linux Kernel — Phoronix: *[https://www.phoronix.com/](https://www.phoronix.com/)*
-
-\[7\]
-
-Linux Foundation Estimates 25% Of New PRs To Be Low-Quality AI Slop — Phoronix: *[https://www.phoronix.com/](https://www.phoronix.com/)*
-
-\[8\]
-
-The Agentic AI Foundation: AGENTS.md, MCP 与 Linux 基金会治理 — Codex Knowledge Base: *[https://codex.danielvaughan.com/2026/06/05/agentic-ai-foundation-agents-md-mcp-linux-foundation-codex-cli-developers/](https://codex.danielvaughan.com/2026/06/05/agentic-ai-foundation-agents-md-mcp-linux-foundation-codex-cli-developers/)*

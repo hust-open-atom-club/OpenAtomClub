@@ -29,7 +29,7 @@ header:
 
 ### 什么是开源软件？
 
-根据维基百科<sup>[1]</sup>的定义:
+根据[维基百科](https://en.wikipedia.org/wiki/Software_license)的定义:
 
 **开源软件** (**OSS**) 是一种计算机软件，其源代码在许可证下发布，版权持有者授予用户研究、修改和分发软件的权利，且不限制任何人和任何目的。开源软件可按照公开、协作的方式开发。
 
@@ -57,9 +57,9 @@ header:
 
 ### 什么是闭源软件？
 
-不属于开源软件的软件就是闭源软件。根据维基百科<sup>[2]</sup>的定义，闭源软件的解释如下：
+不属于开源软件的软件就是闭源软件。根据[维基百科](https://en.wikipedia.org/wiki/Software_license)的定义，闭源软件的解释如下：
 
-**闭源**软件，也常被称为**专有**软件，是非自由计算机软件，其软件发布者或其他人保留超过开源软件允许的知识产权——通常是源代码的版权<sup>[3]</sup>，但有时也包括专利权。
+**闭源**软件，也常被称为**专有**软件，是非自由计算机软件，其软件发布者或其他人保留超过开源软件允许的知识产权——通常是源代码的[版权](https://en.wikipedia.org/wiki/Copyright)，但有时也包括专利权。
 
 同样，我们来详细解析一下这个定义：
 
@@ -135,13 +135,13 @@ header:
 
 ### 漫长而丰富的历史
 
-自计算机时代开始以来，软件共享一直存在。事实上，不共享软件才是例外，而非规则。**开源软件**的概念早于这一术语的使用。有关早期软件的详细历史，有许多资源可以查阅，包括维基百科<sup>[4]</sup>，但我们在这里提供一个简洁的版本。需要注意的是，对这一演变的某些细节存在很多分歧，但了解基本的时间线是很重要的。
+自计算机时代开始以来，软件共享一直存在。事实上，不共享软件才是例外，而非规则。**开源软件**的概念早于这一术语的使用。有关早期软件的详细历史，有许多资源可以查阅，包括[维基百科](https://en.wikipedia.org/wiki/History_of_free_and_open-source_software)，但我们在这里提供一个简洁的版本。需要注意的是，对这一演变的某些细节存在很多分歧，但了解基本的时间线是很重要的。
 
 在计算的早期（1950 年代至 1960 年代），软件主要由早期计算机公司的学术人员和企业研究人员制作。编写软件既困难又耗时，通常作为**公有领域**作品进行共享。这些作品不归个人作者或艺术家所有。任何人都可以在不获得许可的情况下使用**公有领域**作品，但无法拥有它。软件本身不被视为商品，因为它需要专门的（且昂贵的）计算机硬件才能运行。
 
 在 20 世纪 60 年代末，随着计算机操作系统和编译器技术的发展，构建有效跨平台软件的过程变得更加简便，这些软件能够在多种计算机平台上运行。这直接导致了只专注于软件开发的公司的兴起。1974 年，软件获得了版权保护，这为软件成为重要的商品铺平了道路，这些公司为了保护自己的软件产品进行了不懈的斗争。
 
-十九世纪 70 年代末到 80 年代初见证了仅分发机器可读代码而不提供相应的人类可读源码的趋势。1980 年代初，麻省理工学院的研究员 Richard Stallman 开始了一个项目，编写后来成为 GNU 操作系统的内容（该系统后来启发了现在流行的 Linux 内核）。在此期间，他创立了自由软件基金会（Free Software Foundation），并撰写了自由软件定义<sup>[5]</sup>，以试图把在 MIT 开发的软件从已经改变和占有它的企业手中夺回。
+十九世纪 70 年代末到 80 年代初见证了仅分发机器可读代码而不提供相应的人类可读源码的趋势。1980 年代初，麻省理工学院的研究员 Richard Stallman 开始了一个项目，编写后来成为 GNU 操作系统的内容（该系统后来启发了现在流行的 Linux 内核）。在此期间，他创立了自由软件基金会（Free Software Foundation），并撰写了[自由软件定义](https://en.wikipedia.org/wiki/The_Free_Software_Definition)，以试图把在 MIT 开发的软件从已经改变和占有它的企业手中夺回。
 
 自由软件基金会的另一个主要成就是创建了 GNU 公共许可证（GPL），该许可证使用“Copyleft”的概念，要求对自由软件所做的任何更改都必须提供给接收自由软件的用户。Linus Torvalds（Linux操作系统的创造者）在 1991 年发布了他的第一个内核，并使用 GPL 进行许可。正如我们现在所知，它已经成为全球大部分技术的基础。
 
@@ -183,7 +183,7 @@ Christine Peterson 和其他支持“开源”的人试图在这里澄清“自�
 
 客户开始向供应商施压，要求他们允许异构系统结合最佳解决方案来解决问题。为了实现这一点，开放标准开始发展，允许许多人协作，提出在应用程序和系统之间有效传输数据的方法。一些开放标准一开始并不是有意成为标准的。一些标准始于开源项目，并通过广泛采用成为*事实上的*标准。最常见的例子是 Linux 内核，它已成为某些设备类别的*事实上的*标准，例如在高性能计算领域，Linux 为全球 100% 的 Top 500 超级计算机提供动力。
 
-这里有太多开放标准无法一一列举，但您可以在维基百科<sup>[6]</sup>上找到一个相当不错的列表。浏览这个列表，你会发现一些你可能知道的（TCP/IP, PDF），以及一些你可能依赖但不太了解的“开放标准”（HTML, USB）。
+这里有太多开放标准无法一一列举，但您可以在[维基百科](https://en.wikipedia.org/wiki/Open_standard)上找到一个相当不错的列表。浏览这个列表，你会发现一些你可能知道的（TCP/IP, PDF），以及一些你可能依赖但不太了解的“开放标准”（HTML, USB）。
 
 ### 历史正在发生
 
@@ -262,8 +262,8 @@ Christine Peterson 和其他支持“开源”的人试图在这里澄清“自�
 
 - 获取开源软件通常更快更容易——无需采购订单、合同、工作说明书或许可谈判就可以开始使用。
 - 开源部署通常更快。与通常漫长且繁琐的商业安装、配置和实施周期不同，开源来自于一种下载即用的文化。
-- 不同于收入驱动，领先的开源项目通过社区驱动快速演进。这种快速的决策方式（通常是一种懒共识<sup>[7]</sup>）使项目能够非常迅速地整合新功能和修复问题。
-- 由于广泛的社区测试，成熟的开源软件通常具有更高的质量。事实上，Forrester Research 研究<sup>[8]</sup>表明，软件质量在92%的情况下达到了或超出了预期。
+- 不同于收入驱动，领先的开源项目通过社区驱动快速演进。这种快速的决策方式（通常是一种[懒共识](http://community.apache.org/committers/lazyConsensus.html)）使项目能够非常迅速地整合新功能和修复问题。
+- 由于广泛的社区测试，成熟的开源软件通常具有更高的质量。事实上，[Forrester Research 研究](https://fossbazaar.org/system/files/OpenSourceForTheNextGenerationOfEnterpriseIT.pdf)表明，软件质量在92%的情况下达到了或超出了预期。
 - 开源支持通过源代码、协作社区、接口和工具进行定制。
 - 使用渐进交付方法，开源通常可以在数小时内投入使用，而不是数周或数月。
 
@@ -271,7 +271,7 @@ Christine Peterson 和其他支持“开源”的人试图在这里澄清“自�
 
 使用开源软件可以通过多种经过验证的方式显著降低开发成本：
 
-- 最近的一项 Red Hat 研究<sup>[9]</sup> 显示，开源软件的总体成本比商业/闭源解决方案低30%。
+- 最近的一项 [Red Hat 研究](https://www.redhat.com/cms/managed-files/rh-enterprise-open-source-report-detail-f21756-202002-en.pdf) 显示，开源软件的总体成本比商业/闭源解决方案低30%。
 - 使用开源软件可以避免功能过剩。许多闭源产品具备的功能超出了客户的实际使用需求，而且这些功能通常是打包销售的，必须支付相应费用。
 - 开源有助于防止供应商锁定并促进竞争。即使在使用商业开源供应商的情况下，您也可以自由更换供应商，甚至在不改变应用程序的情况下终止支持。
 - 开源还可以降低咨询、培训和支持成本，因为技术并非独家使用。您可以经常从多个供应商获取支持，甚至可以从活跃的开发者社区获得支持。许多公司雇佣来自社区的开发者来支持他们的实现，并将修复贡献回上游项目。
@@ -324,7 +324,7 @@ Christine Peterson 和其他支持“开源”的人试图在这里澄清“自�
 
 “**开源无处不在**，它是不可避免的……反对开源的政策是不可行的，并会使您的组织处于**竞争劣势**。”
 
-最近的一份麦肯锡公司报告<sup>[10]</sup>指出，行业中位列前四分之一的公司在创新方面的“最大区分因素”是“开源采用”，这些公司从用户转变为贡献者。报告数据显示，前四分之一的公司采用开源对创新的影响是其他公司三倍。
+最近的[一份麦肯锡公司报告](https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/developer-velocity-how-software-excellence-fuels-business-performance)指出，行业中位列前四分之一的公司在创新方面的“最大区分因素”是“开源采用”，这些公司从用户转变为贡献者。报告数据显示，前四分之一的公司采用开源对创新的影响是其他公司三倍。
 
 ### 架起开源和开放标准之间的桥梁
 
@@ -332,9 +332,9 @@ Christine Peterson 和其他支持“开源”的人试图在这里澄清“自�
 
 一些已经或正在起作用的项目是很好的例子：
 
-- Linux 基金会的 JDF (联合开发基金会<sup>[11]</sup>) 的努力——如 GraphQL 等项目。
-- OASIS Open 的开放网络安全联盟<sup>[12]</sup>，该联盟为共享网络威胁数据提供现有开放标准的开源参考实现。
-- IETF<sup>[13]</sup>的口号“粗略共识和运行代码”促成了许多开放标准与开源项目的合作，如 OpenDaylight、OPNFV、OpenStack 等。
+- Linux 基金会的 JDF ([联合开发基金会](https://www.jointdevelopment.org/)) 的努力——如 GraphQL 等项目。
+- OASIS Open 的[开放网络安全联盟](https://opencybersecurityalliance.org/)，该联盟为共享网络威胁数据提供现有开放标准的开源参考实现。
+- [IETF](https://www.ietf.org/)的口号“粗略共识和运行代码”促成了许多开放标准与开源项目的合作，如 OpenDaylight、OPNFV、OpenStack 等。
 
 标准和开源的进展速度不同，互操作性的实现方式也不同，但能够构建开放标准的开源实现有助于在传统上主要依赖标准的客户供应链中推动更多的开源使用——例如政府、金融和非政府组织等领域。
 
@@ -347,57 +347,3 @@ Christine Peterson 和其他支持“开源”的人试图在这里澄清“自�
 选题：mudongliang 译者：Athanlaich 校对：mudongliang
 
 本文由 **HCTT 翻译团队** 原创翻译，**华中科技大学开放原子开源俱乐部**荣誉推出。
-
-### 参考资料
-
-\[1\]
-
-*[https://en.wikipedia.org/wiki/Software\_license](https://en.wikipedia.org/wiki/Software_license)*
-
-\[2\]
-
-*[https://en.wikipedia.org/wiki/Software\_license](https://en.wikipedia.org/wiki/Software_license)*
-
-\[3\]
-
-*[https://en.wikipedia.org/wiki/Copyright](https://en.wikipedia.org/wiki/Copyright)*
-
-\[4\]
-
-*[https://en.wikipedia.org/wiki/History\_of\_free\_and\_open-source\_software](https://en.wikipedia.org/wiki/History_of_free_and_open-source_software)*
-
-\[5\]
-
-*[https://en.wikipedia.org/wiki/The\_Free\_Software\_Definition](https://en.wikipedia.org/wiki/The_Free_Software_Definition)*
-
-\[6\]
-
-*[https://en.wikipedia.org/wiki/Open\_standard](https://en.wikipedia.org/wiki/Open_standard)*
-
-\[7\]
-
-*[http://community.apache.org/committers/lazyConsensus.html](http://community.apache.org/committers/lazyConsensus.html)*
-
-\[8\]
-
-*[https://fossbazaar.org/system/files/OpenSourceForTheNextGenerationOfEnterpriseIT.pdf](https://fossbazaar.org/system/files/OpenSourceForTheNextGenerationOfEnterpriseIT.pdf)*
-
-\[9\]
-
-*[https://www.redhat.com/cms/managed-files/rh-enterprise-open-source-report-detail-f21756-202002-en.pdf](https://www.redhat.com/cms/managed-files/rh-enterprise-open-source-report-detail-f21756-202002-en.pdf)*
-
-\[10\]
-
-*[https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/developer-velocity-how-software-excellence-fuels-business-performance](https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/developer-velocity-how-software-excellence-fuels-business-performance)*
-
-\[11\]
-
-*[https://www.jointdevelopment.org/](https://www.jointdevelopment.org/)*
-
-\[12\]
-
-*[https://opencybersecurityalliance.org/](https://opencybersecurityalliance.org/)*
-
-\[13\]
-
-*[https://www.ietf.org/](https://www.ietf.org/)*

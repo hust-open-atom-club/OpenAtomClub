@@ -9,7 +9,7 @@ header:
   overlay_filter: 0.25
 ---
 
-Syzkaller 可以配置为在 strace<sup>[1]</sup> 监控下执行程序并捕获输出。
+Syzkaller 可以配置为在 [strace](https://strace.io/) 监控下执行程序并捕获输出。
 
 若 `strace_bin` 被设置为 `strace` 二进制文件，syzkaller 将自动使用该 `strace` 二进制文件运行所有成功获取的重现用例。
 
@@ -39,9 +39,3 @@ git clone https://github.com/strace/strace.gitcd strace./bootstrap./configure --
 选题：jxlpzqc 译者：CAICAIIs 校对：mudongliang
 
 本文由 HCTT翻译团队 原创翻译，华中科技大学开放原子开源俱乐部荣誉推出。
-
-参考资料
-
-\[1\]
-
-strace: *[https://strace.io/](https://strace.io/)*

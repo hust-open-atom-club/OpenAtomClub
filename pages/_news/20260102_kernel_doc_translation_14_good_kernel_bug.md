@@ -9,11 +9,11 @@ header:
   overlay_filter: 0.25
 ---
 
-我在 2006 年发现了我的第一个 Linux 内核漏洞，但它并不是一个特别好的漏洞。当时我只是复制我的同事 Ilja van Sprundel 正在做的一切，这足以找到一些东西。如果你看 Ilja 在 CCC 的视频，不寻常的漏洞（2006）<sup>[1]</sup>，你会明白为什么模仿 Ilja 通常是一件好事。
+我在 2006 年发现了我的第一个 Linux 内核漏洞，但它并不是一个特别好的漏洞。当时我只是复制我的同事 Ilja van Sprundel 正在做的一切，这足以找到一些东西。如果你看 Ilja 在 CCC 的视频，[不寻常的漏洞（2006）](https://media.ccc.de/v/23C3-1456-en-unusual_bugs?ref=blog.isosceles.com)，你会明白为什么模仿 Ilja 通常是一件好事。
 
 我发现的 bug 存在于 Debian、SuSE 或 Red Hat 在默认情况下未启用的一个功能中，这几乎就是你需要知道的在 2006 年这个漏洞并不好的地方。如果漏洞不能在任何地方使用，那它有什么好处呢？Linux 内核漏洞都是为了一种黑客行为而服务：使用远程漏洞在面向公众的服务器上以 "nobody"、"sshd" 或其他一些无特权帐户弹出一个 shell，使用内核漏洞获取 root 权限，窃取一些 SSH 凭据，在所有这些机器上利用该内核漏洞，等等。如此优雅的黑客行为！
 
-说到这里，我想指出语言上的一个特殊习惯。在漏洞研究领域，我们喜欢把坏的漏洞称为"好"漏洞，而把无聊或完全灾难性的漏洞称为"坏"漏洞。因此，当我说一个漏洞是"好"的时候，它并不意味着对社会有益 -- 通常恰恰相反。一个好的漏洞具有让攻击者感兴趣的本质属性，比如这个漏洞出现在被广泛使用的代码中，或者它看起来很容易被 可靠地利用<sup>[2]</sup>。
+说到这里，我想指出语言上的一个特殊习惯。在漏洞研究领域，我们喜欢把坏的漏洞称为"好"漏洞，而把无聊或完全灾难性的漏洞称为"坏"漏洞。因此，当我说一个漏洞是"好"的时候，它并不意味着对社会有益 -- 通常恰恰相反。一个好的漏洞具有让攻击者感兴趣的本质属性，比如这个漏洞出现在被广泛使用的代码中，或者它看起来很容易被 [可靠地利用](https://blog.isosceles.com/an-introduction-to-exploit-reliability/)。
 
 在 2006 年，很容易判断任何给定的 Linux 内核漏洞是否"好"。通常，这就像在你的机器上运行漏洞并查看它是否有效一样简单。今天的故事并不那么简单。那么，今天什么是"好"的 Linux 内核漏洞呢？
 
@@ -21,13 +21,13 @@ header:
 
 我们很快就会回答这个问题。当我们在这里讨论 Linux 内核安全的话题时，我想我会简要地绕过 BlackHat 的一些与 Linux 相关的报告。我今年去了 BlackHat，但显然我正处于只参加会议而不是参加报告的人生阶段，所以我总是试着回去看看我错过了什么。的确有一些好东西。
 
-- \["坏的 io\_uring: 安卓提权的新时代"\]([https://i.blackhat.com/BH-US-23/Presentations/US-23-Lin-bad\_io\_uring.pdf?ref=blog.isosceles.com](https://i.blackhat.com/BH-US-23/Presentations/US-23-Lin-bad_io_uring.pdf?ref=blog.isosceles.com) ""坏的 io\_uring: 安卓提权的新时代"") 来自 Zhenpeng Lin, Xinyu Xing, Zhaofeng Chen, and Kang Li。 新的 io\_uring 子系统一直是不断提供的礼物（即大量严重漏洞），但大部分关于 io\_uring 漏洞利用的工作都是在服务器系统上进行的。该报告显示，您也可以为安卓的 Linux 内核编写漏洞利用程序，尽管可以本地访问解锁的设备（也称为 "rooting"）。在 S22 上绕过三星 KNOX 保护的额外积分。幸运的是，谷歌最近 禁用了io\_uring功能<sup>[3]</sup> 在某些关键领域，你不能使用 io\_uring bug 来突破安卓应用沙盒。
-- \["失控: 用面向页面的编程破坏硬件辅助内核控制流的完整性"\]([https://i.blackhat.com/BH-US-23/Presentations/US-23-Han-Lost-Control-Breaking-Hardware-Assisted-Kernel.pdf?ref=blog.isosceles.com](https://i.blackhat.com/BH-US-23/Presentations/US-23-Han-Lost-Control-Breaking-Hardware-Assisted-Kernel.pdf?ref=blog.isosceles.com) ""失控: 用面向页面的编程破坏硬件辅助内核控制流的完整性"") 来自 Seunghun Han。即使在最好的情况下，也很难保证控制流的完整性，在内核空间中更是如此。该报告显示，当代码页可以被任意读/写漏洞重新排列时，kCFI（即使在硬件辅助的情况下）也不起作用。就影响而言，这有点理论化，因为他们使用的 kCFI 是 "FineIBT"，我认为它还没有被广泛使用。
+- ["坏的 io\_uring: 安卓提权的新时代"](https://i.blackhat.com/BH-US-23/Presentations/US-23-Lin-bad_io_uring.pdf?ref=blog.isosceles.com) 来自 Zhenpeng Lin, Xinyu Xing, Zhaofeng Chen, and Kang Li。 新的 io\_uring 子系统一直是不断提供的礼物（即大量严重漏洞），但大部分关于 io\_uring 漏洞利用的工作都是在服务器系统上进行的。该报告显示，您也可以为安卓的 Linux 内核编写漏洞利用程序，尽管可以本地访问解锁的设备（也称为 "rooting"）。在 S22 上绕过三星 KNOX 保护的额外积分。幸运的是，谷歌最近 [禁用了io_uring功能](https://security.googleblog.com/2023/06/learnings-from-kctf-vrps-42-linux.html?ref=blog.isosceles.com) 在某些关键领域，你不能使用 io\_uring bug 来突破安卓应用沙盒。
+- ["失控: 用面向页面的编程破坏硬件辅助内核控制流的完整性"](https://i.blackhat.com/BH-US-23/Presentations/US-23-Han-Lost-Control-Breaking-Hardware-Assisted-Kernel.pdf?ref=blog.isosceles.com) 来自 Seunghun Han。即使在最好的情况下，也很难保证控制流的完整性，在内核空间中更是如此。该报告显示，当代码页可以被任意读/写漏洞重新排列时，kCFI（即使在硬件辅助的情况下）也不起作用。就影响而言，这有点理论化，因为他们使用的 kCFI 是 "FineIBT"，我认为它还没有被广泛使用。
 
-无论如何，这种事情正是苹果花了很多时间为 iOS 构建 KTRR/CTRR（不是像这篇文章最初包含的 PPL）的原因，这是我所知道的防止这种事情的最稳健的方法。Windows 当前具有内核数据保护（KDP<sup>[4]</sup>），并且他们似乎是英特尔 HLAT<sup>[5]</sup> 的早期采用者，所以一旦它在更多设备上可用，它们应该就可以工作了，并且是默认启用的。安卓系统的情况更令人担忧，但至少三星的 Knox 正在努力。
+无论如何，这种事情正是苹果花了很多时间为 iOS 构建 KTRR/CTRR（不是像这篇文章最初包含的 PPL）的原因，这是我所知道的防止这种事情的最稳健的方法。Windows 当前具有内核数据保护（[KDP](https://www.microsoft.com/en-us/security/blog/2020/07/08/introducing-kernel-data-protection-a-new-platform-security-technology-for-preventing-data-corruption/?ref=blog.isosceles.com)），并且他们似乎是英特尔 [HLAT](https://edc.intel.com/content/www/jp/ja/design/ipla/software-development-platforms/client/platforms/alder-lake-desktop/12th-generation-intel-core-processors-datasheet-volume-1-of-2/001/hypervisor-managed-linear-address-translation/?ref=blog.isosceles.com) 的早期采用者，所以一旦它在更多设备上可用，它们应该就可以工作了，并且是默认启用的。安卓系统的情况更令人担忧，但至少三星的 Knox 正在努力。
 
-- \["让 KSMA 再次伟大: 通过 GPU MMU 功能为安卓设备生根的艺术"\]([https://i.blackhat.com/BH-US-23/Presentations/US-23-WANG-The-Art-of-Rooting-Android-devices-by-GPU-MMU-features.pdf?ref=blog.isosceles.com](https://i.blackhat.com/BH-US-23/Presentations/US-23-WANG-The-Art-of-Rooting-Android-devices-by-GPU-MMU-features.pdf?ref=blog.isosceles.com) ""让 KSMA 再次伟大: 通过 GPU MMU 功能为安卓设备生根的艺术"") 来自 Yong Wang。深入了解 ARM Mali GPU 的 MMU 内部机理，并详细讨论最新 Mali 驱动程序中许多漏洞中的一个（尽管我找不到该问题的 CVE，但它已被修复 此处<sup>[6]</sup>）。他们的观察是，如果存在足够强大的漏洞，您可以使用与内核空间镜像攻击（KSMA）/ret2dir 类似的漏洞利用技术，但使用的是 GPU 的 MMU。从本质上讲，你最终会得到一个 GPU 内存映射，该映射被混叠到 CPU，用于任意物理页面。
-- 特别值得一提的是 \["核心升级: 释放跨核心攻击对异构系统的威力"\]([https://i.blackhat.com/BH-US-23/Presentations/US-23-Wen-Core-Escalation.pdf?ref=blog.isosceles.com](https://i.blackhat.com/BH-US-23/Presentations/US-23-Wen-Core-Escalation.pdf?ref=blog.isosceles.com) ""核心升级: 释放跨核心攻击对异构系统的威力"") 来自盘古队的 Guanxing Wen。本报告遵循了在现代攻击链中使用协处理器的当前趋势，特别是在华为 Mate40 设备上。我不是 100% 确定最终的效果是什么 —— "屏幕密码绕过"是一个 demo 演示，但凭借他们的访问级别，我认为他们基本上可以在安全世界和正常世界的设备上做任何事情，因为他们可以访问物理内存。无论如何，他们能够从 EL0 实现这一点是件好事（例如，理论上不需要 Linux 内核漏洞利用，尽管目前尚不清楚是什么样的 SELinux 上下文访问了他们目标的字符设备）。
+- ["让 KSMA 再次伟大: 通过 GPU MMU 功能为安卓设备生根的艺术"](https://i.blackhat.com/BH-US-23/Presentations/US-23-WANG-The-Art-of-Rooting-Android-devices-by-GPU-MMU-features.pdf?ref=blog.isosceles.com) 来自 Yong Wang。深入了解 ARM Mali GPU 的 MMU 内部机理，并详细讨论最新 Mali 驱动程序中许多漏洞中的一个（尽管我找不到该问题的 CVE，但它已被修复 [此处](https://android.googlesource.com/kernel/google-modules/gpu/+/422aa1fad7e63f16000ffb9303e816b54ef3d8ca?ref=blog.isosceles.com)）。他们的观察是，如果存在足够强大的漏洞，您可以使用与内核空间镜像攻击（KSMA）/ret2dir 类似的漏洞利用技术，但使用的是 GPU 的 MMU。从本质上讲，你最终会得到一个 GPU 内存映射，该映射被混叠到 CPU，用于任意物理页面。
+- 特别值得一提的是 ["核心升级: 释放跨核心攻击对异构系统的威力"](https://i.blackhat.com/BH-US-23/Presentations/US-23-Wen-Core-Escalation.pdf?ref=blog.isosceles.com) 来自盘古队的 Guanxing Wen。本报告遵循了在现代攻击链中使用协处理器的当前趋势，特别是在华为 Mate40 设备上。我不是 100% 确定最终的效果是什么 —— "屏幕密码绕过"是一个 demo 演示，但凭借他们的访问级别，我认为他们基本上可以在安全世界和正常世界的设备上做任何事情，因为他们可以访问物理内存。无论如何，他们能够从 EL0 实现这一点是件好事（例如，理论上不需要 Linux 内核漏洞利用，尽管目前尚不清楚是什么样的 SELinux 上下文访问了他们目标的字符设备）。
 
 不过总结一下，我认为 BlackHat 审查委员会在选择涉及内核安全中一些重要主题的报告方面做得很好。以下是我的看法：
 
@@ -37,7 +37,7 @@ header:
 
 ## 无处不在还是无处可去？
 
-那么，让我们以 CVE-2022-20409 为例，这是上面第一个 BlackHat 报告中利用的 io\_uring 漏洞。这是一个好 bug 吗？我们知道他们在 安卓（Pixel 6 和 S22）上利用了它，但从解锁设备的本地攻击者的角度来看。我们知道谷歌的 容器优化操作系统<sup>[7]</sup> 受到影响。但默认情况下，安卓 上的应用程序不会启用它，谷歌也在寻求限制其大多数其他平台上的 io\_uring —— 这是否意味着这样的 bug 不再好，即使它很容易被利用？
+那么，让我们以 CVE-2022-20409 为例，这是上面第一个 BlackHat 报告中利用的 io\_uring 漏洞。这是一个好 bug 吗？我们知道他们在 安卓（Pixel 6 和 S22）上利用了它，但从解锁设备的本地攻击者的角度来看。我们知道谷歌的 [容器优化操作系统](https://cloud.google.com/container-optimized-os/docs?ref=blog.isosceles.com) 受到影响。但默认情况下，安卓 上的应用程序不会启用它，谷歌也在寻求限制其大多数其他平台上的 io\_uring —— 这是否意味着这样的 bug 不再好，即使它很容易被利用？
 
 问题是 Linux 内核绝对无处不在，但与此同时，没有"Linux 内核"这样的东西。每个基于 Linux 的平台都提供了略有不同的版本和配置，这使得计算任何特定内核 CVE 的全局暴露非常具有挑战性。
 
@@ -69,8 +69,8 @@ header:
 
 具体来说，我的思考过程始于评估该漏洞对安卓生态系统的风险：
 
-1. 该漏洞可以在所有安卓设备上的 Chrome 沙箱中使用吗（即，尽管有 隔离应用<sup>[8]</sup> 和 Chrome 用于安卓的 seccomp-bpf 政策<sup>[9]</sup>，它是否仍然可以触发）？
-2. 该漏洞可以在所有安卓设备上的普通安卓应用程序中使用吗（即，尽管有 不可信应用<sup>[10]</sup> 的 SELinux 上下文和安卓用于应用的的默认 seccomp-bpf 策略<sup>[11]</sup>，它是否仍然可以触发）？
+1. 该漏洞可以在所有安卓设备上的 Chrome 沙箱中使用吗（即，尽管有 [隔离应用](https://cs.android.com/android/platform/superproject/main/+/main:system/sepolicy/private/isolated_app_all.te?ref=blog.isosceles.com) 和 Chrome 用于安卓的 [seccomp-bpf 政策](https://source.chromium.org/chromium/chromium/src/+/main:sandbox/linux/seccomp-bpf-helpers/baseline_policy_android.cc;l=135;drc=f2732aef3e95dca51f5d70c1242f0c7614a0b9aa;bpv=0;bpt=1?ref=blog.isosceles.com)，它是否仍然可以触发）？
+2. 该漏洞可以在所有安卓设备上的普通安卓应用程序中使用吗（即，尽管有 [不可信应用](https://cs.android.com/android/platform/superproject/main/+/main:system/sepolicy/private/untrusted_app_all.te?ref=blog.isosceles.com) 的 SELinux 上下文和安卓用于应用的的默认 [seccomp-bpf 策略](https://cs.android.com/android/platform/superproject/main/+/main:bionic/libc/SECCOMP_BLOCKLIST_APP.TXT?ref=blog.isosceles.com)，它是否仍然可以触发）？
 3. 还是该漏洞会影响所有安卓设备的大部分子集（例如 ARM Mali GPU 驱动程序或高通公司的 NPU 驱动程序中的漏洞）？
 4. 还是会影响主要的安卓 OEM 供应商（例如所有三星设备或所有小米设备）？
 5. 还是会影响重要安卓设备的一小部分（例如，专门影响三星 S22 和 S23 的错误，但不影响任何其他三星设备或任何非三星设备）？
@@ -117,49 +117,3 @@ header:
 选题：tttturtle-russ 译者：QGrain 校对：QGrain
 
 本文由 **HCTT 翻译团队** 原创翻译，**华中科技大学开放原子开源俱乐部**荣誉推出。
-
-参考资料
-
-\[1\]
-
-不寻常的漏洞（2006）: *[https://media.ccc.de/v/23C3-1456-en-unusual\_bugs?ref=blog.isosceles.com](https://media.ccc.de/v/23C3-1456-en-unusual_bugs?ref=blog.isosceles.com)*
-
-\[2\]
-
-可靠地利用: *[https://blog.isosceles.com/an-introduction-to-exploit-reliability/](https://blog.isosceles.com/an-introduction-to-exploit-reliability/)*
-
-\[3\]
-
-禁用了io\_uring功能: *[https://security.googleblog.com/2023/06/learnings-from-kctf-vrps-42-linux.html?ref=blog.isosceles.com](https://security.googleblog.com/2023/06/learnings-from-kctf-vrps-42-linux.html?ref=blog.isosceles.com)*
-
-\[4\]
-
-KDP: *[https://www.microsoft.com/en-us/security/blog/2020/07/08/introducing-kernel-data-protection-a-new-platform-security-technology-for-preventing-data-corruption/?ref=blog.isosceles.com](https://www.microsoft.com/en-us/security/blog/2020/07/08/introducing-kernel-data-protection-a-new-platform-security-technology-for-preventing-data-corruption/?ref=blog.isosceles.com)*
-
-\[5\]
-
-HLAT: *[https://edc.intel.com/content/www/jp/ja/design/ipla/software-development-platforms/client/platforms/alder-lake-desktop/12th-generation-intel-core-processors-datasheet-volume-1-of-2/001/hypervisor-managed-linear-address-translation/?ref=blog.isosceles.com](https://edc.intel.com/content/www/jp/ja/design/ipla/software-development-platforms/client/platforms/alder-lake-desktop/12th-generation-intel-core-processors-datasheet-volume-1-of-2/001/hypervisor-managed-linear-address-translation/?ref=blog.isosceles.com)*
-
-\[6\]
-
-此处: *[https://android.googlesource.com/kernel/google-modules/gpu/+/422aa1fad7e63f16000ffb9303e816b54ef3d8ca?ref=blog.isosceles.com](https://android.googlesource.com/kernel/google-modules/gpu/+/422aa1fad7e63f16000ffb9303e816b54ef3d8ca?ref=blog.isosceles.com)*
-
-\[7\]
-
-容器优化操作系统: *[https://cloud.google.com/container-optimized-os/docs?ref=blog.isosceles.com](https://cloud.google.com/container-optimized-os/docs?ref=blog.isosceles.com)*
-
-\[8\]
-
-隔离应用: *[https://cs.android.com/android/platform/superproject/main/+/main:system/sepolicy/private/isolated\_app\_all.te?ref=blog.isosceles.com](https://cs.android.com/android/platform/superproject/main/+/main:system/sepolicy/private/isolated_app_all.te?ref=blog.isosceles.com)*
-
-\[9\]
-
-seccomp-bpf 政策: *[https://source.chromium.org/chromium/chromium/src/+/main:sandbox/linux/seccomp-bpf-helpers/baseline\_policy\_android.cc;l=135;drc=f2732aef3e95dca51f5d70c1242f0c7614a0b9aa;bpv=0;bpt=1?ref=blog.isosceles.com](https://source.chromium.org/chromium/chromium/src/+/main:sandbox/linux/seccomp-bpf-helpers/baseline_policy_android.cc;l=135;drc=f2732aef3e95dca51f5d70c1242f0c7614a0b9aa;bpv=0;bpt=1?ref=blog.isosceles.com)*
-
-\[10\]
-
-不可信应用: *[https://cs.android.com/android/platform/superproject/main/+/main:system/sepolicy/private/untrusted\_app\_all.te?ref=blog.isosceles.com](https://cs.android.com/android/platform/superproject/main/+/main:system/sepolicy/private/untrusted_app_all.te?ref=blog.isosceles.com)*
-
-\[11\]
-
-seccomp-bpf 策略: *[https://cs.android.com/android/platform/superproject/main/+/main:bionic/libc/SECCOMP\_BLOCKLIST\_APP.TXT?ref=blog.isosceles.com](https://cs.android.com/android/platform/superproject/main/+/main:bionic/libc/SECCOMP_BLOCKLIST_APP.TXT?ref=blog.isosceles.com)*

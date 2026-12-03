@@ -13,7 +13,7 @@ header:
 
 **省流版本**：Linus 支持 AI 在 Linux 内核开发中的使用，但他的核心立场并不是“支持 AI”，而是“支持一切能够提升技术效率的工具，并反对以道德或意识形态理由阻止别人使用这些工具”。
 
-**详情版本：**请看下方完整的 邮件一<sup>[1]</sup> 与 邮件二<sup>[2]</sup>。
+**详情版本：**请看下方完整的 [邮件一](https://lore.kernel.org/linux-media/CAHk-=wi4zC+Ze8e+p3tMv8TtG_80KzsZ1syL9anBtmEh5Z40vg@mail.gmail.com/) 与 [邮件二](https://lore.kernel.org/linux-media/CAHk-=wi7KN9_DYdmaE2chC92EhTrO=Wtx1bPBER-EQfAZ8FREg@mail.gmail.com/)。
 
 邮件一原文翻译：
 
@@ -68,13 +68,3 @@ Linux 从来就不是反人工智能的项目。如果有人对此有意见，�
 这也正是 Linux 不是 GNU/Linux、我们称其为“开源”而非“自由软件”的原因。
 
 所以，把你的道德观留在该在的地方——**你的个人生活里**。 别试图把你的道德准则强加给别人。
-
-### 参考资料
-
-\[1\]
-
-**邮件一**: *[https://lore.kernel.org/linux-media/CAHk-=wi4zC+Ze8e+p3tMv8TtG\_80KzsZ1syL9anBtmEh5Z40vg@mail.gmail.com/](https://lore.kernel.org/linux-media/CAHk-=wi4zC+Ze8e+p3tMv8TtG_80KzsZ1syL9anBtmEh5Z40vg@mail.gmail.com/)*
-
-\[2\]
-
-**邮件二**: *[https://lore.kernel.org/linux-media/CAHk-=wi7KN9\_DYdmaE2chC92EhTrO=Wtx1bPBER-EQfAZ8FREg@mail.gmail.com/](https://lore.kernel.org/linux-media/CAHk-=wi7KN9_DYdmaE2chC92EhTrO=Wtx1bPBER-EQfAZ8FREg@mail.gmail.com/)*
