@@ -1,5 +1,5 @@
 ---
-title: "论文发表 | 俱乐部师生论文获TIFS录用"
+title: "论文发表 ｜ 俱乐部师生论文获TIFS录用"
 layout: splash
 excerpt: "2025-11-17"
 date: 2025-11-17

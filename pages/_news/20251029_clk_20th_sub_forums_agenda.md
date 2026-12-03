@@ -1,5 +1,5 @@
 ---
-title: "第二十届中国 Linux 内核开发者大会 | 各分论坛议程"
+title: "第二十届中国 Linux 内核开发者大会 ｜ 各分论坛议程"
 layout: splash
 excerpt: "2025-10-29"
 date: 2025-10-29
@@ -19,12 +19,12 @@ header:
 
 分论坛5：AI基础设施与eBPF应用
 
-![第二十届中国 Linux 内核开发者大会 | 各分论坛议程](/assets/images/20251029_clk_20th_sub_forums_agenda/img-01.webp)
+![第二十届中国 Linux 内核开发者大会 \| 各分论坛议程](/assets/images/20251029_clk_20th_sub_forums_agenda/img-01.webp)
 
-![第二十届中国 Linux 内核开发者大会 | 各分论坛议程](/assets/images/20251029_clk_20th_sub_forums_agenda/img-02.webp)
+![第二十届中国 Linux 内核开发者大会 \| 各分论坛议程](/assets/images/20251029_clk_20th_sub_forums_agenda/img-02.webp)
 
-![第二十届中国 Linux 内核开发者大会 | 各分论坛议程](/assets/images/20251029_clk_20th_sub_forums_agenda/img-03.webp)
+![第二十届中国 Linux 内核开发者大会 \| 各分论坛议程](/assets/images/20251029_clk_20th_sub_forums_agenda/img-03.webp)
 
-![第二十届中国 Linux 内核开发者大会 | 各分论坛议程](/assets/images/20251029_clk_20th_sub_forums_agenda/img-04.webp)
+![第二十届中国 Linux 内核开发者大会 \| 各分论坛议程](/assets/images/20251029_clk_20th_sub_forums_agenda/img-04.webp)
 
-![第二十届中国 Linux 内核开发者大会 | 各分论坛议程](/assets/images/20251029_clk_20th_sub_forums_agenda/img-05.webp)
+![第二十届中国 Linux 内核开发者大会 \| 各分论坛议程](/assets/images/20251029_clk_20th_sub_forums_agenda/img-05.webp)

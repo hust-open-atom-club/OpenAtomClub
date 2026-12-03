@@ -1,5 +1,5 @@
 ---
-title: "开源项目介绍 | hust-mail-cli：在终端里收发华科邮箱邮件"
+title: "开源项目介绍 ｜ hust-mail-cli：在终端里收发华科邮箱邮件"
 layout: splash
 excerpt: "2026-10-25"
 date: 2026-10-25

@@ -1,5 +1,5 @@
 ---
-title: "AI+X高校行|Agent主题活动重磅来袭！"
+title: "AI+X高校行｜Agent主题活动重磅来袭！"
 layout: splash
 excerpt: "2025-06-09"
 date: 2025-06-09

@@ -9,7 +9,7 @@ header:
   overlay_filter: 0.25
 ---
 
-\> **版本：v1.0-rc3 | 2026 年 5 月制定**
+\> **版本：v1.0-rc3 \| 2026 年 5 月制定**
 \> 
 \> 本准则参考 Linux 内核社区 AI Coding Assistants 正式策略（随 Linux 7.0 发布）及其 RFC 讨论过程制定，并结合俱乐部实际情况进行适配。
 

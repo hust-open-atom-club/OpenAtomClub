@@ -17,8 +17,7 @@ header:
 
 ![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-01.webp)
 
-**陈凯  
-**
+**陈凯**  
 
 **华中科技大学网络空间安全学院副院长**
 

@@ -1,5 +1,5 @@
 ---
-title: "技术实践 | 在龙芯3A6000上安装 CodeWhale(原DeepSeek-TUI)"
+title: "技术实践 ｜ 在龙芯3A6000上安装 CodeWhale(原DeepSeek-TUI)"
 layout: splash
 excerpt: "2026-06-10"
 date: 2026-06-10

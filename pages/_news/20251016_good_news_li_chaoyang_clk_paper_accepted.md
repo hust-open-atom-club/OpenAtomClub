@@ -1,5 +1,5 @@
 ---
-title: "喜报 | 俱乐部李朝阳同学稿件获 CLK 大会接收"
+title: "喜报 ｜ 俱乐部李朝阳同学稿件获 CLK 大会接收"
 layout: splash
 excerpt: "2025-10-16"
 date: 2025-10-16

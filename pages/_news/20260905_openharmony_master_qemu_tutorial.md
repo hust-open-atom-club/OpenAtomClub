@@ -25,7 +25,7 @@ OpenHarmony 主线代码持续演进。除了固定的 Release 版本外，OpenH
 
 ### 一、下载原始构建产物
 
-进入OpenHarmony CI 每日构建页面：[每日构建 | OpenHarmony CI](https://dcp.openharmony.cn/workbench/cicd/dailybuild/dailylist)，选择项目 `openharmony`、分支 `master`，可以查看当前主线的不同构建流水线。
+进入OpenHarmony CI 每日构建页面：[每日构建 \| OpenHarmony CI](https://dcp.openharmony.cn/workbench/cicd/dailybuild/dailylist)，选择项目 `openharmony`、分支 `master`，可以查看当前主线的不同构建流水线。
 
 ![](/assets/images/20260905_openharmony_master_qemu_tutorial/img-01.webp)
 
@@ -174,7 +174,7 @@ D:\Program Files\qemu
 python --version
 ```
 
-可以在[Download Python |](https://www.python.org/downloads/)[Python.org](http://Python.org)下载符合要求的版本。
+可以在[Download Python \|](https://www.python.org/downloads/)[Python.org](http://Python.org)下载符合要求的版本。
 
 ## 第三部分 启动虚拟机
 

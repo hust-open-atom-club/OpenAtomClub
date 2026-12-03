@@ -9,8 +9,6 @@ header:
   overlay_filter: 0.25
 ---
 
-# 
-
 ![图片](/assets/images/20250909_tsinghua_os_training_camp_2025_autumn_registration/img-01.webp)
 
 ## 同学们、开发者们大家好！OpenCamp 2025秋冬季开源操作系统训练营现已开启报名与学习通道。

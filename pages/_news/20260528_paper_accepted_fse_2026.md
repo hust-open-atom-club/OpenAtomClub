@@ -1,5 +1,5 @@
 ---
-title: "论文发表 | 俱乐部师生论文获 CCF-A 类软件工程顶会 FSE 2026 录用"
+title: "论文发表 ｜ 俱乐部师生论文获 CCF-A 类软件工程顶会 FSE 2026 录用"
 layout: splash
 excerpt: "2026-05-28"
 date: 2026-05-28

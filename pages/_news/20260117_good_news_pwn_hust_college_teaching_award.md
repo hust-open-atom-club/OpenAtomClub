@@ -1,5 +1,5 @@
 ---
-title: "喜报 | 基于俱乐部项目pwn.hust.college开发的教育平台获华中科技大学教学成果二等奖"
+title: "喜报 ｜ 基于俱乐部项目pwn.hust.college开发的教育平台获华中科技大学教学成果二等奖"
 layout: splash
 excerpt: "2026-01-17"
 date: 2026-01-17

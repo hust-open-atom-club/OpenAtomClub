@@ -19,33 +19,27 @@ header:
 
 1.贝启 RK3568 开发板：10 套
 
-**
 
 ![外包装](/assets/images/20250711_club_equipment_borrowing_rules/img-01.webp)
 
 ![里面](/assets/images/20250711_club_equipment_borrowing_rules/img-02.webp)
 
-**
 
 2.润和 Dayu RK3568 开发板：23 套
 
-**
 
 ![外包装](/assets/images/20250711_club_equipment_borrowing_rules/img-03.webp)
 
 ![里面](/assets/images/20250711_club_equipment_borrowing_rules/img-04.webp)
 
-**
 
 3.Pegasus 智能家居开发套件：20 套
 
-**
 
 ![外包装](/assets/images/20250711_club_equipment_borrowing_rules/img-05.webp)
 
 ![里面](/assets/images/20250711_club_equipment_borrowing_rules/img-06.webp)
 
-**
 
 4.香橙派：3套(另有树莓派 4套)
 

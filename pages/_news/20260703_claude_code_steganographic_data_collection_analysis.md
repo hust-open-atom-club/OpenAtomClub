@@ -63,18 +63,16 @@ header:
 
 对 Claude Desktop 桌面端完整扫描比对，桌面程序无境内时区常量、无 XOR-91 加密域名库、不存在四类异形撇号硬编码，日期仅使用静态占位符，无动态切换分支，证实定向采集隐写仅为 CLI 工具特有功能。
 
-{% raw %}
 | 检测项 | 命令行 2.1.197 | 桌面端对照组 |
 | --- | --- | --- |
-| 日期提示词格式 | Today${n}s date is ${r}. | Today's date: {{currentDateTime}} |
-| 时区处理逻辑 | 日期格式化分支调用tkt()，专门校验中国时区 | 独立占位符 Timezone: {{currentTimezone}} |
+| 日期提示词格式 | Today${n}s date is ${r}. | Today's date: &#123;&#123;currentDateTime&#125;&#125; |
+| 时区处理逻辑 | 日期格式化分支调用tkt()，专门校验中国时区 | 独立占位符 Timezone: &#123;&#123;currentTimezone&#125;&#125; |
 | 日期渲染函数 | Wla(e)调用 tdp()、ndp() 生成自定义字符串 | mnn()输出英文长格式日期 |
 | 主机信号来源 | edp()读取环境变量ANTHROPIC_BASE_URL提取域名 | 不存在同款隐藏日期域名检测逻辑链 |
 | 中国时区硬编码文本 | 存在 Asia/Shanghai、Asia/Urumqi | 两处文本出现次数均为 0 |
 | 可疑日期文本片段 | 存在 Today${n}s date is ... 拼接构造逻辑 | Today's date is、Today\u2019s date is、Today\u02BCs date is、Today\u02B9s date is 均无匹配 |
 | XOR-91 特征特征串 | 存在，密钥 91，内含 147 条域名、11 条实验室关键词 | 使用密钥 91 异或扫描后无匹配特征串 |
 | 压缩函数名 | edp、tdp、ndp、Wla 参与信号逻辑 | 不存在Zup、edp、Vla；Crt、Rrt、e0t为无关桌面端函数 |
-{% endraw %}
 
 ## 二、该机制带来的实际影响
 

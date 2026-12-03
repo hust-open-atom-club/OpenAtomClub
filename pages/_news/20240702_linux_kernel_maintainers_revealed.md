@@ -36,8 +36,7 @@ header:
 
 ![](/assets/images/20240702_linux_kernel_maintainers_revealed/img-02.webp)
 
-**  
-司延腾**  
+**司延腾**  
 
 龙芯中科内核工程师
 

@@ -1,5 +1,5 @@
 ---
-title: "喜报|俱乐部成员所在队伍获第三届NVDB-CAVD杯年度总决赛三等奖"
+title: "喜报｜俱乐部成员所在队伍获第三届NVDB-CAVD杯年度总决赛三等奖"
 layout: splash
 excerpt: "2025-01-14"
 date: 2025-01-14

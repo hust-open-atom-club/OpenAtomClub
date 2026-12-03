@@ -12,8 +12,7 @@ header:
 AtomGit（atomgit.com）由开放原子开源基金会运营，提供仓库托管、Issue 跟踪、合并请求（Pull Request）、流水线等开发协作能力。它承载的并不只是零散的个人仓库——从操作系统根社区到基础软件，一批关键开源项目已经把日常协作整体搬到了这里：
 
 - **OpenHarmony（开源鸿蒙）：由基金会孵化及运营的智能终端操作系统，主库、SIG、三方库（TPC）与归档组织均可在 AtomGit 上访问**
-- **openEuler（开源欧拉）：874 个代码仓、47.28K Issue、219.1K 合并请求、4.44K Star，内核、iSulad、StratoVirt、BiSheng JDK 等项目在此持续演进
-    **
+- **openEuler（开源欧拉）：874 个代码仓、47.28K Issue、219.1K 合并请求、4.44K Star，内核、iSulad、StratoVirt、BiSheng JDK 等项目在此持续演进**
 
 这些项目的 Issue 讨论、PR 评审、流水线状态每天都在平台上产生大量流转——**而到目前为止，这些协作几乎全部发生在浏览器里。**
 

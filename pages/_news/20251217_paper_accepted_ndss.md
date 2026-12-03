@@ -1,5 +1,5 @@
 ---
-title: "论文发表 | 俱乐部师生论文获CCF-A类安全顶会 NDSS 录用"
+title: "论文发表 ｜ 俱乐部师生论文获CCF-A类安全顶会 NDSS 录用"
 layout: splash
 excerpt: "2025-12-17"
 date: 2025-12-17

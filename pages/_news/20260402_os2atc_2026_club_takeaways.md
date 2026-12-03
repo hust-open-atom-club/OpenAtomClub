@@ -1,5 +1,5 @@
 ---
-title: "OS2ATC 2026 | 华科开放原子开源俱乐部的收获与思考"
+title: "OS2ATC 2026 ｜ 华科开放原子开源俱乐部的收获与思考"
 layout: splash
 excerpt: "2026-04-02"
 date: 2026-04-02

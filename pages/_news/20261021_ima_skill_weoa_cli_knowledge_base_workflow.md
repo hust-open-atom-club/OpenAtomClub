@@ -1,5 +1,5 @@
 ---
-title: "工具推荐 | 用 IMA Skill 和 weoa-cli 维护俱乐部公众号知识库"
+title: "工具推荐 ｜ 用 IMA Skill 和 weoa-cli 维护俱乐部公众号知识库"
 layout: splash
 excerpt: "2026-10-21"
 date: 2026-10-21

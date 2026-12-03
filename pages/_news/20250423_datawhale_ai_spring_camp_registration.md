@@ -57,8 +57,7 @@ AI春训营第一期，已经吸引了来自全球 1194 所高校、1501 个企�
 
 **聚焦 3 大 AI+X 新兴行业和 AI 项目实践。**
 
-**特别推荐 AI 和 X 相关专业学生参与。⬇️  
-**
+**特别推荐 AI 和 X 相关专业学生参与。⬇️**  
 
 ![图片](/assets/images/20250423_datawhale_ai_spring_camp_registration/img-03.webp)
 

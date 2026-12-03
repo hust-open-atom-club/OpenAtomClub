@@ -1,5 +1,5 @@
 ---
-title: "论文发表 | 俱乐部师生论文获CCF-A类安全顶会IEEE S&P录用"
+title: "论文发表 ｜ 俱乐部师生论文获CCF-A类安全顶会IEEE S&P录用"
 layout: splash
 excerpt: "2025-12-05"
 date: 2025-12-05

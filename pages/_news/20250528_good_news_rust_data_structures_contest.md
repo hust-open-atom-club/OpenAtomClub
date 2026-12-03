@@ -1,5 +1,5 @@
 ---
-title: "喜报 | 俱乐部成员在Rust数据结构与算法学习赛获得佳绩"
+title: "喜报 ｜ 俱乐部成员在Rust数据结构与算法学习赛获得佳绩"
 layout: splash
 excerpt: "2025-05-28"
 date: 2025-05-28

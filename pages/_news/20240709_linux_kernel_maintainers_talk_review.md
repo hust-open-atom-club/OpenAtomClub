@@ -1,5 +1,5 @@
 ---
-title: "精彩回顾|Linux内核维护人员经验分享"
+title: "精彩回顾｜Linux内核维护人员经验分享"
 layout: splash
 excerpt: "2024-07-09"
 date: 2024-07-09
@@ -13,8 +13,7 @@ header:
 
 **一个内核Maintainer的自白**
 
-**主讲人：陈华才  
-**
+**主讲人：陈华才**  
 
 ![](/assets/images/20240709_linux_kernel_maintainers_talk_review/img-01.webp)
 

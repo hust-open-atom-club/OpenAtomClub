@@ -1,5 +1,5 @@
 ---
-title: "源来喻见你系列活动（四）| Linux-RT 与 Xenomai 社区分享"
+title: "源来喻见你系列活动（四）｜ Linux-RT 与 Xenomai 社区分享"
 layout: splash
 excerpt: "2025-11-14"
 date: 2025-11-14

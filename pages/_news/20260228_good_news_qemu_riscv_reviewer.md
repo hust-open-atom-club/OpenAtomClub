@@ -1,5 +1,5 @@
 ---
-title: "喜报 | 俱乐部成员获批成为国际知名开源项目 QEMU RISC-V 子系统 Reviewer"
+title: "喜报 ｜ 俱乐部成员获批成为国际知名开源项目 QEMU RISC-V 子系统 Reviewer"
 layout: splash
 excerpt: "2026-02-28"
 date: 2026-02-28

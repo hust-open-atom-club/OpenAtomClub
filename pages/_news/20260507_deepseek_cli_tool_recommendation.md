@@ -1,5 +1,5 @@
 ---
-title: "开源软件推荐 | DeepSeek 版“Claude Code”，终端里的编程神器"
+title: "开源软件推荐 ｜ DeepSeek 版“Claude Code”，终端里的编程神器"
 layout: splash
 excerpt: "2026-05-07"
 date: 2026-05-07

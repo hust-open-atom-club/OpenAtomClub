@@ -1,5 +1,5 @@
 ---
-title: "喜报|俱乐部RustSBI项目荣获2025年度OSCAR“开源项目及社区”"
+title: "喜报｜俱乐部RustSBI项目荣获2025年度OSCAR“开源项目及社区”"
 layout: splash
 excerpt: "2025-10-20"
 date: 2025-10-20

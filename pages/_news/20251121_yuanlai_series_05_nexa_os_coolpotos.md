@@ -1,5 +1,5 @@
 ---
-title: "源来喻见你系列活动（五）| Nexa-OS & CoolPotOS 项目分享"
+title: "源来喻见你系列活动（五）｜ Nexa-OS & CoolPotOS 项目分享"
 layout: splash
 excerpt: "2025-11-21"
 date: 2025-11-21

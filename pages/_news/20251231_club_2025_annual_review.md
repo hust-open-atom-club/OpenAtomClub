@@ -1,5 +1,5 @@
 ---
-title: "回顾 | 我们俱乐部的2025年度总结来了，请查收"
+title: "回顾 ｜ 我们俱乐部的2025年度总结来了，请查收"
 layout: splash
 excerpt: "2025-12-31"
 date: 2025-12-31
@@ -61,7 +61,7 @@ header:
 
 ![](/assets/images/20251231_club_2025_annual_review/img-02.webp)
 
-俱乐部下的L3H\_Sec团队在第八届“强网”拟态防御国际精英挑战赛的三个赛道上取得了**1个第一名，2个第三名**的好成绩。（[喜报 | L3H\_Sec在第八届“强网”拟态防御国际精英挑战赛斩获多项佳绩](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247488263&idx=1&sn=850dff249b093d8c7d5cb3d6e6a9ec85&scene=21#wechat_redirect)）
+俱乐部下的L3H\_Sec团队在第八届“强网”拟态防御国际精英挑战赛的三个赛道上取得了**1个第一名，2个第三名**的好成绩。（[喜报 \| L3H\_Sec在第八届“强网”拟态防御国际精英挑战赛斩获多项佳绩](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247488263&idx=1&sn=850dff249b093d8c7d5cb3d6e6a9ec85&scene=21#wechat_redirect)）
 
 ![](/assets/images/20251231_club_2025_annual_review/img-03.webp)
 
@@ -299,19 +299,19 @@ LKML-BOT 主要针对 Linux 内核邮件列表（LKML）及子系统邮件列表
 
 ![](/assets/images/20251231_club_2025_annual_review/img-24.webp)
 
-由华中科技大学网络空间安全学院联合美国西北大学、加拿大滑铁卢大学、Canonical Ltd.、武汉金银湖实验室等单位合作完成的学术论文《PortGPT: Towards Automated Backporting Using Large Language Models》被IEEE S&P正式录用。论文由华科大开源俱乐部指导老师**慕冬亮**老师指导，俱乐部**李朝阳**同学为第一作者，**宋静怡**同学为第二作者。该工作同时也被CLK和OpenEuler Summit 收录并由李朝阳发表演讲([喜报 | 俱乐部李朝阳同学稿件获 CLK 大会接收](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247487775&idx=1&sn=eb2fc2d1b92d8c46ab634d8416b6822d&scene=21#wechat_redirect))
+由华中科技大学网络空间安全学院联合美国西北大学、加拿大滑铁卢大学、Canonical Ltd.、武汉金银湖实验室等单位合作完成的学术论文《PortGPT: Towards Automated Backporting Using Large Language Models》被IEEE S&P正式录用。论文由华科大开源俱乐部指导老师**慕冬亮**老师指导，俱乐部**李朝阳**同学为第一作者，**宋静怡**同学为第二作者。该工作同时也被CLK和OpenEuler Summit 收录并由李朝阳发表演讲([喜报 \| 俱乐部李朝阳同学稿件获 CLK 大会接收](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247487775&idx=1&sn=eb2fc2d1b92d8c46ab634d8416b6822d&scene=21#wechat_redirect))
 
 **二**
 
 ![](/assets/images/20251231_club_2025_annual_review/img-25.webp)
 
-由华中科技大学网络空间安全学院联合北京大学、美国乔治梅森大学、阿里巴巴集团、武汉金银湖实验室等单位合作完成的学术论文《More Granular, Less Trust: Enforcing Intra-Process Isolation with Arm CCA in an Untrusted Management Environment》被IEEE TIFS正式录用。论文由华科大开源俱乐部指导老师**王杰**、**周威**老师共同指导，**刘士琦**同学为第一作者，俱乐部骨干、R² SIG成员、RustSBI项目负责人**蒋周奇**同学为共同一作。([论文发表 | 俱乐部师生论文获TIFS录用](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247488145&idx=1&sn=5c8c5b7706fb9f32e235c0af73ee9a19&scene=21#wechat_redirect))
+由华中科技大学网络空间安全学院联合北京大学、美国乔治梅森大学、阿里巴巴集团、武汉金银湖实验室等单位合作完成的学术论文《More Granular, Less Trust: Enforcing Intra-Process Isolation with Arm CCA in an Untrusted Management Environment》被IEEE TIFS正式录用。论文由华科大开源俱乐部指导老师**王杰**、**周威**老师共同指导，**刘士琦**同学为第一作者，俱乐部骨干、R² SIG成员、RustSBI项目负责人**蒋周奇**同学为共同一作。([论文发表 \| 俱乐部师生论文获TIFS录用](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247488145&idx=1&sn=5c8c5b7706fb9f32e235c0af73ee9a19&scene=21#wechat_redirect))
 
 **三**
 
 ![](/assets/images/20251231_club_2025_annual_review/img-26.webp)
 
-由华中科技大学网络空间安全学院联合中关村实验室、美国西北大学、武汉金银湖实验室等单位合作完成的学术论文《SoK: Take a Deep Step into Linux Kernel Hardening Effectiveness from the Offensive-Defensive Perspective》被 NDSS 2026 正式录用。论文由华科大开源俱乐部指导老师**慕冬亮**老师指导，俱乐部**胡崟昊**同学为第一作者，**丁鹏宇**同学为第二作者。([论文发表 | 俱乐部师生论文获CCF-A类安全顶会 NDSS 录用](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247488357&idx=1&sn=1e22a0e984ea99fa12ec1e8232dffd74&scene=21#wechat_redirect))
+由华中科技大学网络空间安全学院联合中关村实验室、美国西北大学、武汉金银湖实验室等单位合作完成的学术论文《SoK: Take a Deep Step into Linux Kernel Hardening Effectiveness from the Offensive-Defensive Perspective》被 NDSS 2026 正式录用。论文由华科大开源俱乐部指导老师**慕冬亮**老师指导，俱乐部**胡崟昊**同学为第一作者，**丁鹏宇**同学为第二作者。([论文发表 \| 俱乐部师生论文获CCF-A类安全顶会 NDSS 录用](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247488357&idx=1&sn=1e22a0e984ea99fa12ec1e8232dffd74&scene=21#wechat_redirect))
 
 **2025**
 

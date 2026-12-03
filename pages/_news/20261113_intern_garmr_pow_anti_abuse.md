@@ -1,5 +1,5 @@
 ---
-title: "开源实习 | Garmr：用PoW拦住镜像站的大文件刷量"
+title: "开源实习 ｜ Garmr：用PoW拦住镜像站的大文件刷量"
 layout: splash
 excerpt: "2026-11-13"
 date: 2026-11-13

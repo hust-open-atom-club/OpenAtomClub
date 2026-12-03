@@ -1,5 +1,5 @@
 ---
-title: "源来喻见你系列活动（六）| Agentic Coding 分享"
+title: "源来喻见你系列活动（六）｜ Agentic Coding 分享"
 layout: splash
 excerpt: "2026-04-09"
 date: 2026-04-09

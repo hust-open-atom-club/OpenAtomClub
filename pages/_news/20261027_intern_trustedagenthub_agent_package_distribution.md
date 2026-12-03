@@ -1,5 +1,5 @@
 ---
-title: "开源实习 | 用 TrustedAgentHub 审核和分发 Agent 能力包"
+title: "开源实习 ｜ 用 TrustedAgentHub 审核和分发 Agent 能力包"
 layout: splash
 excerpt: "2026-10-27"
 date: 2026-10-27

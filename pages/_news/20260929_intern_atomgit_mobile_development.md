@@ -1,5 +1,5 @@
 ---
-title: "开源实习招募 | AtomGit Mobile开发"
+title: "开源实习招募 ｜ AtomGit Mobile开发"
 layout: splash
 excerpt: "2026-09-29"
 date: 2026-09-29

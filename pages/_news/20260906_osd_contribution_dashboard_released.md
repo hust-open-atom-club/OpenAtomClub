@@ -1,5 +1,5 @@
 ---
-title: "新项目上线 | OSD 俱乐部开源贡献数据看板"
+title: "新项目上线 ｜ OSD 俱乐部开源贡献数据看板"
 layout: splash
 excerpt: "2026-09-06"
 date: 2026-09-06
