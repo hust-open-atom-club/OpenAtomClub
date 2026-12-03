@@ -341,6 +341,87 @@
           "engines": {}
         }
       ]
+    },
+    {
+      "name": "dsh-live-token-stats",
+      "title": {
+        "zh": "实时 Token 统计",
+        "en": "Live token stats"
+      },
+      "description": {
+        "zh": "在输入框下方实时显示 token 状态带：按 DeepSeek 官方 BPE 分词表估算流式 TPS、输出 token 与首字延迟，结算后对照估算与实际偏差。",
+        "en": "A live token strip under the composer: DeepSeek BPE estimates of streaming TPS, output tokens and time to first token, reconciled against actual usage once a step settles."
+      },
+      "icon": "icons/dsh-live-token-stats.svg",
+      "author": "better-er",
+      "homepage": "https://github.com/better-er/dsh-live-token-stats#readme",
+      "repository": {
+        "url": "https://github.com/better-er/dsh-live-token-stats"
+      },
+      "metadata": {
+        "keywords": [
+          "token",
+          "tps",
+          "bpe",
+          "streaming"
+        ],
+        "labels": [
+          "ui",
+          "context"
+        ],
+        "sortKeys": {},
+        "category": "community"
+      },
+      "versions": [
+        {
+          "version": "0.4.9",
+          "publishTimestamp": 1795103609,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {}
+        }
+      ]
+    },
+    {
+      "name": "dsh-wsl-workspace",
+      "title": {
+        "zh": "WSL 工作区",
+        "en": "WSL workspace"
+      },
+      "description": {
+        "zh": "在 GUI 里直接添加 WSL 工作区：bash 在 WSL 发行版内执行，读写与搜索工具直接操作 Linux 路径，无需在 WSL 里再装一份 DSH。",
+        "en": "Add a WSL workspace from the GUI: bash runs inside the WSL distribution while the file and search tools work on Linux paths, without installing DSH inside WSL."
+      },
+      "icon": "icons/dsh-wsl-workspace.svg",
+      "author": "dsh-wsl-workspace-maintainers",
+      "homepage": "https://github.com/dsh-wsl-workspace-maintainers/dsh-wsl-workspace#readme",
+      "repository": {
+        "url": "https://github.com/dsh-wsl-workspace-maintainers/dsh-wsl-workspace"
+      },
+      "metadata": {
+        "keywords": [
+          "wsl",
+          "linux",
+          "workspace"
+        ],
+        "labels": [
+          "ui",
+          "cli"
+        ],
+        "sortKeys": {},
+        "category": "community"
+      },
+      "versions": [
+        {
+          "version": "0.7.13",
+          "publishTimestamp": 1793783234,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {}
+        }
+      ]
     }
   ]
 }
