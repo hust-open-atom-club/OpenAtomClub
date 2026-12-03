@@ -33,7 +33,8 @@ Robustone 的目标是探索如何利用 Rust 的内存安全特性和现代语�
 ### 使用示例
 
 ```
-# 解码 RISC-V 指令make run -- riscv32 13000513 -d
+# 解码 RISC-V 指令
+make run -- riscv32 13000513 -d
 ```
 
 **项目地址**：[https://github.com/hust-open-atom-club/Robustone](https://github.com/hust-open-atom-club/Robustone)
@@ -70,7 +71,16 @@ Robustone-Online 是俱乐部开发的一款在线 RISC-V 反汇编工具。随�
 ### 本地部署
 
 ```
-# 克隆项目git clone https://github.com/hust-open-atom-club/robustone-online.gitcd robustone-online# 构建 WebAssembly 模块cd wasm-riscv-onlinewasm-pack build# 安装依赖并启动开发服务器cd wwwnpm installnpm run start
+# 克隆项目
+git clone https://github.com/hust-open-atom-club/robustone-online.git
+cd robustone-online
+# 构建 WebAssembly 模块
+cd wasm-riscv-online
+wasm-pack build
+# 安装依赖并启动开发服务器
+cd www
+npm install
+npm run start
 ```
 
 启动后访问 [http://localhost:8080](http://localhost:8080) 即可使用。

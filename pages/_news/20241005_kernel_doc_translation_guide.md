@@ -20,13 +20,16 @@ header:
 \> 对于RST的标题来说，下划线的个数与标题长度也有一定的关系，比如一个标题用上面的长度转换规则转换后的英文字符长度为10，则下划线的个数也为10。如：
 
 ```
-Debug 文件系统接口~~~~~~~~~~~~~~~~~~
+Debug 文件系统接口
+~~~~~~~~~~~~~~~~~~
 ```
 
 - 在译文的开头记得声明证书以及包含中文免责声明，如下
 
 ```
-.. SPDX-License-Identifier: GPL-2.0.. include:: ../disclaimer-zh_CN.rst
+.. SPDX-License-Identifier: GPL-2.0
+
+.. include:: ../disclaimer-zh_CN.rst
 ```
 
 - 在进行长度上限导致的换行时，如下的情况不能进行换行
@@ -34,14 +37,16 @@ Debug 文件系统接口~~~~~~~~~~~~~~~~~~
 - 字符截断在代码段中，比如下面这种情况
 
     ```
-    接口的细粒度允许高效的创建测试进程。即，一个父进程打开了``/sys/kernel/debug/kcov``
+    接口的细粒度允许高效的创建测试进程。即，一个父进程打开了
+    ``/sys/kernel/debug/kcov``
     ```
 
     单看长度上限不应该这样换行，但是由于`/sys/kernel/debug/kcov/`是一个完整的代码字符串，所以应当提前换行。
 - 完整的英文名词，比如下面这种情况
 
     ```
-    "Kernel hacking" 中的CONFIG_DEBUG_KMEMLEAK 必须被启用。
+    "Kernel hacking" 中的
+    CONFIG_DEBUG_KMEMLEAK 必须被启用。
     ```
 
     但看长度上限不应该这样换行，但是由于 CONFIG\_DEBUG\_KMEMLEAK 是一个完整的英文名词，所以不应该被截断，所以应当提前换行。
@@ -58,7 +63,9 @@ Debug 文件系统接口~~~~~~~~~~~~~~~~~~
 3. 发送补丁前，至少要做到解决所有的 error 和 warning，当前的文档主要以 html 渲染为主，请执行：
 
 ```
-make cleandocs# 如果可以确定之前的编译产生的 error 和 warning 与自己的文档无关，则可以不进行 clean，节省一些时间make htmldocs
+make cleandocs
+# 如果可以确定之前的编译产生的 error 和 warning 与自己的文档无关，则可以不进行 clean，节省一些时间
+make htmldocs
 ```
 
 4. 渲染后的文件在 `Documentation/output`，请用浏览器打开进行中英文排版比对，解决不一致的地方。
@@ -76,11 +83,16 @@ git send-email --to="hust-os-kernel-patches@googlegroups.com" /path/to/your/patc
 使用如下命令发送 PATCH 至内核：
 
 ```
-git send-email \   --to-cmd="$(pwd)/scripts/get_maintainer.pl --nogit --nogit-fallback --norolestats --nol" \   --cc-cmd="$(pwd)/scripts/get_maintainer.pl --nogit --nogit-fallback --norolestats --nom" \   --cc="hust-os-kernel-patches@googlegroups.com" \   /path/to/your/patch
+git send-email \
+   --to-cmd="$(pwd)/scripts/get_maintainer.pl --nogit --nogit-fallback --norolestats --nol" \
+   --cc-cmd="$(pwd)/scripts/get_maintainer.pl --nogit --nogit-fallback --norolestats --nom" \
+   --cc="hust-os-kernel-patches@googlegroups.com" \
+   /path/to/your/patch
 ```
 
 也可以使用我们的脚本[`submit2kernel.sh`](https://github.com/hust-open-atom-club/hctt-scripts/blob/master/submit2kernel.sh)一键提交。
 
 ```
-cd /path/to/your/translate_projectsubmit2kernel.sh /path/to/your/patch
+cd /path/to/your/translate_project
+submit2kernel.sh /path/to/your/patch
 ```

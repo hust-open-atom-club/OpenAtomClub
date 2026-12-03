@@ -34,7 +34,14 @@ LKML-BOT 是一款基于 NoneBot 2 框架构建的智能邮件列表监控机器
 ### 丰富的交互命令
 
 ```
-/help           - 查看帮助信息/subscribe      - 订阅子系统邮件列表/unsubscribe    - 取消订阅/start-monitor  - 启动自动监控/stop-monitor   - 停止监控/run-monitor    - 手动触发一次检查/filter         - 配置过滤规则/watch          - 为 PATCH 系列创建追踪 Thread
+/help           - 查看帮助信息
+/subscribe      - 订阅子系统邮件列表
+/unsubscribe    - 取消订阅
+/start-monitor  - 启动自动监控
+/stop-monitor   - 停止监控
+/run-monitor    - 手动触发一次检查
+/filter         - 配置过滤规则
+/watch          - 为 PATCH 系列创建追踪 Thread
 ```
 
 ---

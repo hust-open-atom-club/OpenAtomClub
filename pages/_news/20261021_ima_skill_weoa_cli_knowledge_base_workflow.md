@@ -39,7 +39,8 @@ IMA Skill 安装与配置页面
 打开 IMA OpenAPI 页面，获取 Client ID 和 API Key。可将两项凭证分别保存到：
 
 ```
-~/.config/ima/client_id~/.config/ima/api_key
+~/.config/ima/client_id
+~/.config/ima/api_key
 ```
 
 也可通过环境变量 `IMA_OPENAPI_CLIENTID` 和 `IMA_OPENAPI_APIKEY` 配置。不要把密钥粘贴到对话或提交到 Git 仓库。
@@ -47,11 +48,14 @@ IMA Skill 安装与配置页面
 随后直接向助手描述操作和目标位置：
 
 ```
-使用 IMA Skill，把这个微信文章链接添加到「华科开放原子开源俱乐部公开知识库」的「俱乐部公众号推文」文件夹。先核对来源链接，已存在就跳过。
+使用 IMA Skill，把这个微信文章链接添加到
+「华科开放原子开源俱乐部公开知识库」的「俱乐部公众号推文」文件夹。
+先核对来源链接，已存在就跳过。
 ```
 
 ```
-使用 IMA Skill，在俱乐部公开知识库中搜索「内核安全」，列出匹配条目的标题和来源链接。
+使用 IMA Skill，在俱乐部公开知识库中搜索「内核安全」，
+列出匹配条目的标题和来源链接。
 ```
 
 ## 俱乐部开发的 weoa-cli：获取和管理公众号文章索引
@@ -69,7 +73,18 @@ weoa-cli 项目功能与命令说明
 需要 Go 环境。首次登录时会自动安装所需的 Playwright 浏览器。
 
 ```
-git clone https://github.com/hust-open-atom-club/wechat-office-account-cli.gitcd wechat-office-account-cligo build -o weoa-cli .# 微信扫码登录./weoa-cli auth login# 确认公众号名称和微信号./weoa-cli whoami# 首次全量同步，后续增量同步./weoa-cli publish sync
+git clone https://github.com/hust-open-atom-club/wechat-office-account-cli.git
+cd wechat-office-account-cli
+go build -o weoa-cli .
+
+# 微信扫码登录
+./weoa-cli auth login
+
+# 确认公众号名称和微信号
+./weoa-cli whoami
+
+# 首次全量同步，后续增量同步
+./weoa-cli publish sync
 ```
 
 ### 日常维护命令
@@ -77,7 +92,21 @@ git clone https://github.com/hust-open-atom-club/wechat-office-account-cli.gitcd
 在工具目录执行：
 
 ```
-# 刷新文章索引./weoa-cli publish sync# 查看最近 10 篇、本地全部文章、按关键词查询./weoa-cli publish list -n 10./weoa-cli publish list --all./weoa-cli publish list --search 内核# 从微信后台实时查询./weoa-cli publish list --remote -n 10# 导出文章索引./weoa-cli publish export json > articles.json./weoa-cli publish export csv > articles.csv./weoa-cli publish export markdown > articles.md
+# 刷新文章索引
+./weoa-cli publish sync
+
+# 查看最近 10 篇、本地全部文章、按关键词查询
+./weoa-cli publish list -n 10
+./weoa-cli publish list --all
+./weoa-cli publish list --search 内核
+
+# 从微信后台实时查询
+./weoa-cli publish list --remote -n 10
+
+# 导出文章索引
+./weoa-cli publish export json > articles.json
+./weoa-cli publish export csv > articles.csv
+./weoa-cli publish export markdown > articles.md
 ```
 
 本地索引位于 `~/.config/weoa-cli/cache.db`，登录会话位于同目录的 `session.json`。本地查询和导出读取缓存，需要先同步；导出内容包含标题、链接、发布时间等信息，不是文章正文备份。
@@ -91,7 +120,10 @@ git clone https://github.com/hust-open-atom-club/wechat-office-account-cli.gitcd
 日常维护时，可向已配置这些 Skill 的助手发送：
 
 ```
-使用 weoa-manage-club-ima 和 IMA Skill，增量更新俱乐部公众号知识库。核实公众号身份，刷新本地索引，从上次成功检查点筛选文章；按来源链接查重，只导入目标文件夹中缺失的文章。逐条验证来源链接，全部成功后再更新检查点，并汇报结果。
+使用 weoa-manage-club-ima 和 IMA Skill，增量更新俱乐部公众号知识库。
+核实公众号身份，刷新本地索引，从上次成功检查点筛选文章；
+按来源链接查重，只导入目标文件夹中缺失的文章。
+逐条验证来源链接，全部成功后再更新检查点，并汇报结果。
 ```
 
 ![IMA 中已收录的俱乐部公众号文章](/assets/images/20261021_ima_skill_weoa_cli_knowledge_base_workflow/img-04.webp)
@@ -110,7 +142,9 @@ IMA 中已收录的俱乐部公众号文章
 第一次使用没有检查点时，先做全量链接核对。需要补查未知发布时间或历史遗漏时，可明确要求：
 
 ```
-全量核对俱乐部公众号文章与 IMA「俱乐部公众号推文」文件夹，包括发布时间未知的文章；按来源链接补入确认缺失的条目，分别报告缺失、重复和无法确认的项目，不删除已有内容。
+全量核对俱乐部公众号文章与 IMA「俱乐部公众号推文」文件夹，
+包括发布时间未知的文章；按来源链接补入确认缺失的条目，
+分别报告缺失、重复和无法确认的项目，不删除已有内容。
 ```
 
 ## 常见问题

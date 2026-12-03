@@ -58,7 +58,19 @@ cp sys/android/* sys/linux
 创建一个管理器配置文件 `android.cfg`：
 
 ```
-{ "target": "linux/arm", "http": "127.0.0.1:56741", "workdir": "$GOPATH/src/github.com/google/syzkaller/workdir", "kernel_obj": "$KERNEL", "syzkaller": "$GOPATH/src/github.com/google/syzkaller", "cover": true, "type": "adb", "vm": {  "devices": [$DEVICES],  "battery_check": true }}
+{
+ "target": "linux/arm",
+ "http": "127.0.0.1:56741",
+ "workdir": "$GOPATH/src/github.com/google/syzkaller/workdir",
+ "kernel_obj": "$KERNEL",
+ "syzkaller": "$GOPATH/src/github.com/google/syzkaller",
+ "cover": true,
+ "type": "adb",
+ "vm": {
+  "devices": [$DEVICES],
+  "battery_check": true
+ }
+}
 ```
 
 将变量 `$GOPATH`、`$KERNEL`（内核构建目录的路径）和 `$DEVICES` （由 adb devices 报告的您的开发板设备 ID，例如 `ABCD000010`）替换为实际值。

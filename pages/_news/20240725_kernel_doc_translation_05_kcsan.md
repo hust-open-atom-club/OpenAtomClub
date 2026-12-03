@@ -30,7 +30,27 @@ KCSAN 提供了一些其他配置选项来自定义行为（查阅 `lib/Kconfig.
 一个典型数据竞争的报告如下所示：
 
 ```
-==================================================================BUG: KCSAN: data-race in test_kernel_read / test_kernel_writewrite to 0xffffffffc009a628 of 8 bytes by task 487 on cpu 0: test_kernel_write+0x1d/0x30 access_thread+0x89/0xd0 kthread+0x23e/0x260 ret_from_fork+0x22/0x30read to 0xffffffffc009a628 of 8 bytes by task 488 on cpu 6: test_kernel_read+0x10/0x20 access_thread+0x89/0xd0 kthread+0x23e/0x260 ret_from_fork+0x22/0x30value changed: 0x00000000000009a6 -> 0x00000000000009b2Reported by Kernel Concurrency Sanitizer on:CPU: 6 PID: 488 Comm: access_thread Not tainted 5.12.0-rc2+ #1Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.14.0-2 04/01/2014==================================================================
+==================================================================
+BUG: KCSAN: data-race in test_kernel_read / test_kernel_write
+
+write to 0xffffffffc009a628 of 8 bytes by task 487 on cpu 0:
+ test_kernel_write+0x1d/0x30
+ access_thread+0x89/0xd0
+ kthread+0x23e/0x260
+ ret_from_fork+0x22/0x30
+
+read to 0xffffffffc009a628 of 8 bytes by task 488 on cpu 6:
+ test_kernel_read+0x10/0x20
+ access_thread+0x89/0xd0
+ kthread+0x23e/0x260
+ ret_from_fork+0x22/0x30
+
+value changed: 0x00000000000009a6 -> 0x00000000000009b2
+
+Reported by Kernel Concurrency Sanitizer on:
+CPU: 6 PID: 488 Comm: access_thread Not tainted 5.12.0-rc2+ #1
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.14.0-2 04/01/2014
+==================================================================
 ```
 
 报告的头部提供了一个数据竞争中涉及到的函数的简短总结。随后是数据竞争中两个线程的访问类型和堆栈信息。如果 KCSAN 发现了一个值发生变化，那么那个值的旧值和新值会在 "value changed" 这一行单独显示。
@@ -38,7 +58,21 @@ KCSAN 提供了一些其他配置选项来自定义行为（查阅 `lib/Kconfig.
 另一个不太常见的数据竞争类型的报告如下所示：
 
 ```
-==================================================================BUG: KCSAN: data-race in test_kernel_rmw_array+0x71/0xd0race at unknown origin, with read to 0xffffffffc009bdb0 of 8 bytes by task 515 on cpu 2: test_kernel_rmw_array+0x71/0xd0 access_thread+0x89/0xd0 kthread+0x23e/0x260 ret_from_fork+0x22/0x30value changed: 0x0000000000002328 -> 0x0000000000002329Reported by Kernel Concurrency Sanitizer on:CPU: 2 PID: 515 Comm: access_thread Not tainted 5.12.0-rc2+ #1Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.14.0-2 04/01/2014==================================================================
+==================================================================
+BUG: KCSAN: data-race in test_kernel_rmw_array+0x71/0xd0
+
+race at unknown origin, with read to 0xffffffffc009bdb0 of 8 bytes by task 515 on cpu 2:
+ test_kernel_rmw_array+0x71/0xd0
+ access_thread+0x89/0xd0
+ kthread+0x23e/0x260
+ ret_from_fork+0x22/0x30
+
+value changed: 0x0000000000002328 -> 0x0000000000002329
+
+Reported by Kernel Concurrency Sanitizer on:
+CPU: 2 PID: 515 Comm: access_thread Not tainted 5.12.0-rc2+ #1
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.14.0-2 04/01/2014
+==================================================================
 ```
 
 这个报告是当另一个竞争线程并未被直接发现，但可以从观测到的内存地址的值改变而推断出来的时候生成的。这类报告总是会带有 "value changed" 行。这类报告的出现通常是因为在竞争线程中没有插桩，也可能是因为其他原因，比如 DMA 访问。这类报告只会在设置了内核参数 `CONFIG_KCSAN_REPORT_RACE_UNKNOWN_ORIGIN=y` 时才会出现，而这个参数是默认启用的。
@@ -51,12 +85,18 @@ KCSAN 提供了一些其他配置选项来自定义行为（查阅 `lib/Kconfig.
 - 与 `data_race(...)` 相似，可以使用类型限定符 `__data_racy` 来标记一个变量，所有访问该变量而导致的数据竞争都是故意为之且应该被 KCSAN 忽略:
 
     ```
-    struct foo {    ...    int __data_racy stats_counter;    ...};
+    struct foo {
+        ...
+        int __data_racy stats_counter;
+        ...
+    };
     ```
 - 使用函数属性 `__no_kcsan` 可以对整个函数禁用数据竞争检测:
 
     ```
-    __no_kcsanvoid foo(void) {    ...
+    __no_kcsan
+    void foo(void) {
+        ...
     ```
 
     为了动态限制生成报告的函数，查阅 [Debug文件系统接口](https://hctt.hust.openatom.club/posts/kernel/dev-tools/kcsan/#debug-) 黑名单/白名单特性。
@@ -139,7 +179,17 @@ KSCAN 检测由于缺失内存屏障的数据检测的方法是基于对访问�
 当内存操作的结果应该由屏障排序时，KCSAN 可以检测到仅由于缺失屏障而导致的冲突的数据竞争。考虑下面的例子:
 
 ```
-int x, flag;void T1(void){    x = 1;                  // data race!    WRITE_ONCE(flag, 1);    // correct: smp_store_release(&flag, 1)}void T2(void){    while (!READ_ONCE(flag));   // correct: smp_load_acquire(&flag)    ... = x;                    // data race!}
+int x, flag;
+void T1(void)
+{
+    x = 1;                  // data race!
+    WRITE_ONCE(flag, 1);    // correct: smp_store_release(&flag, 1)
+}
+void T2(void)
+{
+    while (!READ_ONCE(flag));   // correct: smp_load_acquire(&flag)
+    ... = x;                    // data race!
+}
 ```
 
 当启用了弱内存建模，KCSAN 将考虑对 `T1` 中的 `x` 进行模拟重新排序。在写入 `flag` 之后，x再次被检查是否有并发访问：因为 `T2` 可以在写入 `flag` 之后继续进行，因此检测到数据竞争。如果遇到了正确的屏障，`x` 在正确 释放 `flag` 后将不会被考虑重新排序，因此不会检测到数据竞争。

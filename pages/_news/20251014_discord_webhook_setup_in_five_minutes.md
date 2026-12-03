@@ -76,13 +76,21 @@ header:
 如果你想从自己的脚本或系统发送消息，只需向 Webhook URL 发起一个 **HTTP POST 请求**，数据格式如下：
 
 ```
-{  "content": "你的通知内容",  "username": "自定义名称",  "avatar_url": "可选头像链接"}
+{
+  "content": "你的通知内容",
+  "username": "自定义名称",
+  "avatar_url": "可选头像链接"
+}
 ```
 
 例如使用 Python：
 
 ```
-import requestsurl = "你的Webhook_URL"data = {"content": "服务器已启动"}requests.post(url, json=data)
+import requests
+
+url = "你的Webhook_URL"
+data = {"content": "服务器已启动"}
+requests.post(url, json=data)
 ```
 
 程序运行时，Discord 频道就会收到通知！

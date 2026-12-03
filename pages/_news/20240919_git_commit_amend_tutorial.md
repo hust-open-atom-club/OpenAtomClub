@@ -28,13 +28,23 @@ git checkout -b translate_db_md
 3. 根据 TranslateProject 的 Wiki 要求开始翻译，这样只是作为 demo，所以我仅作翻译请求的 PR。
 
 ```
----status: translatigtitle: "syz-db"author: Syzkaller Communitycollector: mudongliangcollected_date: 20240428translating_date: 20240829priority: 10link: https://github.com/google/syzkaller/blob/master/docs/db.md---
+---
+status: translatig
+title: "syz-db"
+author: Syzkaller Community
+collector: mudongliang
+collected_date: 20240428
+translating_date: 20240829
+priority: 10
+link: https://github.com/google/syzkaller/blob/master/docs/db.md
+---
 ```
 
 为了后续要做 PR 修改，我故意放了一个 typo - translatig，无法通过 CI 检查 4. 提交本地 commit，并推送到 Github 仓库
 
 ```
-git add sources/syzkaller/db.mdgit commit -m "request to translate syzkaller/db.md"
+git add sources/syzkaller/db.md
+git commit -m "request to translate syzkaller/db.md"
 ```
 
 ![](/assets/images/20240919_git_commit_amend_tutorial/img-01.webp)

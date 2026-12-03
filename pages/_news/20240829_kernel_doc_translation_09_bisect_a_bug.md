@@ -61,7 +61,9 @@ $ git bisect bad
 - 例如，如果你知道当前版本有问题，而 4.8 版本是好的，你可以这样做：
 
 ```
-$ git bisect start$ git bisect bad                     # 当前版本有问题$ git bisect good v4.8
+$ git bisect start
+$ git bisect bad                     # 当前版本有问题
+$ git bisect good v4.8
 ```
 
 有关进一步参考，请阅读：

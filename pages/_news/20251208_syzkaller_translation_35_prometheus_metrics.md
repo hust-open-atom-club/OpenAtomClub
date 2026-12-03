@@ -16,7 +16,12 @@ syz-manager 指标暴露在 http 端点的 URI `/metrics` 路径。 目前从管
 可通过以下 Prometheus 客户端配置采集这些指标：
 
 ```
-scrape_configs:- job_name: syzkaller  scrape_interval: 10s  static_configs:  - targets:    - localhost:56741
+scrape_configs:
+- job_name: syzkaller
+  scrape_interval: 10s
+  static_configs:
+  - targets:
+    - localhost:56741
 ```
 
 指标值在 syz-manager 重启时会归零，且仅反映当前 syz-manager 进程的运行状态。

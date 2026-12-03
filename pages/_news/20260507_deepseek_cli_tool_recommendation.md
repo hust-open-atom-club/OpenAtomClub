@@ -64,13 +64,15 @@ npm install -g deepseek-tui
 **2\. 通过 Cargo 安装**如果你是 Rust 开发者：
 
 ```
-cargo install deepseek-tui-cli --lockedcargo install deepseek-tui --locked
+cargo install deepseek-tui-cli --locked
+cargo install deepseek-tui --locked
 ```
 
 **3\. 通过 Homebrew 安装**macOS 用户的首选：
 
 ```
-brew tap Hmbown/deepseek-tuibrew install deepseek-tui
+brew tap Hmbown/deepseek-tui
+brew install deepseek-tui
 ```
 
 **💡 国内用户小贴士：**如果在安装过程中遇到网络问题，可以使用 Cargo 镜像源（如清华源）来加速下载。

@@ -28,7 +28,9 @@ ssh -i $SSHKEY -p 23505 root@localhost
 如果你 *确实* 遇到了 SSH 连接困难，请确保你的内核配置已启用网络。有时内核的 defconfig 会过于简洁，而省略了以下必要选项：
 
 ```ini
-CONFIG_VIRTIO_NET=yCONFIG_E1000=yCONFIG_E1000E=y
+CONFIG_VIRTIO_NET=y
+CONFIG_E1000=y
+CONFIG_E1000E=y
 ```
 
 如果虚拟机报告 “Failed to start Raise network interfaces” 错误，或 syzkaller 无法连接到虚拟机（这是上述错误的结果），请尝试禁用**可预测的网络接口命名**（即 Predictable Network Interface Names）机制。可使用如下两种方法禁用该机制：
@@ -36,7 +38,8 @@ CONFIG_VIRTIO_NET=yCONFIG_E1000=yCONFIG_E1000E=y
 在内核配置文件中添加以下两行并重新编译内核。
 
 ```ini
-CONFIG_CMDLINE_BOOL=yCONFIG_CMDLINE="net.ifnames=0"
+CONFIG_CMDLINE_BOOL=y
+CONFIG_CMDLINE="net.ifnames=0"
 ```
 
 在 syzkaller 管理配置中的虚拟机属性中添加如下行：
@@ -48,16 +51,37 @@ CONFIG_CMDLINE_BOOL=yCONFIG_CMDLINE="net.ifnames=0"
 添加后的配置示例如下：
 
 ```json
-{  "target": "linux/amd64",  "http": "127.0.0.1:56741",  "workdir": "$GOPATH/src/github.com/google/syzkaller/workdir",  "kernel_obj": "$KERNEL",  "image": "$IMAGE/bullseye.img",  "sshkey": "$IMAGE/bullseye.id_rsa",  "syzkaller": "$GOPATH/src/github.com/google/syzkaller",  "procs": 8,  "type": "qemu",  "vm": {      "count": 4,      "kernel": "$KERNEL/arch/x86/boot/bzImage",      "cmdline": "net.ifnames=0",      "cpu": 2,      "mem": 2048  }}
+{
+  "target": "linux/amd64",
+  "http": "127.0.0.1:56741",
+  "workdir": "$GOPATH/src/github.com/google/syzkaller/workdir",
+  "kernel_obj": "$KERNEL",
+  "image": "$IMAGE/bullseye.img",
+  "sshkey": "$IMAGE/bullseye.id_rsa",
+  "syzkaller": "$GOPATH/src/github.com/google/syzkaller",
+  "procs": 8,
+  "type": "qemu",
+  "vm": {
+      "count": 4,
+      "kernel": "$KERNEL/arch/x86/boot/bzImage",
+      "cmdline": "net.ifnames=0",
+      "cpu": 2,
+      "mem": 2048
+  }
+}
 ```
 
 然而，这并不保证其在所有虚拟化技术中都能工作。
 
 检查 **`CONFIG_KCOV`** 选项是否在虚拟机内可用：
 
-    `ls /sys/kernel/debug # 检查是否挂载了debugfs`
+```
+    ls /sys/kernel/debug       # 检查是否挂载了debugfs
+```
 
-    `ls /sys/kernel/debug/kcov # 检查kcov是否启用`
+```
+    ls /sys/kernel/debug/kcov  # 检查kcov是否启用
+```
 
 从 **`Documentation/kcov.txt`** 构建测试程序并在虚拟机内运行。
 

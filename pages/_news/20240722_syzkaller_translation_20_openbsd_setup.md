@@ -37,7 +37,9 @@ header:
 2. 复刻仓库：
 
     ```
-    $ git clone https://github.com/google/syzkaller$ cd syzkaller$ gmake all
+    $ git clone https://github.com/google/syzkaller
+    $ cd syzkaller
+    $ gmake all
     ```
 
 ## 编译内核
@@ -45,7 +47,15 @@ header:
 若要成功编译一个 `GENERIC` 内核，[kcov(4)](https://man.openbsd.org/kcov.4) 必须启用：
 
 ```
-$ cd /sys/arch/amd64$ cat <<EOF >conf/SYZKALLERinclude "arch/amd64/conf/GENERIC"pseudo-device kcov 1EOF$ cp -R compile/GENERIC compile/SYZKALLER$ make -C compile/SYZKALLER obj$ make -C compile/SYZKALLER config$ make -C compile/SYZKALLER
+$ cd /sys/arch/amd64
+$ cat <<EOF >conf/SYZKALLER
+include "arch/amd64/conf/GENERIC"
+pseudo-device kcov 1
+EOF
+$ cp -R compile/GENERIC compile/SYZKALLER
+$ make -C compile/SYZKALLER obj
+$ make -C compile/SYZKALLER config
+$ make -C compile/SYZKALLER
 ```
 
 ## 创建虚拟机
@@ -53,7 +63,14 @@ $ cd /sys/arch/amd64$ cat <<EOF >conf/SYZKALLERinclude "arch/amd64/conf/GENERIC"
 1. 必须配置 [vmd(8)](https://man.openbsd.org/vmd.8) 来允许非 root 用户创建虚拟机，这可以避免以 root 用户来运行 syzkaller：
 
     ```
-    $ cat /etc/vm.confvm "syzkaller" {  disable  disk "/dev/null"  local interface  owner $USER  allow instance { boot, disk, memory }}
+    $ cat /etc/vm.conf
+    vm "syzkaller" {
+      disable
+      disk "/dev/null"
+      local interface
+      owner $USER
+      allow instance { boot, disk, memory }
+    }
     ```
 2. 创建磁盘映像：
 
@@ -69,12 +86,15 @@ $ cd /sys/arch/amd64$ cat <<EOF >conf/SYZKALLERinclude "arch/amd64/conf/GENERIC"
     对偏离默认值的问题的回答：
 
     ```
-    Password for root account? ******Allow root ssh login? yes
+    Password for root account? ******
+    Allow root ssh login? yes
     ```
 4. 重启新创建的虚拟机并复制 SSH 密钥：
 
     ```
-    $ vmctl stop -w syzkaller-1$ vmctl start -c -t syzkaller -d "$VMIMG" syzkaller-1$ ssh "root@100.64.${VMID}.3" 'cat \>~/.ssh/authorized_keys' \<$SSHKEY.pub
+    $ vmctl stop -w syzkaller-1
+    $ vmctl start -c -t syzkaller -d "$VMIMG" syzkaller-1
+    $ ssh "root@100.64.${VMID}.3" 'cat \>~/.ssh/authorized_keys' \<$SSHKEY.pub
     ```
 5. 可选地，可以禁用 ASLR 库来提升开机速度：
 
@@ -90,7 +110,30 @@ $ cd /sys/arch/amd64$ cat <<EOF >conf/SYZKALLERinclude "arch/amd64/conf/GENERIC"
 ## 配置并运行 syzkaller
 
 ```
-$ pwd~/go/src/github.com/google/syzkaller$ cat openbsd.cfg{  "name": "openbsd",  "target": "openbsd/amd64",  "http": ":10000",  "workdir": "$HOME/go/src/github.com/google/syzkaller/workdir",  "kernel_obj": "/sys/arch/amd64/compile/SYZKALLER/obj",  "kernel_src": "/",  "syzkaller": "$HOME/go/src/github.com/google/syzkaller",  "image": "$VMIMG",  "sshkey": "$SSHKEY",  "sandbox": "none",  "procs": 2,  "type": "vmm",  "vm": {    "count": 4,    "mem": 512,    "kernel": "$KERNEL",    "template": "syzkaller"  }}$ ./bin/syz-manager -config openbsd.cfg
+$ pwd
+~/go/src/github.com/google/syzkaller
+$ cat openbsd.cfg
+{
+  "name": "openbsd",
+  "target": "openbsd/amd64",
+  "http": ":10000",
+  "workdir": "$HOME/go/src/github.com/google/syzkaller/workdir",
+  "kernel_obj": "/sys/arch/amd64/compile/SYZKALLER/obj",
+  "kernel_src": "/",
+  "syzkaller": "$HOME/go/src/github.com/google/syzkaller",
+  "image": "$VMIMG",
+  "sshkey": "$SSHKEY",
+  "sandbox": "none",
+  "procs": 2,
+  "type": "vmm",
+  "vm": {
+    "count": 4,
+    "mem": 512,
+    "kernel": "$KERNEL",
+    "template": "syzkaller"
+  }
+}
+$ ./bin/syz-manager -config openbsd.cfg
 ```
 
 译自：[https://github.com/google/syzkaller/blob/master/docs/openbsd/setup.md](https://github.com/google/syzkaller/blob/master/docs/openbsd/setup.md)

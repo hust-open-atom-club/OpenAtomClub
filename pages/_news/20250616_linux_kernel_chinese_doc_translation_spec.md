@@ -40,19 +40,43 @@ git clone https://mirrors.hust.edu.cn/git/kernel-doc-zh.git linux
 内核仓库里面提供了一个半自动化脚本，执行该脚本，会检测您的发行版中需要安装哪些软件包，请按照命令行提示进行安装，通常您只需要复制命令并执行就行。
 
 ```bash
-cd linux./scripts/sphinx-pre-install
+cd linux
+./scripts/sphinx-pre-install
 ```
 
 以 Fedora 为例，它的输出是这样的
 
 ```bash
-You should run:	sudo dnf install -y dejavu-sans-fonts dejavu-sans-mono-fonts \        dejavu-serif-fonts google-noto-sans-cjk-fonts graphviz-gd \	latexmk librsvg2-tools texlive-anyfontsize texlive-capt-of \	texlive-collection-fontsrecommended texlive-ctex \	texlive-eqparbox texlive-fncychap texlive-framed \	texlive-luatex85 texlive-multirow texlive-needspace \	texlive-tabulary texlive-threeparttable texlive-upquote \	texlive-wrapfig texlive-xecjkSphinx needs to be installed either:1) via pip/pypi with:	/usr/bin/python3 -m venv sphinx_latest	. sphinx_latest/bin/activate	pip install -r ./Documentation/sphinx/requirements.txt      If you want to exit the virtualenv, you can use:	deactivate2) As a package with:	sudo dnf install -y python3-sphinx      Please note that Sphinx >= 3.0 will currently produce false-positive      warning when the same name is used for more than one type (functions,      structs, enums,...). This is known Sphinx bug. For more details, see:      https://github.com/sphinx-doc/sphinx/pull/8313
+You should run:
+	sudo dnf install -y dejavu-sans-fonts dejavu-sans-mono-fonts \
+        dejavu-serif-fonts google-noto-sans-cjk-fonts graphviz-gd \
+	latexmk librsvg2-tools texlive-anyfontsize texlive-capt-of \
+	texlive-collection-fontsrecommended texlive-ctex \
+	texlive-eqparbox texlive-fncychap texlive-framed \
+	texlive-luatex85 texlive-multirow texlive-needspace \
+	texlive-tabulary texlive-threeparttable texlive-upquote \
+	texlive-wrapfig texlive-xecjk
+Sphinx needs to be installed either:
+1) via pip/pypi with:
+	/usr/bin/python3 -m venv sphinx_latest
+	. sphinx_latest/bin/activate
+	pip install -r ./Documentation/sphinx/requirements.txt
+      If you want to exit the virtualenv, you can use:
+	deactivate
+2) As a package with:
+	sudo dnf install -y python3-sphinx
+      Please note that Sphinx >= 3.0 will currently produce false-positive
+      warning when the same name is used for more than one type (functions,
+      structs, enums,...). This is known Sphinx bug. For more details, see:
+      https://github.com/sphinx-doc/sphinx/pull/8313
 ```
 
 请您按照提示复制打印的命令到命令行执行，您必须具备 root 权限才能执行 sudo开头的命令。**请注意**，最新版本 Sphinx 的文档编译速度有极大提升，强烈建议您通过 pip/pypi 安装最新版本 Sphinx。如果您处于一个多用户环境中，为了避免对其他人造成影响，建议您配置单用户sphinx 虚拟环境，即只需要执行
 
 ```bash
-/usr/bin/python3 -m venv sphinx_latest. sphinx_latest/bin/activatepip install -r ./Documentation/sphinx/requirements.txt
+/usr/bin/python3 -m venv sphinx_latest
+. sphinx_latest/bin/activate
+pip install -r ./Documentation/sphinx/requirements.txt
 ```
 
 最后执行以下命令退出虚拟环境
@@ -64,7 +88,8 @@ deactivate
 ```
 
 ```
-您可以在任何需要的时候再次执行以下命令进入虚拟环境. sphinx_latest/bin/activate
+您可以在任何需要的时候再次执行以下命令进入虚拟环境
+. sphinx_latest/bin/activate
 ```
 
 **进行第一次文档编译**
@@ -78,7 +103,10 @@ cd linux
 这是一个标准的编译和调试流程，请每次构建时都严格执行
 
 ```go
-. sphinx_latest/bin/activatemake cleandocsmake htmldocsdeactivate
+. sphinx_latest/bin/activate
+make cleandocs
+make htmldocs
+deactivate
 ```
 
 **检查编译结果**
@@ -90,13 +118,24 @@ cd linux
 打开命令行执行
 
 ```bash
-sudo dnf install git-emailvim ~/.gitconfig
+sudo dnf install git-email
+vim ~/.gitconfig
 ```
 
 这里是我的一个配置文件示范，请根据您的邮箱域名服务商提供的手册替换到对应的字段。
 
 ```ini
-[user]	       name = Yanteng Si		# 这会出现在您的补丁头部签名栏	       email = si.yanteng@linux.dev	# 这会出现在您的补丁头部签名栏[sendemail]	       from = Yanteng Si <si.yanteng@linux.dev>	# 这会出现在您的补丁头部	       smtpencryption = ssl	       smtpserver = smtp.migadu.com	       smtpuser = si.yanteng@linux.dev	       smtppass = <passwd>      	# 建议使用第三方客户端专用密码	       chainreplyto = false	       smtpserverport = 465
+[user]
+	       name = Yanteng Si		# 这会出现在您的补丁头部签名栏
+	       email = si.yanteng@linux.dev	# 这会出现在您的补丁头部签名栏
+[sendemail]
+	       from = Yanteng Si <si.yanteng@linux.dev>	# 这会出现在您的补丁头部
+	       smtpencryption = ssl
+	       smtpserver = smtp.migadu.com
+	       smtpuser = si.yanteng@linux.dev
+	       smtppass = <passwd>      	# 建议使用第三方客户端专用密码
+	       chainreplyto = false
+	       smtpserverport = 465
 ```
 
 关于邮件客户端的配置，请查阅Documentation/translations/zh\_CN/process/email-clients.rst。
@@ -114,7 +153,9 @@ sudo dnf install git-emailvim ~/.gitconfig
 请执行以下命令，新建开发分支
 
 ```perl
-git checkout docs-nextgit branch my-transgit checkout my-trans
+git checkout docs-next
+git branch my-trans
+git checkout my-trans
 ```
 
 **译文格式要求**
@@ -127,7 +168,12 @@ git checkout docs-nextgit branch my-transgit checkout my-trans
 此外在译文的头部，您需要插入以下内容
 
 ```ruby
-.. SPDX-License-Identifier: GPL-2.0.. include:: ../disclaimer-zh_CN.rst  #您需要了解该文件的路径，根					      #据您实际翻译的文档灵活调整:Original: Documentation/xxx/xxx.rst  #替换为您翻译的英文文档路径:翻译: 司延腾 Yanteng Si <si.yanteng@linux.dev> #替换为您自己的联系方式
+.. SPDX-License-Identifier: GPL-2.0
+.. include:: ../disclaimer-zh_CN.rst  #您需要了解该文件的路径，根
+					      #据您实际翻译的文档灵活调整
+:Original: Documentation/xxx/xxx.rst  #替换为您翻译的英文文档路径
+:翻译:
+ 司延腾 Yanteng Si <si.yanteng@linux.dev> #替换为您自己的联系方式
 ```
 
 **翻译技巧**
@@ -143,13 +189,17 @@ git checkout docs-nextgit branch my-transgit checkout my-trans
 请执行
 
 ```go
-. sphinx_latest/bin/activatemake cleandocsmake htmldocs
+. sphinx_latest/bin/activate
+make cleandocs
+make htmldocs
 ```
 
 解决与您翻译的文档相关的 warning 和 error，然后执行
 
 ```nginx
-make cleandocs	#该步骤不能省略，否则可能不会再次输出真实存在的警告make htmldocsdeactivate
+make cleandocs	#该步骤不能省略，否则可能不会再次输出真实存在的警告
+make htmldocs
+deactivate
 ```
 
 进入 output 目录用浏览器打开您翻译的文档，检查渲染的页面是否正常，如果正常，继续进行后续步骤，否则请尝试解决。
@@ -161,13 +211,20 @@ make cleandocs	#该步骤不能省略，否则可能不会再次输出真实存�
 执行以下命令，在弹出的交互式页面中填写必要的信息。
 
 ```sql
-git add .git commit -s -v
+git add .
+git commit -s -v
 ```
 
 请参考以下信息进行输入
 
 ```sql
-docs/zh_CN: Add self-protection index Chinese translationTranslate .../security/self-protection.rst into Chinese.Update the translation through commit b080e52110ea("docs: update self-protection __ro_after_init status")# 请执行 git log --oneline <您翻译的英文文档路径>，并替换上述内容Signed-off-by: Yanteng Si <si.yanteng@linux.dev># 如果您前面的步骤正确执行，该行会自动显示，否则请检查 gitconfig 文件
+docs/zh_CN: Add self-protection index Chinese translation
+Translate .../security/self-protection.rst into Chinese.
+Update the translation through commit b080e52110ea
+("docs: update self-protection __ro_after_init status")
+# 请执行 git log --oneline <您翻译的英文文档路径>，并替换上述内容
+Signed-off-by: Yanteng Si <si.yanteng@linux.dev>
+# 如果您前面的步骤正确执行，该行会自动显示，否则请检查 gitconfig 文件
 ```
 
 保存并退出。
@@ -185,7 +242,9 @@ git format-patch -N # N 要替换为补丁数量，一般 N 大于等于 1
 然后命令行会输出类似下面的内容
 
 ```cs
-0001-docs-zh_CN-add-xxxxxxxx.patch0002-docs-zh_CN-add-xxxxxxxx.patch……
+0001-docs-zh_CN-add-xxxxxxxx.patch
+0002-docs-zh_CN-add-xxxxxxxx.patch
+……
 ```
 
 **测试补丁**
@@ -205,7 +264,16 @@ WARNING: added, moved or deleted file(s), does MAINTAINERS need updating?
 一个简单的解决方法是一次只检查一个补丁，然后打上该补丁，直接对译文进行修改，然后执行以下命令为补丁追加更改
 
 ```bash
-git checkout docs-nextgit branch test-transgit am 0001-xxxxx.patch./scripts/checkpatch.pl 0001-xxxxx.patch# 直接修改您的翻译git add .git am --amend# 保存退出git am 0002-xxxxx.patch……
+git checkout docs-next
+git branch test-trans
+git am 0001-xxxxx.patch
+./scripts/checkpatch.pl 0001-xxxxx.patch
+# 直接修改您的翻译
+git add .
+git am --amend
+# 保存退出
+git am 0002-xxxxx.patch
+……
 ```
 
 重新导出再次检测，重复这个过程，直到处理完所有的补丁。
@@ -219,13 +287,22 @@ git format-patch -N --cover-letter --thread=shallow # N 要替换为补丁数量
 然后命令行会输出类似下面的内容
 
 ```cs
-0000-cover-letter.patch0001-docs-zh_CN-add-xxxxxxxx.patch0002-docs-zh_CN-add-xxxxxxxx.patch……
+0000-cover-letter.patch
+0001-docs-zh_CN-add-xxxxxxxx.patch
+0002-docs-zh_CN-add-xxxxxxxx.patch
+……
 ```
 
 您需要用编辑器打开 0 号补丁，修改两处内容
 
 ```bash
-vim 0000-cover-letter.patch...Subject: [PATCH 0/N] *** SUBJECT HERE *** #修改该字段，概括您的补丁集都做了哪些事情*** BLURB HERE ***			  #修改该字段，详细描述您的补丁集做了哪些事情Yanteng Si (1):  docs/zh_CN: add xxxxx...
+vim 0000-cover-letter.patch
+...
+Subject: [PATCH 0/N] *** SUBJECT HERE *** #修改该字段，概括您的补丁集都做了哪些事情
+*** BLURB HERE ***			  #修改该字段，详细描述您的补丁集做了哪些事情
+Yanteng Si (1):
+  docs/zh_CN: add xxxxx
+...
 ```
 
 如果您只有一个补丁，则可以不制作封面，即 0 号补丁，只需要执行
@@ -251,7 +328,8 @@ git format-patch -1
 打开上面您保存的邮件地址，执行：
 
 ```css
-git send-email *.patch --to <maintainer email addr> --cc <others addr># 一个 to 对应一个地址，一个 cc 对应一个地址，有几个就写几个
+git send-email *.patch --to <maintainer email addr> --cc <others addr>
+# 一个 to 对应一个地址，一个 cc 对应一个地址，有几个就写几个
 ```
 
 执行该命令时，请确保网络通常，邮件发送成功一般会返回 250。
@@ -279,7 +357,10 @@ git send-email *.patch --to <maintainer email addr> --cc <others addr># 一个 t
 建议您每回复一条评论，就修改一处翻译。然后重新生成补丁，相信您现在已经具备了灵活使用 git am --amend 的能力。每次迭代一个补丁，不要一次多个
 
 ```sql
-git am <您要修改的补丁># 直接对文件进行您的修改git add .git commit --amend
+git am <您要修改的补丁>
+# 直接对文件进行您的修改
+git add .
+git commit --amend
 ```
 
 当您将所有的评论落实到位后，导出第二版补丁，并修改封面

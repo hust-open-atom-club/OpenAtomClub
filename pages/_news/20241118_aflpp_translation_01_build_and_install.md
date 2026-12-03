@@ -16,7 +16,8 @@ header:
 通过 docker 来安装已经预编译好的 AFL++ 是一个非常简便的方法：你可以使用 [Dockerfile](https://github.com/AFLplusplus/AFLplusplus/blob/stable/Dockerfile) ，或者直接从 Docker Hub 拉取（适用于 x86\_64 和 arm64 架构）：
 
 ```
-docker pull aflplusplus/aflplusplus:latestdocker run -ti -v /location/of/your/target:/src aflplusplus/aflplusplus  
+docker pull aflplusplus/aflplusplus:latest
+docker run -ti -v /location/of/your/target:/src aflplusplus/aflplusplus
 ```
 
 当向稳定的分支推送时，这个 docker 镜像文件就会自动生成。你可以在容器中的 `/src` 中找到你的目标源代码。
@@ -28,7 +29,19 @@ docker pull aflplusplus/aflplusplus:latestdocker run -ti -v /location/of/your/ta
 注意：根据你的 Debian/Ubuntu/Kali/... 版本，将 `-14` 替换为任意的 llvm 可用版本。我们推荐使用 llvm 13 或者更新的版本。
 
 ```
-sudo apt-get updatesudo apt-get install -y build-essential python3-dev automake cmake git flex bison libglib2.0-dev libpixman-1-dev python3-setuptools cargo libgtk-3-dev#尝试安装 llvm 14，如果失败则安装默认的发行版sudo apt-get install -y lld-14 llvm-14 llvm-14-dev clang-14 || sudo apt-get install -y lld llvm llvm-dev clangsudo apt-get install -y gcc-$(gcc --version|head -n1|sed 's/\..*//'|sed 's/.* //')-plugin-dev libstdc++-$(gcc --version|head -n1|sed 's/\..*//'|sed 's/.* //')-devsudo apt-get install -y ninja-build #用于 QEMU 模式sudo apt-get install -y cpio libcapstone-dev #用于 Nyx 模式sudo apt-get install -y wget curl #用于 Frida 模式sudo apt-get install python3-pip #用于 Unicorn 模式git clone https://github.com/AFLplusplus/AFLpluspluscd AFLplusplusmake distribsudo make install
+sudo apt-get update
+sudo apt-get install -y build-essential python3-dev automake cmake git flex bison libglib2.0-dev libpixman-1-dev python3-setuptools cargo libgtk-3-dev
+#尝试安装 llvm 14，如果失败则安装默认的发行版
+sudo apt-get install -y lld-14 llvm-14 llvm-14-dev clang-14 || sudo apt-get install -y lld llvm llvm-dev clang
+sudo apt-get install -y gcc-$(gcc --version|head -n1|sed 's/\..*//'|sed 's/.* //')-plugin-dev libstdc++-$(gcc --version|head -n1|sed 's/\..*//'|sed 's/.* //')-dev
+sudo apt-get install -y ninja-build #用于 QEMU 模式
+sudo apt-get install -y cpio libcapstone-dev #用于 Nyx 模式
+sudo apt-get install -y wget curl #用于 Frida 模式
+sudo apt-get install python3-pip #用于 Unicorn 模式
+git clone https://github.com/AFLplusplus/AFLplusplus
+cd AFLplusplus
+make distrib
+sudo make install
 ```
 
 推荐在你的发行版中尽可能地安装最新且可用的 gcc，clang 和 llvm-dev！
@@ -115,7 +128,9 @@ export HOMEBREW_BASE="/usr/local/opt"
 设置 `PATH` 以指向 brew clang，clang++。llvm-config，gmake 和 coreutils。还要使用 brew clang 编译器；不能使用 Xcode clang 编译器。
 
 ```
-export PATH="$HOMEBREW_BASE/coreutils/libexec/gnubin:/usr/local/bin:$HOMEBREW_BASE/llvm/bin:$PATH"export CC=clangexport CXX=clang++
+export PATH="$HOMEBREW_BASE/coreutils/libexec/gnubin:/usr/local/bin:$HOMEBREW_BASE/llvm/bin:$PATH"
+export CC=clang
+export CXX=clang++
 ```
 
 然后按照通用的 Linux 指令进行构建。

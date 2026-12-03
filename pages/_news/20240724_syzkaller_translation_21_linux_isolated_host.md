@@ -22,7 +22,8 @@ header:
 确保目标机器上的 sshd 配置中 AllowTcpForwarding 设置为 yes。
 
 ```
-machine:~# grep Forwarding /etc/ssh/sshd_configAllowTcpForwarding yes
+machine:~# grep Forwarding /etc/ssh/sshd_config
+AllowTcpForwarding yes
 ```
 
 ## 内核
@@ -30,7 +31,10 @@ machine:~# grep Forwarding /etc/ssh/sshd_configAllowTcpForwarding yes
 被隔离的虚拟机不部署内核映像，因此，请确保目标机器上的内核使用以下选项构建：
 
 ```
-CONFIG_KCOV=yCONFIG_DEBUG_INFO=yCONFIG_KASAN=yCONFIG_KASAN_INLINE=y
+CONFIG_KCOV=y
+CONFIG_DEBUG_INFO=y
+CONFIG_KASAN=y
+CONFIG_KASAN_INLINE=y
 ```
 
 当 KASLR 被禁用时，代码覆盖率效果更好：
@@ -48,7 +52,9 @@ CONFIG_KCOV=yCONFIG_DEBUG_INFO=yCONFIG_KASAN=yCONFIG_KASAN_INLINE=y
 将以下行添加到您的 ~/.ssh/config 文件中：
 
 ```
-Host * ControlMaster auto ControlPath ~/.ssh/control:%h:%p:%r
+Host *
+ ControlMaster auto
+ ControlPath ~/.ssh/control:%h:%p:%r
 ```
 
 在进行模糊测试之前，连接到机器并保持连接打开，这样所有的 scp 和 ssh 使用都会重用该连接。
@@ -68,7 +74,23 @@ Host * ControlMaster auto ControlPath ~/.ssh/control:%h:%p:%r
 使用以下配置：
 
 ```
-{ "target": "linux/amd64", "http": "127.0.0.1:56741", "rpc": "127.0.0.1:0", "sshkey" : "/path/to/optional/sshkey", "workdir": "/syzkaller/workdir", "kernel_obj": "/linux-next", "syzkaller": "/go/src/github.com/google/syzkaller", "sandbox": "setuid", "type": "isolated", "vm": {  "targets" : [ "10.0.0.1" ],  "pstore": false,  "target_dir" : "/home/user/tmp/syzkaller",                "target_reboot" : false }}
+{
+ "target": "linux/amd64",
+ "http": "127.0.0.1:56741",
+ "rpc": "127.0.0.1:0",
+ "sshkey" : "/path/to/optional/sshkey",
+ "workdir": "/syzkaller/workdir",
+ "kernel_obj": "/linux-next",
+ "syzkaller": "/go/src/github.com/google/syzkaller",
+ "sandbox": "setuid",
+ "type": "isolated",
+ "vm": {
+  "targets" : [ "10.0.0.1" ],
+  "pstore": false,
+  "target_dir" : "/home/user/tmp/syzkaller",
+                "target_reboot" : false
+ }
+}
 ```
 
 不要忘记更新：

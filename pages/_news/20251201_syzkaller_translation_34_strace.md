@@ -21,7 +21,11 @@ Syzkaller 可以配置为在 [strace](https://strace.io/) 监控下执行程序�
 为避免因模糊测试所用内核镜像中的 libc 版本不匹配导致问题，建议将 `strace` 编译为静态链接二进制文件。
 
 ```
-git clone https://github.com/strace/strace.gitcd strace./bootstrap./configure --enable-mpers=no LDFLAGS='-static -pthread'make -j`nproc`
+git clone https://github.com/strace/strace.git
+cd strace
+./bootstrap
+./configure --enable-mpers=no LDFLAGS='-static -pthread'
+make -j`nproc`
 ```
 
 编译生成的二进制文件位于 `src/strace` 路径下。

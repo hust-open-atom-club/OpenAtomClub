@@ -95,7 +95,9 @@ Kmemleak (Kernel Memory Leak Detector) 提供了一个类似[可追踪的垃圾�
 为了用一个空的 kmemleak 测试一个特定部分，执行：
 
 ```
-# echo clear > /sys/kernel/debug/kmemleak... 测试你的内核或者模块 ...# echo scan > /sys/kernel/debug/kmemleak
+# echo clear > /sys/kernel/debug/kmemleak
+... 测试你的内核或者模块 ...
+# echo scan > /sys/kernel/debug/kmemleak
 ```
 
 然后像平常一样获得报告：
@@ -165,13 +167,28 @@ Kmemleak 会报告假阳性。这可能发生在某些被分配的内存块不�
 为了检测是否成功启用了 kmemleak，你可以对故意制造了内存泄露的 kmemleak-test 模组进行测试。请设置 CONFIG\_SAMPLE\_KMEMLEAK 为模组 （它不能作为内建模组使用），并启动启用了 kmemleak 的内核。加载模块并执行一次扫描：
 
 ```
-# modprobe kmemleak-test# echo scan > /sys/kernel/debug/kmemleak
+# modprobe kmemleak-test
+# echo scan > /sys/kernel/debug/kmemleak
 ```
 
 注意你可能无法立刻或在第一次扫描后得到结果。kmemleak 得到结果时，将会输出日志 `kmemleak: <count of leaks> new suspected memory leaks`。然后，请读取文件以获取以下信息：
 
 ```
-# cat /sys/kernel/debug/kmemleakunreferenced object 0xffff89862ca702e8 (size 32):  comm "modprobe", pid 2088, jiffies 4294680594 (age 375.486s)  hex dump (first 32 bytes):    6b 6b 6b 6b 6b 6b 6b 6b 6b 6b 6b 6b 6b 6b 6b 6b  kkkkkkkkkkkkkkkk    6b 6b 6b 6b 6b 6b 6b 6b 6b 6b 6b 6b 6b 6b 6b a5  kkkkkkkkkkkkkkk.  backtrace:    [<00000000e0a73ec7>] 0xffffffffc01d2036    [<000000000c5d2a46>] do_one_initcall+0x41/0x1df    [<0000000046db7e0a>] do_init_module+0x55/0x200    [<00000000542b9814>] load_module+0x203c/0x2480    [<00000000c2850256>] __do_sys_finit_module+0xba/0xe0    [<000000006564e7ef>] do_syscall_64+0x43/0x110    [<000000007c873fa6>] entry_SYSCALL_64_after_hwframe+0x44/0xa9...
+# cat /sys/kernel/debug/kmemleak
+unreferenced object 0xffff89862ca702e8 (size 32):
+  comm "modprobe", pid 2088, jiffies 4294680594 (age 375.486s)
+  hex dump (first 32 bytes):
+    6b 6b 6b 6b 6b 6b 6b 6b 6b 6b 6b 6b 6b 6b 6b 6b  kkkkkkkkkkkkkkkk
+    6b 6b 6b 6b 6b 6b 6b 6b 6b 6b 6b 6b 6b 6b 6b a5  kkkkkkkkkkkkkkk.
+  backtrace:
+    [<00000000e0a73ec7>] 0xffffffffc01d2036
+    [<000000000c5d2a46>] do_one_initcall+0x41/0x1df
+    [<0000000046db7e0a>] do_init_module+0x55/0x200
+    [<00000000542b9814>] load_module+0x203c/0x2480
+    [<00000000c2850256>] __do_sys_finit_module+0xba/0xe0
+    [<000000006564e7ef>] do_syscall_64+0x43/0x110
+    [<000000007c873fa6>] entry_SYSCALL_64_after_hwframe+0x44/0xa9
+...
 ```
 
 用 `rmmod kmemleak_test` 移除模块时也会触发 kmemleak 的结果输出。

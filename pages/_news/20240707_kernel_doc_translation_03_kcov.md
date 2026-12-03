@@ -48,13 +48,87 @@ mount -t debugfs none /sys/kernel/debug
 下面的程序演示了如何使用 KCOV 在一个测试程序中收集单个系统调用的覆盖率：
 
 ```
-#include <stdio.h>#include <stddef.h>#include <stdint.h>#include <stdlib.h>#include <sys/types.h>#include <sys/stat.h>#include <sys/ioctl.h>#include <sys/mman.h>#include <unistd.h>#include <fcntl.h>#include <linux/types.h>#define KCOV_INIT_TRACE         _IOR('c', 1, unsigned long)#define KCOV_ENABLE         _IO('c', 100)#define KCOV_DISABLE            _IO('c', 101)#define COVER_SIZE          (64<<10)#define KCOV_TRACE_PC  0#define KCOV_TRACE_CMP 1int main(int argc, char **argv){    int fd;    unsigned long *cover, n, i;    /* 单个文件描述符允许    * 在单线程上收集覆盖率。    */    fd = open("/sys/kernel/debug/kcov", O_RDWR);    if (fd == -1)        perror("open"), exit(1);    /* 设置跟踪模式和跟踪大小。 */    if (ioctl(fd, KCOV_INIT_TRACE, COVER_SIZE))        perror("ioctl"), exit(1);    /* 映射内核空间和用户空间共享的缓冲区。 */    cover = (unsigned long*)mmap(NULL, COVER_SIZE * sizeof(unsigned long),                    PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);    if ((void*)cover == MAP_FAILED)        perror("mmap"), exit(1);    /* 在当前线程中启用覆盖率收集。 */    if (ioctl(fd, KCOV_ENABLE, KCOV_TRACE_PC))        perror("ioctl"), exit(1);    /* 在调用 ioctl() 之后重置覆盖率。 */    __atomic_store_n(&cover[0], 0, __ATOMIC_RELAXED);    /* 调用目标系统调用。 */    read(-1, NULL, 0);    /* 读取收集到的 PC 的数目。 */    n = __atomic_load_n(&cover[0], __ATOMIC_RELAXED);    for (i = 0; i < n; i++)        printf("0x%lx\n", cover[i + 1]);    /* 在当前线程上禁用覆盖率收集。在这之后    * 可以在其他线程上收集覆盖率    */    if (ioctl(fd, KCOV_DISABLE, 0))        perror("ioctl"), exit(1);    /* 释放资源 */    if (munmap(cover, COVER_SIZE * sizeof(unsigned long)))        perror("munmap"), exit(1);    if (close(fd))        perror("close"), exit(1);    return 0;}
+#include <stdio.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <sys/ioctl.h>
+#include <sys/mman.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <linux/types.h>
+
+#define KCOV_INIT_TRACE         _IOR('c', 1, unsigned long)
+#define KCOV_ENABLE         _IO('c', 100)
+#define KCOV_DISABLE            _IO('c', 101)
+#define COVER_SIZE          (64<<10)
+
+#define KCOV_TRACE_PC  0
+#define KCOV_TRACE_CMP 1
+
+int main(int argc, char **argv)
+{
+    int fd;
+    unsigned long *cover, n, i;
+
+    /* 单个文件描述符允许
+    * 在单线程上收集覆盖率。
+    */
+    fd = open("/sys/kernel/debug/kcov", O_RDWR);
+    if (fd == -1)
+        perror("open"), exit(1);
+    /* 设置跟踪模式和跟踪大小。 */
+    if (ioctl(fd, KCOV_INIT_TRACE, COVER_SIZE))
+        perror("ioctl"), exit(1);
+    /* 映射内核空间和用户空间共享的缓冲区。 */
+    cover = (unsigned long*)mmap(NULL, COVER_SIZE * sizeof(unsigned long),
+                    PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+    if ((void*)cover == MAP_FAILED)
+        perror("mmap"), exit(1);
+    /* 在当前线程中启用覆盖率收集。 */
+    if (ioctl(fd, KCOV_ENABLE, KCOV_TRACE_PC))
+        perror("ioctl"), exit(1);
+    /* 在调用 ioctl() 之后重置覆盖率。 */
+    __atomic_store_n(&cover[0], 0, __ATOMIC_RELAXED);
+    /* 调用目标系统调用。 */
+    read(-1, NULL, 0);
+    /* 读取收集到的 PC 的数目。 */
+    n = __atomic_load_n(&cover[0], __ATOMIC_RELAXED);
+    for (i = 0; i < n; i++)
+        printf("0x%lx\n", cover[i + 1]);
+    /* 在当前线程上禁用覆盖率收集。在这之后
+    * 可以在其他线程上收集覆盖率
+    */
+    if (ioctl(fd, KCOV_DISABLE, 0))
+        perror("ioctl"), exit(1);
+    /* 释放资源 */
+    if (munmap(cover, COVER_SIZE * sizeof(unsigned long)))
+        perror("munmap"), exit(1);
+    if (close(fd))
+        perror("close"), exit(1);
+    return 0;
+}
 ```
 
 在使用 `addr2line` 传输后，程序输出应该如下所示:
 
 ```
-SyS_readfs/read_write.c:562__fdget_posfs/file.c:774__fget_lightfs/file.c:746__fget_lightfs/file.c:750__fget_lightfs/file.c:760__fdget_posfs/file.c:784SyS_readfs/read_write.c:562
+SyS_read
+fs/read_write.c:562
+__fdget_pos
+fs/file.c:774
+__fget_light
+fs/file.c:746
+__fget_light
+fs/file.c:750
+__fget_light
+fs/file.c:760
+__fdget_pos
+fs/file.c:784
+SyS_read
+fs/read_write.c:562
 ```
 
 如果一个程序需要从多个线程收集覆盖率（独立地）。那么每个线程都需要单独打开 `/sys/kernel/debug/kcov`。
@@ -66,7 +140,75 @@ SyS_readfs/read_write.c:562__fdget_posfs/file.c:774__fget_lightfs/file.c:746__fg
 操作数比较收集和覆盖率收集类似：
 
 ```
-/* 包含和上文一样的头文件和宏定义。 *//* 每次记录的 64 位字的数量。 */#define KCOV_WORDS_PER_CMP 4/* * 收集的比较种类的格式。 * * 0 比特表示是否是一个编译时常量。 * 1 & 2 比特包含参数大小的 log2 值，最大 8 字节。 */#define KCOV_CMP_CONST          (1 << 0)#define KCOV_CMP_SIZE(n)        ((n) << 1)#define KCOV_CMP_MASK           KCOV_CMP_SIZE(3)int main(int argc, char **argv){    int fd;    uint64_t *cover, type, arg1, arg2, is_const, size;    unsigned long n, i;    fd = open("/sys/kernel/debug/kcov", O_RDWR);    if (fd == -1)        perror("open"), exit(1);    if (ioctl(fd, KCOV_INIT_TRACE, COVER_SIZE))        perror("ioctl"), exit(1);    /*    * 注意缓冲区指针的类型是 uint64_t*，因为所有的    * 比较操作数都被提升为 uint64_t 类型。    */    cover = (uint64_t *)mmap(NULL, COVER_SIZE * sizeof(unsigned long),                    PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);    if ((void*)cover == MAP_FAILED)        perror("mmap"), exit(1);    /* 注意这里是 KCOV_TRACE_CMP 而不是 KCOV_TRACE_PC。 */    if (ioctl(fd, KCOV_ENABLE, KCOV_TRACE_CMP))        perror("ioctl"), exit(1);    __atomic_store_n(&cover[0], 0, __ATOMIC_RELAXED);    read(-1, NULL, 0);    /* 读取收集到的比较操作数的数量。 */    n = __atomic_load_n(&cover[0], __ATOMIC_RELAXED);    for (i = 0; i < n; i++) {        uint64_t ip;        type = cover[i * KCOV_WORDS_PER_CMP + 1];        /* arg1 和 arg2 - 比较的两个操作数。 */        arg1 = cover[i * KCOV_WORDS_PER_CMP + 2];        arg2 = cover[i * KCOV_WORDS_PER_CMP + 3];        /* ip - 调用者的地址。 */        ip = cover[i * KCOV_WORDS_PER_CMP + 4];        /* 操作数的大小。 */        size = 1 << ((type & KCOV_CMP_MASK) >> 1);        /* is_const - 当操作数是一个编译时常量时为真。*/        is_const = type & KCOV_CMP_CONST;        printf("ip: 0x%lx type: 0x%lx, arg1: 0x%lx, arg2: 0x%lx, "            "size: %lu, %s\n",            ip, type, arg1, arg2, size,        is_const ? "const" : "non-const");    }    if (ioctl(fd, KCOV_DISABLE, 0))        perror("ioctl"), exit(1);    /* 释放资源。 */    if (munmap(cover, COVER_SIZE * sizeof(unsigned long)))        perror("munmap"), exit(1);    if (close(fd))        perror("close"), exit(1);    return 0;}
+/* 包含和上文一样的头文件和宏定义。 */
+
+/* 每次记录的 64 位字的数量。 */
+#define KCOV_WORDS_PER_CMP 4
+
+/*
+ * 收集的比较种类的格式。
+ *
+ * 0 比特表示是否是一个编译时常量。
+ * 1 & 2 比特包含参数大小的 log2 值，最大 8 字节。
+ */
+
+#define KCOV_CMP_CONST          (1 << 0)
+#define KCOV_CMP_SIZE(n)        ((n) << 1)
+#define KCOV_CMP_MASK           KCOV_CMP_SIZE(3)
+
+int main(int argc, char **argv)
+{
+    int fd;
+    uint64_t *cover, type, arg1, arg2, is_const, size;
+    unsigned long n, i;
+
+    fd = open("/sys/kernel/debug/kcov", O_RDWR);
+    if (fd == -1)
+        perror("open"), exit(1);
+    if (ioctl(fd, KCOV_INIT_TRACE, COVER_SIZE))
+        perror("ioctl"), exit(1);
+    /*
+    * 注意缓冲区指针的类型是 uint64_t*，因为所有的
+    * 比较操作数都被提升为 uint64_t 类型。
+    */
+    cover = (uint64_t *)mmap(NULL, COVER_SIZE * sizeof(unsigned long),
+                    PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+    if ((void*)cover == MAP_FAILED)
+        perror("mmap"), exit(1);
+    /* 注意这里是 KCOV_TRACE_CMP 而不是 KCOV_TRACE_PC。 */
+    if (ioctl(fd, KCOV_ENABLE, KCOV_TRACE_CMP))
+        perror("ioctl"), exit(1);
+    __atomic_store_n(&cover[0], 0, __ATOMIC_RELAXED);
+    read(-1, NULL, 0);
+    /* 读取收集到的比较操作数的数量。 */
+    n = __atomic_load_n(&cover[0], __ATOMIC_RELAXED);
+    for (i = 0; i < n; i++) {
+        uint64_t ip;
+
+        type = cover[i * KCOV_WORDS_PER_CMP + 1];
+        /* arg1 和 arg2 - 比较的两个操作数。 */
+        arg1 = cover[i * KCOV_WORDS_PER_CMP + 2];
+        arg2 = cover[i * KCOV_WORDS_PER_CMP + 3];
+        /* ip - 调用者的地址。 */
+        ip = cover[i * KCOV_WORDS_PER_CMP + 4];
+        /* 操作数的大小。 */
+        size = 1 << ((type & KCOV_CMP_MASK) >> 1);
+        /* is_const - 当操作数是一个编译时常量时为真。*/
+        is_const = type & KCOV_CMP_CONST;
+        printf("ip: 0x%lx type: 0x%lx, arg1: 0x%lx, arg2: 0x%lx, "
+            "size: %lu, %s\n",
+            ip, type, arg1, arg2, size,
+        is_const ? "const" : "non-const");
+    }
+    if (ioctl(fd, KCOV_DISABLE, 0))
+        perror("ioctl"), exit(1);
+    /* 释放资源。 */
+    if (munmap(cover, COVER_SIZE * sizeof(unsigned long)))
+        perror("munmap"), exit(1);
+    if (close(fd))
+        perror("close"), exit(1);
+    return 0;
+}
 ```
 
 注意 KCOV 的模式（代码覆盖率收集或操作数比较收集）是互斥的。
@@ -103,7 +245,89 @@ KCOV 对全局句柄和通用句柄均遵循一个预定义的格式。每一个
 下面的程序演示了如何使用 KCOV 从一个由进程产生的本地任务和处理 USB 总线的全局任务 #1 收集覆盖率：
 
 ```
-/* 包含和上文一样的头文件和宏定义。 */struct kcov_remote_arg {    __u32       trace_mode;    __u32       area_size;    __u32       num_handles;    __aligned_u64   common_handle;    __aligned_u64   handles[0];};#define KCOV_INIT_TRACE         _IOR('c', 1, unsigned long)#define KCOV_DISABLE            _IO('c', 101)#define KCOV_REMOTE_ENABLE      _IOW('c', 102, struct kcov_remote_arg)#define COVER_SIZE  (64 << 10)#define KCOV_TRACE_PC   0#define KCOV_SUBSYSTEM_COMMON   (0x00ull << 56)#define KCOV_SUBSYSTEM_USB  (0x01ull << 56)#define KCOV_SUBSYSTEM_MASK (0xffull << 56)#define KCOV_INSTANCE_MASK  (0xffffffffull)static inline __u64 kcov_remote_handle(__u64 subsys, __u64 inst){    if (subsys & ~KCOV_SUBSYSTEM_MASK || inst & ~KCOV_INSTANCE_MASK)        return 0;    return subsys | inst;    }    #define KCOV_COMMON_ID  0x42    #define KCOV_USB_BUS_NUM    1    int main(int argc, char **argv)    {    int fd;    unsigned long *cover, n, i;    struct kcov_remote_arg *arg;    fd = open("/sys/kernel/debug/kcov", O_RDWR);    if (fd == -1)        perror("open"), exit(1);    if (ioctl(fd, KCOV_INIT_TRACE, COVER_SIZE))        perror("ioctl"), exit(1);    cover = (unsigned long*)mmap(NULL, COVER_SIZE * sizeof(unsigned long),                    PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);    if ((void*)cover == MAP_FAILED)        perror("mmap"), exit(1);    /* 通过通用句柄和 USB 总线 #1 启用代码覆盖率收集。 */    arg = calloc(1, sizeof(*arg) + sizeof(uint64_t));    if (!arg)        perror("calloc"), exit(1);    arg->trace_mode = KCOV_TRACE_PC;    arg->area_size = COVER_SIZE;    arg->num_handles = 1;    arg->common_handle = kcov_remote_handle(KCOV_SUBSYSTEM_COMMON,                            KCOV_COMMON_ID);    arg->handles[0] = kcov_remote_handle(KCOV_SUBSYSTEM_USB,                        KCOV_USB_BUS_NUM);    if (ioctl(fd, KCOV_REMOTE_ENABLE, arg))        perror("ioctl"), free(arg), exit(1);    free(arg);    /*    * 在这里用户需要触发执行一个内核代码段    * 该代码段要么使用通用句柄标识    * 要么触发了一些 USB 总线 #1 上的一些活动。    */    sleep(2);    n = __atomic_load_n(&cover[0], __ATOMIC_RELAXED);    for (i = 0; i < n; i++)        printf("0x%lx\n", cover[i + 1]);    if (ioctl(fd, KCOV_DISABLE, 0))        perror("ioctl"), exit(1);    if (munmap(cover, COVER_SIZE * sizeof(unsigned long)))        perror("munmap"), exit(1);    if (close(fd))        perror("close"), exit(1);    return 0;}
+/* 包含和上文一样的头文件和宏定义。 */
+
+struct kcov_remote_arg {
+    __u32       trace_mode;
+    __u32       area_size;
+    __u32       num_handles;
+    __aligned_u64   common_handle;
+    __aligned_u64   handles[0];
+};
+
+#define KCOV_INIT_TRACE         _IOR('c', 1, unsigned long)
+#define KCOV_DISABLE            _IO('c', 101)
+#define KCOV_REMOTE_ENABLE      _IOW('c', 102, struct kcov_remote_arg)
+
+#define COVER_SIZE  (64 << 10)
+
+#define KCOV_TRACE_PC   0
+
+#define KCOV_SUBSYSTEM_COMMON   (0x00ull << 56)
+#define KCOV_SUBSYSTEM_USB  (0x01ull << 56)
+
+#define KCOV_SUBSYSTEM_MASK (0xffull << 56)
+#define KCOV_INSTANCE_MASK  (0xffffffffull)
+
+static inline __u64 kcov_remote_handle(__u64 subsys, __u64 inst)
+{
+    if (subsys & ~KCOV_SUBSYSTEM_MASK || inst & ~KCOV_INSTANCE_MASK)
+        return 0;
+    return subsys | inst;
+    }
+
+    #define KCOV_COMMON_ID  0x42
+    #define KCOV_USB_BUS_NUM    1
+
+    int main(int argc, char **argv)
+    {
+    int fd;
+    unsigned long *cover, n, i;
+    struct kcov_remote_arg *arg;
+
+    fd = open("/sys/kernel/debug/kcov", O_RDWR);
+    if (fd == -1)
+        perror("open"), exit(1);
+    if (ioctl(fd, KCOV_INIT_TRACE, COVER_SIZE))
+        perror("ioctl"), exit(1);
+    cover = (unsigned long*)mmap(NULL, COVER_SIZE * sizeof(unsigned long),
+                    PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+    if ((void*)cover == MAP_FAILED)
+        perror("mmap"), exit(1);
+
+    /* 通过通用句柄和 USB 总线 #1 启用代码覆盖率收集。 */
+    arg = calloc(1, sizeof(*arg) + sizeof(uint64_t));
+    if (!arg)
+        perror("calloc"), exit(1);
+    arg->trace_mode = KCOV_TRACE_PC;
+    arg->area_size = COVER_SIZE;
+    arg->num_handles = 1;
+    arg->common_handle = kcov_remote_handle(KCOV_SUBSYSTEM_COMMON,
+                            KCOV_COMMON_ID);
+    arg->handles[0] = kcov_remote_handle(KCOV_SUBSYSTEM_USB,
+                        KCOV_USB_BUS_NUM);
+    if (ioctl(fd, KCOV_REMOTE_ENABLE, arg))
+        perror("ioctl"), free(arg), exit(1);
+    free(arg);
+
+    /*
+    * 在这里用户需要触发执行一个内核代码段
+    * 该代码段要么使用通用句柄标识
+    * 要么触发了一些 USB 总线 #1 上的一些活动。
+    */
+    sleep(2);
+
+    n = __atomic_load_n(&cover[0], __ATOMIC_RELAXED);
+    for (i = 0; i < n; i++)
+        printf("0x%lx\n", cover[i + 1]);
+    if (ioctl(fd, KCOV_DISABLE, 0))
+        perror("ioctl"), exit(1);
+    if (munmap(cover, COVER_SIZE * sizeof(unsigned long)))
+        perror("munmap"), exit(1);
+    if (close(fd))
+        perror("close"), exit(1);
+    return 0;
+}
 ```
 
 译自：[https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/dev-tools/kcov.rst](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/dev-tools/kcov.rst)

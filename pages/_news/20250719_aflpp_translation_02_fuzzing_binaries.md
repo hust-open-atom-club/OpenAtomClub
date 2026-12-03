@@ -32,7 +32,8 @@ QEMU 模式是 AFL++ 工具针对目标程序的“原生”解决方案。该�
 对于 Linux 程序及其库文件，该模式通过 QEMU 的"用户空间模拟"（user space emulation）功能实现——这是一种较少被提及但功能强大的模拟方式。虽然 QEMU 是独立于 AFL++ 的项目，但您可以通过以下命令快速构建此功能：
 
 ```
-cd qemu_mode./build_qemu_support.sh
+cd qemu_mode
+./build_qemu_support.sh
 ```
 
 推荐的 QEMU 模式配置方案如下：
@@ -76,7 +77,8 @@ Wine 模式允许通过 QEMU 插桩技术运行 Win32 PE 格式的可执行文�
 构建 FRIDA 模式命令如下：
 
 ```
-cd frida_modegmake
+cd frida_mode
+gmake
 ```
 
 更多说明和注意事项请参考：[frida_mode/README.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/frida_mode/README.md).
@@ -104,7 +106,8 @@ Unicorn 是 QEMU 的一个分支，因此其插桩机制与 QEMU 非常相似。
 构建 Unicorn 模式的命令如下：
 
 ```
-cd unicorn_mode./build_unicorn_support.sh
+cd unicorn_mode
+./build_unicorn_support.sh
 ```
 
 更多信息请参考：[unicorn_mode/README.md](https://github.com/AFLplusplus/AFLplusplus/blob/stable/unicorn_mode/README.md).

@@ -99,17 +99,15 @@ pwn.hust.college食用指南🍉
 
 如果没有生成过公私钥，我们可以通过命令生成公私钥对儿。
 
-```bash
-ssh-keygen -f key -N ''
-```
+| Bash ssh-keygen -f key -N '' |
+| --- |
 
 ![](/assets/images/20230811_pwn_hust_college_user_guide/img-20.webp)
 
 通过本地对应的私钥，即可进行连接。
 
-```bash
-ssh -i ~/.ssh/key -p 22222 hacker@pwn.hust.college
-```
+| Bash ssh -i ~/.ssh/key -p 22222 hacker@pwn.hust.college |
+| --- |
 
 ![](/assets/images/20230811_pwn_hust_college_user_guide/img-21.webp)
 

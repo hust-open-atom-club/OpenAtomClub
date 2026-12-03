@@ -26,7 +26,15 @@ make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- vexpress_defconfig
 接着优先启用以下配置：
 
 ```
-CONFIG_KCOV=yCONFIG_DEBUG_INFO=yCONFIG_DEVTMPFS_MOUNT=yCONFIG_NAMESPACES=yCONFIG_USER_NS=yCONFIG_UTS_NS=yCONFIG_IPC_NS=yCONFIG_PID_NS=yCONFIG_NET_NS=y
+CONFIG_KCOV=y
+CONFIG_DEBUG_INFO=y
+CONFIG_DEVTMPFS_MOUNT=y
+CONFIG_NAMESPACES=y
+CONFIG_USER_NS=y
+CONFIG_UTS_NS=y
+CONFIG_IPC_NS=y
+CONFIG_PID_NS=y
+CONFIG_NET_NS=y
 ```
 
 也可以查看一些通用的内核配置[建议](https://github.com/google/syzkaller/blob/master/docs/linux/kernel_configs.md)。
@@ -42,19 +50,27 @@ make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi-
 我们使用 buildroot 来创建磁盘映像。你可以点击[此处](https://buildroot.uclibc.org/download.html)来获取 buildroot。以下指令已在 buildroot `c665c7c9cd6646b135cdd9aa7036809f7771ab80` 上进行测试。首先运行：
 
 ```
-make qemu_arm_vexpress_defconfigmake menuconfig
+make qemu_arm_vexpress_defconfig
+make menuconfig
 ```
 
 选择如下选项：
 
 ```
-    Target packages     Networking applications         [*] dhcpcd         [*] iproute2         [*] openssh    Filesystem images         exact size - 1g
+    Target packages
+     Networking applications
+         [*] dhcpcd
+         [*] iproute2
+         [*] openssh
+    Filesystem images
+         exact size - 1g
 ```
 
 取消选择如下选项：
 
 ```
-    Kernel     Linux Kernel
+    Kernel
+     Linux Kernel
 ```
 
 运行命令 `make`。
@@ -68,7 +84,9 @@ debugfs /sys/kernel/debug debugfs defaults 0 0
 将 `output/target/etc/ssh/sshd_config` 替换为如下内容:
 
 ```
-PermitRootLogin yesPasswordAuthentication yesPermitEmptyPasswords yes
+PermitRootLogin yes
+PasswordAuthentication yes
+PermitEmptyPasswords yes
 ```
 
 再次运行命令 `make` 。
@@ -100,7 +118,28 @@ make TARGETOS=linux TARGETARCH=arm
 按照如下示例创建管理器配置文件 `arm.cfg`（根据需要更改路径）：
 
 ```
-{ "name": "arm", "target": "linux/arm", "http": ":12345", "workdir": "/workdir", "kernel_obj": "/linux", "syzkaller": "/gopath/src/github.com/google/syzkaller", "image": "/buildroot/output/images/rootfs.ext2", "sandbox": "none", "reproduce": false, "procs": 4, "type": "qemu", "vm": {  "count": 10,  "qemu_args": "-machine vexpress-a15 -dtb /linux/arch/arm/boot/dts/vexpress-v2p-ca15-tc1.dtb",  "cmdline": "console=ttyAMA0 root=/dev/mmcblk0",  "kernel": "/linux/arch/arm/boot/zImage",  "image_device": "sd",  "mem": 512,  "cpu": 2 }}
+{
+ "name": "arm",
+ "target": "linux/arm",
+ "http": ":12345",
+ "workdir": "/workdir",
+ "kernel_obj": "/linux",
+ "syzkaller": "/gopath/src/github.com/google/syzkaller",
+ "image": "/buildroot/output/images/rootfs.ext2",
+ "sandbox": "none",
+ "reproduce": false,
+ "procs": 4,
+ "type": "qemu",
+ "vm": {
+  "count": 10,
+  "qemu_args": "-machine vexpress-a15 -dtb /linux/arch/arm/boot/dts/vexpress-v2p-ca15-tc1.dtb",
+  "cmdline": "console=ttyAMA0 root=/dev/mmcblk0",
+  "kernel": "/linux/arch/arm/boot/zImage",
+  "image_device": "sd",
+  "mem": 512,
+  "cpu": 2
+ }
+}
 ```
 
 最后，运行命令 `bin/syz-manager -config arm.cfg`。

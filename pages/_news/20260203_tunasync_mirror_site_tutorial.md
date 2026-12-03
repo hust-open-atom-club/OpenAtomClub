@@ -26,7 +26,10 @@ header:
 执行以下命令下载并安装必要软件：
 
 ```
-yum install rsync wget# 请前往 GitHub 查看最新版本并替换链接进行下载wget https://github.com/tuna/tunasync/releases/download/v0.9.3/tunasync-v0.9.3-linux-amd64-bin.tar.gz tar -xvzf tunasync-v0.9.3-linux-amd64-bin.tar.gz
+yum install rsync wget
+# 请前往 GitHub 查看最新版本并替换链接进行下载
+wget https://github.com/tuna/tunasync/releases/download/v0.9.3/tunasync-v0.9.3-linux-amd64-bin.tar.gz
+tar -xvzf tunasync-v0.9.3-linux-amd64-bin.tar.gz
 ```
 
 **2\. 配置文件设置**
@@ -34,12 +37,61 @@ yum install rsync wget# 请前往 GitHub 查看最新版本并替换链接进行
 创建以下两个配置文件，并根据实际情况修改参数。
 
 ```
-# manager.tomldebug = false[server]addr = "0.0.0.0"port = 12345 # Tunasync 服务端口ssl_cert = ""ssl_key = ""[files]db_type = "bolt"db_file = "/db/manager.db"ca_cert = ""
+# manager.toml
+debug = false
+
+[server]
+addr = "0.0.0.0"
+port = 12345 # Tunasync 服务端口
+ssl_cert = ""
+ssl_key = ""
+
+[files]
+db_type = "bolt"
+db_file = "/db/manager.db"
+ca_cert = ""
 ```
 
 {% raw %}
 ```
-# worker.toml[global]name = "cse_mirror"log_dir = "/log/{{.Name}}"mirror_dir = "/data"concurrent = 10retry = 1interval = 120exec_on_failure = [ "/worker-scripts/report-error.sh" ][manager]api_base = "http://manager:12345" # 管理器 API 地址，如修改端口请同步更新token = ""ca_cert = ""[cgroup]enable = false[server]hostname = "worker"listen_addr = "0.0.0.0"listen_port = 6000 # Worker 服务端口ssl_cert = ""ssl_key = ""[[mirrors]]name = "ohmyzsh.git" # 镜像名称provider = "command" # 同步方式：rsync（rsync 同步）或 command（自定义脚本）command = "/tunasync-scripts/git.sh" # 自定义脚本路径upstream = "https://gitee.com/mirrors/oh-my-zsh.git" # 镜像源地址size_pattern = "Total size is ([0-9\\.]+[KMGTP]?)" # 提取镜像大小的正则表达式exec_on_success = [ "/worker-scripts/post-ohmyzsh.sh" ] # 同步成功后执行的脚本[[mirrors]]name = "elvish"provider = "rsync"upstream = "rsync://rsync.elv.sh/elvish/" # rsync 镜像源地址use_ipv6 = false
+# worker.toml
+[global]
+name = "cse_mirror"
+log_dir = "/log/{{.Name}}"
+mirror_dir = "/data"
+concurrent = 10
+retry = 1
+interval = 120
+exec_on_failure = [ "/worker-scripts/report-error.sh" ]
+
+[manager]
+api_base = "http://manager:12345" # 管理器 API 地址，如修改端口请同步更新
+token = ""
+ca_cert = ""
+
+[cgroup]
+enable = false
+
+[server]
+hostname = "worker"
+listen_addr = "0.0.0.0"
+listen_port = 6000 # Worker 服务端口
+ssl_cert = ""
+ssl_key = ""
+
+[[mirrors]]
+name = "ohmyzsh.git" # 镜像名称
+provider = "command" # 同步方式：rsync（rsync 同步）或 command（自定义脚本）
+command = "/tunasync-scripts/git.sh" # 自定义脚本路径
+upstream = "https://gitee.com/mirrors/oh-my-zsh.git" # 镜像源地址
+size_pattern = "Total size is ([0-9\\.]+[KMGTP]?)" # 提取镜像大小的正则表达式
+exec_on_success = [ "/worker-scripts/post-ohmyzsh.sh" ] # 同步成功后执行的脚本
+
+[[mirrors]]
+name = "elvish"
+provider = "rsync"
+upstream = "rsync://rsync.elv.sh/elvish/" # rsync 镜像源地址
+use_ipv6 = false
 ```
 {% endraw %}
 

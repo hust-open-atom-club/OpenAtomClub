@@ -12,13 +12,21 @@ header:
 自从成为 Linux 内核 Reviewer 后，我发现经常有需求去提交内核补丁集，然而，补丁集可能存在问题需要修复，但并不是最后一个commit，即不符合 git commit --amend 的条件。我们以如下 commit 列表为例进行说明，如果commit 5e43fda6c7e3 的代码提交信息有问题需要修改，则需要使用交互式变基([interactive rebase](https://juejin.cn/post/7038093620628422669))来完成。
 
 ```
-# 查看提交历史，找到要修改的提交之前的那个提交$ git log --onelinece5603d746e1 (HEAD -> update_process) docs/zh_CN: update the translation of process/5.Posting.rst5e43fda6c7e3 docs/zh_CN: update the translation of process/2.Process.rst6cc2550da7eb docs/zh_CN: update the translation of process/7.AdvancedTopics.rst1c3590dfdbf0 docs/zh_CN: update the translation of process/6.Followthrough.rsta9a9c7f57db1 docs/zh_CN: update the translation of process/1.Intro.rst
+# 查看提交历史，找到要修改的提交之前的那个提交
+$ git log --oneline
+ce5603d746e1 (HEAD -> update_process) docs/zh_CN: update the translation of process/5.Posting.rst
+5e43fda6c7e3 docs/zh_CN: update the translation of process/2.Process.rst
+6cc2550da7eb docs/zh_CN: update the translation of process/7.AdvancedTopics.rst
+1c3590dfdbf0 docs/zh_CN: update the translation of process/6.Followthrough.rst
+a9a9c7f57db1 docs/zh_CN: update the translation of process/1.Intro.rst
 ```
 
 ## 1\. 启动交互式变基
 
 ```
-# 启动交互式变基，即 git rebase -i COMMIT_HASH^# 替换 COMMIT_HASH 为要修改的提交之前的提交哈希git rebase -i 5e43fda6c7e3^
+# 启动交互式变基，即 git rebase -i COMMIT_HASH^
+# 替换 COMMIT_HASH 为要修改的提交之前的提交哈希
+git rebase -i 5e43fda6c7e3^
 ```
 
 ![](/assets/images/20250702_git_rebase_tutorial/img-01.webp)
@@ -32,7 +40,8 @@ header:
 3. 保存文件并关闭编辑器； 示例：
 
 ```
-reword ce5603d746e1 docs/zh_CN: update the translation of process/5.Posting.rstpick 5e43fda6c7e3 docs/zh_CN: update the translation of process/5.Posting.rstv
+reword ce5603d746e1 docs/zh_CN: update the translation of process/5.Posting.rst
+pick 5e43fda6c7e3 docs/zh_CN: update the translation of process/5.Posting.rstv
 ```
 
 ## 3\. 修改提交信息
@@ -47,7 +56,8 @@ Git 自动会打开新的编辑器修改代码提交信息：
 - 如果遇到冲突：
 
 ```
-# 解决冲突后git rebase --continue
+# 解决冲突后
+git rebase --continue
 ```
 
 - 若想放弃操作：

@@ -96,7 +96,11 @@ D:\version-Daily_Version-mini_system_tdd_test-20260828_020425-mini_system_tdd_te
 依次进入以下目录：
 
 ```
-out└─ arm64_virt   └─ packages      └─ phone         └─ images
+out
+└─ arm64_virt
+   └─ packages
+      └─ phone
+         └─ images
 ```
 
 ![](/assets/images/20260905_openharmony_master_qemu_tutorial/img-04.webp)
@@ -121,7 +125,11 @@ out└─ arm64_virt   └─ packages      └─ phone         └─ images
 建议保留原始产物目录不变，并将整套 QEMU 文件复制到单独的运行目录。例如：
 
 ```
-$src = 'D:\version-Daily_Version-mini_system_tdd_test-20260828_020425-mini_system_tdd_test\out\arm64_virt\packages\phone\images'$dst = 'D:\OHOS_VM\images'New-Item -ItemType Directory -Force -Path $dst | Out-NullCopy-Item -Path (Join-Path $src '*') -Destination $dst -Recurse -ForceGet-ChildItem -LiteralPath $dst -File | Select-Object Name, Length
+$src = 'D:\version-Daily_Version-mini_system_tdd_test-20260828_020425-mini_system_tdd_test\out\arm64_virt\packages\phone\images'
+$dst = 'D:\OHOS_VM\images'
+New-Item -ItemType Directory -Force -Path $dst | Out-Null
+Copy-Item -Path (Join-Path $src '*') -Destination $dst -Recurse -Force
+Get-ChildItem -LiteralPath $dst -File | Select-Object Name, Length
 ```
 
 #### 5\. 做基本完整性检查
@@ -129,7 +137,12 @@ $src = 'D:\version-Daily_Version-mini_system_tdd_test-20260828_020425-mini_syste
 复制完成后，至少确认内核、ramdisk 和各分区镜像均存在，并检查文件是否可用：
 
 ```
-$dst = 'D:\OHOS_VM\images'$required = 'Image', 'ramdisk.img', 'system.img', 'vendor.img', 'userdata.img', 'updater.img', 'sys_prod.img', 'chip_prod.img', 'qemu_profile.json'$required | ForEach-Object {    $file = Join-Path $dst $_    [pscustomobject]@{ Name = $_; Exists = (Test-Path -LiteralPath $file); Bytes = if (Test-Path -LiteralPath $file) { (Get-Item -LiteralPath $file).Length } else { 0 } }}
+$dst = 'D:\OHOS_VM\images'
+$required = 'Image', 'ramdisk.img', 'system.img', 'vendor.img', 'userdata.img', 'updater.img', 'sys_prod.img', 'chip_prod.img', 'qemu_profile.json'
+$required | ForEach-Object {
+    $file = Join-Path $dst $_
+    [pscustomobject]@{ Name = $_; Exists = (Test-Path -LiteralPath $file); Bytes = if (Test-Path -LiteralPath $file) { (Get-Item -LiteralPath $file).Length } else { 0 } }
+}
 ```
 
 ## 第二部分 安装 QEMU 环境
@@ -153,7 +166,8 @@ D:\Program Files\qemu
 检查版本：
 
 ```
-& 'D:\Program Files\qemu\qemu-system-aarch64.exe' --version& 'D:\Program Files\qemu\qemu-img.exe' --version
+& 'D:\Program Files\qemu\qemu-system-aarch64.exe' --version
+& 'D:\Program Files\qemu\qemu-img.exe' --version
 ```
 
 本文实验环境中的实际输出为 QEMU 11.1.0。此版本`qemu_profile.json` 一般要求 QEMU 版本不低于 5.1.0，我们可以选择最新稳定版本。
@@ -183,7 +197,10 @@ python --version
 由于复制后的 `D:\OHOS_VM\images` 是独立的浅目录，随包启动器直接在该目录执行时可能触发源码根目录层级检查，因此可以使用**原始产物目录**中保存的启动器，并显式指定复制后的镜像目录：
 
 ```
-$launcher = 'D:\version-Daily_Version-mini_system_tdd_test-20260828_020425-mini_system_tdd_test\out\arm64_virt\packages\phone\images\qemu_launcher.py'$profile = 'D:\OHOS_VM\images\qemu_profile.json'$images = 'D:\OHOS_VM\images'$qemuDir = 'D:\Program Files\qemu'
+$launcher = 'D:\version-Daily_Version-mini_system_tdd_test-20260828_020425-mini_system_tdd_test\out\arm64_virt\packages\phone\images\qemu_launcher.py'
+$profile = 'D:\OHOS_VM\images\qemu_profile.json'
+$images = 'D:\OHOS_VM\images'
+$qemuDir = 'D:\Program Files\qemu'
 ```
 
 ### 2\. 预览启动命令
@@ -229,7 +246,10 @@ python $launcher --profile $profile --images $images --qemu-dir $qemuDir --disk-
 \> 特别注意：部分 Windows 环境中，启动器创建 qcow2 文件后会设置 Unix 风格的 `600` 权限。此设置可能使 QEMU 进程无法读取 overlay，启动时出现“Image is not in qcow2 format”或“拒绝访问”等误导性提示。此时先不要删除或重建镜像，可对当前实例目录补充当前用户的修改权限：
 
 ```
-$instanceDir = 'C:\Users\HP-Pro\AppData\Local\OpenHarmony\QEMU\State\instances\arm64_linux_full\90d2c95385c3d933\00'$account = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name$grant = ('{0}:(OI)(CI)M' -f $account)icacls.exe $instanceDir /grant $grant /T
+$instanceDir = 'C:\Users\HP-Pro\AppData\Local\OpenHarmony\QEMU\State\instances\arm64_linux_full\90d2c95385c3d933\00'
+$account = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
+$grant = ('{0}:(OI)(CI)M' -f $account)
+icacls.exe $instanceDir /grant $grant /T
 ```
 
 启动后可能会看到内核持续刷出类似的日志：
@@ -263,7 +283,8 @@ AArch64 实例 `00` 的 VNC TCP 端口为 `6021`，HDC 端口为 `5655`。VNC �
 如果主机已经安装 HDC，可以连接到实例：
 
 ```
-hdc tconn 127.0.0.1:5655hdc -t 127.0.0.1:5655 shell
+hdc tconn 127.0.0.1:5655
+hdc -t 127.0.0.1:5655 shell
 ```
 
 ![](/assets/images/20260905_openharmony_master_qemu_tutorial/img-12.webp)

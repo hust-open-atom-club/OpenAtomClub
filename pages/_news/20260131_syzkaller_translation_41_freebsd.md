@@ -44,7 +44,8 @@ $ git clone https://github.com/google/syzkaller
 并通过以下命令构建二进制文件：
 
 ```
-$ cd syzkaller$ gmake
+$ cd syzkaller
+$ gmake
 ```
 
 完成后，`bin/` 目录下应生成 `syz-manager` 可执行文件。
@@ -77,20 +78,33 @@ c++ executor/executor.cc -o syz-executor -O1 -lpthread -DGOOS_freebsd=1 -DGOARCH
 启动虚拟机前，在主机上编译自定义内核并安装至虚拟机。主机端操作：
 
 ```
-# mdconfig -a -f $IMAGEFILE# mount /dev/md0p4 /mnt
+# mdconfig -a -f $IMAGEFILE
+# mount /dev/md0p4 /mnt
 ```
 
 该操作将为虚拟机文件创建内存设备，并允许主机在虚拟机上安装自定义内核源码。  
 获取当前开发源码副本：
 
 ```
-# pkg install git# git clone --depth=1 --branch=main https://github.com/freebsd/freebsd-src /usr/src
+# pkg install git
+# git clone --depth=1 --branch=main https://github.com/freebsd/freebsd-src /usr/src
 ```
 
 创建 syzkaller 专用内核配置文件并构建新内核：
 
 ```
-# cd /usr/src/sys/amd64/conf# cat <<__EOF__ > SYZKALLERinclude "./GENERIC"ident SYZKALLERoptions  COVERAGEoptions  KCOV__EOF__# cd /usr/src# make -j $(sysctl -n hw.ncpu) KERNCONF=SYZKALLER buildkernel# make KERNCONF=SYZKALLER installkernel DESTDIR=/mnt
+# cd /usr/src/sys/amd64/conf
+# cat <<__EOF__ > SYZKALLER
+include "./GENERIC"
+
+ident SYZKALLER
+
+options  COVERAGE
+options  KCOV
+__EOF__
+# cd /usr/src
+# make -j $(sysctl -n hw.ncpu) KERNCONF=SYZKALLER buildkernel
+# make KERNCONF=SYZKALLER installkernel DESTDIR=/mnt
 ```
 
 启动虚拟机前务必执行：
@@ -114,7 +128,10 @@ $ qemu-system-x86_64 -hda $IMAGEFILE -nographic -net user,host=10.0.2.10,hostfwd
 当出现引导加载菜单时，当出现引导加载菜单时，按 Esc 键进入加载程序提示符，依次执行 `set console="comconsole"` 和 `boot` 命令。进入登录提示后，以 root 身份登录并将以下配置参数添加至 `/boot/loader.conf`：
 
 ```
-# cat <<__EOF__ >>/boot/loader.confautoboot_delay="-1"console="comconsole"__EOF__
+# cat <<__EOF__ >>/boot/loader.conf
+autoboot_delay="-1"
+console="comconsole"
+__EOF__
 ```
 
 虚拟机启动后，/etc/rc.d/growfs 应已自动扩展文件系统。否则请运行：
@@ -128,7 +145,8 @@ $ qemu-system-x86_64 -hda $IMAGEFILE -nographic -net user,host=10.0.2.10,hostfwd
 为允许远程访问虚拟机，需配置 DHCP 并启用 `sshd`：
 
 ```
-# sysrc sshd_enable=YES# sysrc ifconfig_DEFAULT=DHCP
+# sysrc sshd_enable=YES
+# sysrc ifconfig_DEFAULT=DHCP
 ```
 
 若计划以 root 身份运行系统调用执行器，需在 `/etc/ssh/sshd_config` 中添加 `PermitRootLogin without-password` 以允许 root SSH 登录。 否则请使用 `adduser` 创建新用户。为该用户安装 SSH 密钥并验证能否从主机 SSH 连接至虚拟机。注意当前 bhyve 仍需使用 root 用户。
@@ -138,19 +156,30 @@ $ qemu-system-x86_64 -hda $IMAGEFILE -nographic -net user,host=10.0.2.10,hostfwd
 主机端需执行额外步骤以使用 bhyve。首先，确保主机系统版本不低于 r346550。其次，因 bhyve 当前不支持磁盘镜像快照，必须使用 ZFS 提供等效功能。创建 ZFS 数据集并复制虚拟机镜像至其中。该数据集亦可存储 syzkaller 工作目录。例如，在名为 `data` 的存储池挂载于 `/data` 时执行：
 
 ```
-# zfs create data/syzkaller# cp FreeBSD-13.0-CURRENT-amd64.raw /data/syzkaller
+# zfs create data/syzkaller
+# cp FreeBSD-13.0-CURRENT-amd64.raw /data/syzkaller
 ```
 
 第三，为虚拟机实例配置网络和 DHCP：
 
 ```
-# ifconfig bridge createbridge0# ifconfig bridge0 inet 169.254.0.1# echo 'dhcp-range=169.254.0.2,169.254.0.254,255.255.255.0' > /usr/local/etc/dnsmasq.conf# echo 'interface=bridge0' >> /usr/local/etc/dnsmasq.conf# sysrc dnsmasq_enable=YES# service dnsmasq start# echo 'net.link.tap.up_on_open=1' >> /etc/sysctl.conf# sysctl net.link.tap.up_on_open=1
+# ifconfig bridge create
+bridge0
+# ifconfig bridge0 inet 169.254.0.1
+# echo 'dhcp-range=169.254.0.2,169.254.0.254,255.255.255.0' > /usr/local/etc/dnsmasq.conf
+# echo 'interface=bridge0' >> /usr/local/etc/dnsmasq.conf
+# sysrc dnsmasq_enable=YES
+# service dnsmasq start
+# echo 'net.link.tap.up_on_open=1' >> /etc/sysctl.conf
+# sysctl net.link.tap.up_on_open=1
 ```
 
 为实现每次系统启动时自动配置桥接网络，将以下内容添加至 /etc/rc.conf：
 
 ```
-# cloned_interfaces="bridge0 tap0"# ifconfig_bridge0="inet 169.254.0.1 addm tap0 up"# ifconfig_tap0="up"
+# cloned_interfaces="bridge0 tap0"
+# ifconfig_bridge0="inet 169.254.0.1 addm tap0 up"
+# ifconfig_tap0="up"
 ```
 
 最后确保加载 bhyve 内核模块：
@@ -164,25 +193,53 @@ $ qemu-system-x86_64 -hda $IMAGEFILE -nographic -net user,host=10.0.2.10,hostfwd
 若上述步骤均成功，请创建包含以下内容的 `freebsd.cfg` 配置文件（按需修改路径）：
 
 ```
-{ "name": "freebsd","target": "freebsd/amd64","http": ":10000","workdir": "/workdir","syzkaller": "/gopath/src/github.com/google/syzkaller","sshkey": "/freebsd_id_rsa","sandbox": "none","procs": 8,}
+{
+ "name": "freebsd",
+"target": "freebsd/amd64",
+"http": ":10000",
+"workdir": "/workdir",
+"syzkaller": "/gopath/src/github.com/google/syzkaller",
+"sshkey": "/freebsd_id_rsa",
+"sandbox": "none",
+"procs": 8,
+}
 ```
 
 在 QEMU 下运行模糊测试时添加：
 
 ```
- "image": "/FreeBSD-13.0-CURRENT-amd64.qcow2", "type": "qemu", "vm": {  "count": 10,  "cpu": 4,  "mem": 2048 }
+ "image": "/FreeBSD-13.0-CURRENT-amd64.qcow2",
+ "type": "qemu",
+ "vm": {
+  "count": 10,
+  "cpu": 4,
+  "mem": 2048
+ }
 ```
 
 使用 GCE 时改为添加以下内容（按需修改存储桶路径）：
 
 ```
- "image": "/FreeBSD-13.0-CURRENT-amd64.raw", "type": "gce", "vm": {  "count": 10,  "instance_type": "n1-standard-4",  "gcs_path": "syzkaller" }
+ "image": "/FreeBSD-13.0-CURRENT-amd64.raw",
+ "type": "gce",
+ "vm": {
+  "count": 10,
+  "instance_type": "n1-standard-4",
+  "gcs_path": "syzkaller"
+ }
 ```
 
 使用 bhyve 时需指定虚拟机镜像快照名称及网络信息（按需修改数据集名称和路径）：
 
 ```
- "image": "/data/syzkaller/FreeBSD-13.0-CURRENT-amd64.raw", "type": "bhyve", "vm": {  "count": 10,  "bridge": "bridge0",  "hostip": "169.254.0.1",  "dataset": "data/syzkaller" }
+ "image": "/data/syzkaller/FreeBSD-13.0-CURRENT-amd64.raw",
+ "type": "bhyve",
+ "vm": {
+  "count": 10,
+  "bridge": "bridge0",
+  "hostip": "169.254.0.1",
+  "dataset": "data/syzkaller"
+ }
 ```
 
 随后通过以下命令启动 `syz-manager` ：
@@ -194,7 +251,13 @@ $ bin/syz-manager -config freebsd.cfg
 正常输出应类似：
 
 ```
-booting test machines...wait for the connection from test machine...machine check: 253 calls enabled, kcov=true, kleakcheck=false, faultinjection=false, comps=falseexecuted 3622, cover 1219, crashes 0, repro 0executed 7921, cover 1239, crashes 0, repro 0executed 32807, cover 1244, crashes 0, repro 0executed 35803, cover 1248, crashes 0, repro 0
+booting test machines...
+wait for the connection from test machine...
+machine check: 253 calls enabled, kcov=true, kleakcheck=false, faultinjection=false, comps=false
+executed 3622, cover 1219, crashes 0, repro 0
+executed 7921, cover 1239, crashes 0, repro 0
+executed 32807, cover 1244, crashes 0, repro 0
+executed 35803, cover 1248, crashes 0, repro 0
 ```
 
 若运行异常，可尝试为 `syz-manager` 添加 `-debug` 标志。

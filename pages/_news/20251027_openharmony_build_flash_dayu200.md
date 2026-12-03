@@ -38,13 +38,20 @@ header:
 1. 安装 Docker
 
 ```
-sudo apt updatesudo apt upgradesudo apt install -y apt-transport-https ca-certificates curl software-properties-commoncurl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpgecho "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/nullsudo apt updatesudo apt install -y docker-ce docker-ce-cli containerd.io
+sudo apt update
+sudo apt upgrade
+sudo apt install -y apt-transport-https ca-certificates curl software-properties-common
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io
 ```
 
 2. 拉取 Ubuntu 20.04 容器并启动：
 
 ```
-sudo docker run -itd --name ubuntu2004 ubuntu:20.04sudo docker exec -it ubuntu2004 /bin/bash
+sudo docker run -itd --name ubuntu2004 ubuntu:20.04
+sudo docker exec -it ubuntu2004 /bin/bash
 ```
 
 ## 容器内基础依赖安装
@@ -52,7 +59,12 @@ sudo docker run -itd --name ubuntu2004 ubuntu:20.04sudo docker exec -it ubuntu20
 在容器 shell 执行：
 
 ```
-apt update && apt upgrade -yapt install -y apt-transport-https ca-certificates curl software-properties-common \    build-essential git git-lfs wget axel unzip nano ssh-client \    python3 python3-pip python3-distutils python-is-python3 \    ninja-build clang cmake ccache pkg-config
+apt update && apt upgrade -y
+
+apt install -y apt-transport-https ca-certificates curl software-properties-common \
+    build-essential git git-lfs wget axel unzip nano ssh-client \
+    python3 python3-pip python3-distutils python-is-python3 \
+    ninja-build clang cmake ccache pkg-config
 ```
 
 ## SSH 与 Gitee 设置
@@ -86,7 +98,8 @@ ssh -T git@gitee.com
 ## 安装 repo 脚本
 
 ```
-curl -s https://gitee.com/oschina/repo/raw/fork_flow/repo-py3 > /usr/local/bin/repochmod +x /usr/local/bin/repo
+curl -s https://gitee.com/oschina/repo/raw/fork_flow/repo-py3 > /usr/local/bin/repo
+chmod +x /usr/local/bin/repo
 ```
 
 ## 安装 pip 包
@@ -140,13 +153,15 @@ OpenHarmony 项目包含 build/prebuilts\_download.sh 脚本来下载预置工�
 ## 在源码顶层运行
 
 ```
-./build/build_scripts/env_setup.shbash build/prebuilts_download.sh
+./build/build_scripts/env_setup.sh
+bash build/prebuilts_download.sh
 ```
 
 ## 或者从镜像站点手动下载（使用 axel 并行）
 
 ```
-axel -n 16 https://cidownload.openharmony.cn/.../ohos-sdk-full.tar.gztar -zxvf ohos-sdk-full.tar.gz -C /desired/path
+axel -n 16 https://cidownload.openharmony.cn/.../ohos-sdk-full.tar.gz
+tar -zxvf ohos-sdk-full.tar.gz -C /desired/path
 ```
 
 ## 构建 rk3568 镜像
@@ -165,7 +180,8 @@ axel -n 16 https://cidownload.openharmony.cn/.../ohos-sdk-full.tar.gztar -zxvf o
 ## 方法 B：使用项目提供的hb命令
 
 ```
-hb set  #可交互式项目目标配置hb build
+hb set  #可交互式项目目标配置
+hb build
 ```
 
 构建完成后，镜像文件通常位于：`../out/rk3568/phone/images`
@@ -245,5 +261,6 @@ c. 松开按键， 稍等几秒后点击执行进行烧录
 - Hb build报错 `Exception: Please call hb utilities inside source root directory`：项目中存在hb版本冲突。使用如下命令安装源码中的hb：
 
 ```
-pip3 uninstall ohos-buildpip3 install build/hb
+pip3 uninstall ohos-build
+pip3 install build/hb
 ```

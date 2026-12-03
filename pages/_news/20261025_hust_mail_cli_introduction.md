@@ -80,7 +80,12 @@ hust-mail-cli read /path/to/message.eml
 附件有单独的命令：
 
 ```
-# 查看邮件里有哪些附件hust-mail-cli attachments list /path/to/message.eml# 导出到指定目录hust-mail-cli attachments export /path/to/message.eml \  --output ~/Downloads/mail-attachments
+# 查看邮件里有哪些附件
+hust-mail-cli attachments list /path/to/message.eml
+
+# 导出到指定目录
+hust-mail-cli attachments export /path/to/message.eml \
+  --output ~/Downloads/mail-attachments
 ```
 
 导出不会修改原始邮件，也不会覆盖目录里已经存在的文件。
@@ -94,7 +99,10 @@ hust-mail-cli read /path/to/message.eml
 目前的发信功能比较简单，支持指定收件人、主题和纯文本正文：
 
 ```
-hust-mail-cli send \  --to recipient@example.com \  --subject "运行结果" \  --body-file report.txt
+hust-mail-cli send \
+  --to recipient@example.com \
+  --subject "运行结果" \
+  --body-file report.txt
 ```
 
 正文可以直接通过 `--body` 提供，也可以从文件或标准输入读取。对于在服务器上跑任务的同学，可以在任务完成后，将整理好的结果作为邮件正文发送。
@@ -108,7 +116,10 @@ hust-mail-cli send \  --to recipient@example.com \  --subject "运行结果" \  
 从源码安装需要 Go 1.26 或更新版本：
 
 ```
-git clone https://github.com/hust-open-atom-club/hust-mail-cli.gitcd hust-mail-climakemake install
+git clone https://github.com/hust-open-atom-club/hust-mail-cli.git
+cd hust-mail-cli
+make
+make install
 ```
 
 安装目录需要加入 `PATH`，也可以直接运行仓库里的 `./bin/hust-mail-cli`。
@@ -164,7 +175,8 @@ hust-mail-cli doctor --timeout 15s
 项目还提供了 `schema` 命令，供智能体查询参数、调用约束以及命令可能产生的副作用：
 
 ```
-hust-mail-cli schemahust-mail-cli schema send
+hust-mail-cli schema
+hust-mail-cli schema send
 ```
 
 查询说明本身不会读取凭据或执行邮件操作。让智能体调用时，可以先查命令说明；发送真实邮件需要用户的明确授权。

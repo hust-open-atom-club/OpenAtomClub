@@ -41,7 +41,10 @@ Syzkaller 使用需要以下组件：
 `syzkaller` 使用 Go 语言编写，构建需要 `Go 1.20+` 工具链。通常我们支持最新的两个 Go 版本。你可以使用以下命令安装工具链：
 
 ```bash
-wget https://dl.google.com/go/go1.21.4.linux-amd64.tar.gztar -xf go1.21.4.linux-amd64.tar.gzexport GOROOT=`pwd`/goexport PATH=$GOROOT/bin:$PATH
+wget https://dl.google.com/go/go1.21.4.linux-amd64.tar.gz
+tar -xf go1.21.4.linux-amd64.tar.gz
+export GOROOT=`pwd`/go
+export PATH=$GOROOT/bin:$PATH
 ```
 
 其他选项请参见 Go: [下载和安装](https://golang.org/doc/install)。
@@ -49,7 +52,9 @@ wget https://dl.google.com/go/go1.21.4.linux-amd64.tar.gztar -xf go1.21.4.linux-
 下载并构建 `syzkaller`:
 
 ```bash
-git clone https://github.com/google/syzkallercd syzkallermake
+git clone https://github.com/google/syzkaller
+cd syzkaller
+make
 ```
 
 编译完成后，应在 `bin/` 目录中生成对应架构下的可执行文件。
@@ -93,11 +98,11 @@ Syzkaller 在工作虚拟机或物理设备上执行内核模糊测试。这些�
 - QEMU 崩溃并显示以下错误：
 
     ```sql
-    qemu-system-x86_64: error: failed to set MSR 0x48b to 0x159ff00000000qemu-system-x86_64: /build/qemu-EmNSP4/qemu-4.2/target/i386/kvm.c:2947: kvm_put_msrs: Assertion `ret == cpu-\>kvm_msr_buf-\>nmsrs' failed.
+    qemu-system-x86_64: error: failed to set MSR 0x48b to 0x159ff00000000
+    qemu-system-x86_64: /build/qemu-EmNSP4/qemu-4.2/target/i386/kvm.c:2947: kvm_put_msrs: Assertion `ret == cpu-\>kvm_msr_buf-\>nmsrs' failed.
     ```
 
 解决方案：从 QEMU 命令行中删除 `-cpu host,migratable=off`。不过最简单的方法是将 `syz-manager` 配置文件中的 `qemu_args` 设置为 `-enable-kvm`。
-
 
 选题人员： mudongliang 翻译人员：Tai-Xinwei 校对人员：mudongliang
 

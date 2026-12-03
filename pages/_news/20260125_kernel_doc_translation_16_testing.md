@@ -36,7 +36,10 @@ header:
 要使用这些 KUnit 文档测试，需要在内核配置中启用以下选项：
 
 ```
-CONFIG_KUNIT   Kernel hacking -> Kernel Testing and Coverage -> KUnit - Enable support for unit testsCONFIG_RUST_KERNEL_DOCTESTS   Kernel hacking -> Rust hacking -> Doctests for the `kernel` crate
+CONFIG_KUNIT
+   Kernel hacking -> Kernel Testing and Coverage -> KUnit - Enable support for unit tests
+CONFIG_RUST_KERNEL_DOCTESTS
+   Kernel hacking -> Rust hacking -> Doctests for the `kernel` crate
 ```
 
 ### KUnit 测试即文档测试
@@ -44,7 +47,14 @@ CONFIG_KUNIT   Kernel hacking -> Kernel Testing and Coverage -> KUnit - Enable s
 文档测试（*doctests*）一般用于展示函数、结构体或模块等的使用方法。 它们非常方便，因为它们就写在文档旁边。例如：
 
 ```
-/// 求和两个数字。////// ```/// assert_eq!(mymod::f(10, 20), 30);/// ```pub fn f(a: i32, b: i32) -> i32 {    a + b}
+/// 求和两个数字。
+///
+/// ```
+/// assert_eq!(mymod::f(10, 20), 30);
+/// ```
+pub fn f(a: i32, b: i32) -> i32 {
+    a + b
+}
 ```
 
 在用户空间中，这些测试由 `rustdoc` 负责收集并运行。单独使用这个工具已经很有价值， 因为它可以验证示例能否成功编译（确保和代码保持同步）， 同时还可以运行那些不依赖内核 API 的示例。
@@ -54,13 +64,33 @@ CONFIG_KUNIT   Kernel hacking -> Kernel Testing and Coverage -> KUnit - Enable s
 通过与 KUnit 集成，Rust 的文档测试可以复用内核现有的测试设施。 例如，内核日志会显示：
 
 ```
-KTAP version 11..1    KTAP version 1    # Subtest: rust_doctests_kernel    1..59    # rust_doctest_kernel_build_assert_rs_0.location: rust/kernel/build_assert.rs:13    ok 1 rust_doctest_kernel_build_assert_rs_0    # rust_doctest_kernel_build_assert_rs_1.location: rust/kernel/build_assert.rs:56    ok 2 rust_doctest_kernel_build_assert_rs_1    # rust_doctest_kernel_init_rs_0.location: rust/kernel/init.rs:122    ok 3 rust_doctest_kernel_init_rs_0    ...    # rust_doctest_kernel_types_rs_2.location: rust/kernel/types.rs:150    ok 59 rust_doctest_kernel_types_rs_2# rust_doctests_kernel: pass:59 fail:0 skip:0 total:59# Totals: pass:59 fail:0 skip:0 total:59ok 1 rust_doctests_kernel
+KTAP version 1
+1..1
+    KTAP version 1
+    # Subtest: rust_doctests_kernel
+    1..59
+    # rust_doctest_kernel_build_assert_rs_0.location: rust/kernel/build_assert.rs:13
+    ok 1 rust_doctest_kernel_build_assert_rs_0
+    # rust_doctest_kernel_build_assert_rs_1.location: rust/kernel/build_assert.rs:56
+    ok 2 rust_doctest_kernel_build_assert_rs_1
+    # rust_doctest_kernel_init_rs_0.location: rust/kernel/init.rs:122
+    ok 3 rust_doctest_kernel_init_rs_0
+    ...
+    # rust_doctest_kernel_types_rs_2.location: rust/kernel/types.rs:150
+    ok 59 rust_doctest_kernel_types_rs_2
+# rust_doctests_kernel: pass:59 fail:0 skip:0 total:59
+# Totals: pass:59 fail:0 skip:0 total:59
+ok 1 rust_doctests_kernel
 ```
 
 文档测试中，也可以正常使用运算符 [?](https://doc.rust-lang.org/reference/expressions/operator-expr.html) ，例如：
 
 ```
-/// ```/// # use kernel::{spawn_work_item, workqueue};/// spawn_work_item!(workqueue::system(), || pr_info!("x\n"))?;/// # Ok::<(), Error>(())/// ```
+/// ```
+/// # use kernel::{spawn_work_item, workqueue};
+/// spawn_work_item!(workqueue::system(), || pr_info!("x\n"))?;
+/// # Ok::<(), Error>(())
+/// ```
 ```
 
 这些测试和普通代码一样，也可以在 `CLIPPY=1` 条件下通过 Clippy 进行编译， 因此可以从额外的 lint 检查中获益。
@@ -90,25 +120,57 @@ Rust 测试中常用的断言宏是来自 Rust 标准库（`core`）中的 `asse
 例如，假设想要测试前面文档测试示例中的函数 `f`，我们可以在定义该函数的同一文件中编写：
 
 ```
-#[kunit_tests(rust_kernel_mymod)]mod tests {    use super::*;    #[test]    fn test_f() {        assert_eq!(f(10, 20), 30);    }}
+#[kunit_tests(rust_kernel_mymod)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_f() {
+        assert_eq!(f(10, 20), 30);
+    }
+}
 ```
 
 如果我们执行这段代码，内核日志会显示：
 
 ```
-KTAP version 1# Subtest: rust_kernel_mymod# speed: normal1..1# test_f.speed: normalok 1 test_fok 1 rust_kernel_mymod
+KTAP version 1
+# Subtest: rust_kernel_mymod
+# speed: normal
+1..1
+# test_f.speed: normal
+ok 1 test_f
+ok 1 rust_kernel_mymod
 ```
 
 与文档测试类似，`assert!` 和 `assert_eq!` 宏被映射回 KUnit 并且不会发生 panic。 同样，支持 [?](https://doc.rust-lang.org/reference/expressions/operator-expr.html) 运算符， 测试函数可以什么都不返回（单元类型 `()`）或 `Result`（任何 `Result<T, E>`）。例如：
 
 ```
-#[kunit_tests(rust_kernel_mymod)]mod tests {    use super::*;    #[test]    fn test_g() -> Result {        let x = g()?;        assert_eq!(x, 30);        Ok(())    }}
+#[kunit_tests(rust_kernel_mymod)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_g() -> Result {
+        let x = g()?;
+        assert_eq!(x, 30);
+        Ok(())
+    }
+}
 ```
 
 如果我们运行测试并且调用 `g` 失败，那么内核日志会显示：
 
 ```
-KTAP version 1# Subtest: rust_kernel_mymod# speed: normal1..1# test_g: ASSERTION FAILED at rust/kernel/lib.rs:335Expected is_test_result_ok(test_g()) to be true, but is false# test_g.speed: normalnot ok 1 test_gnot ok 1 rust_kernel_mymod
+KTAP version 1
+# Subtest: rust_kernel_mymod
+# speed: normal
+1..1
+# test_g: ASSERTION FAILED at rust/kernel/lib.rs:335
+Expected is_test_result_ok(test_g()) to be true, but is false
+# test_g.speed: normal
+not ok 1 test_g
+not ok 1 rust_kernel_mymod
 ```
 
 如果 `#[test]` 测试可以对用户起到示例作用，那就应该改用文档测试。 即使是 API 的边界情况，例如错误或边界问题，放在示例中展示也同样有价值。

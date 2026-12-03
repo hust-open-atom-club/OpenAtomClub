@@ -36,7 +36,9 @@ make LLVM=1 ARCH=arm64
 LLVM 有 GNU binutils 工具的替代品。这些工具可以单独启用。以下是支持的 make 变量完整列表:
 
 ```
-make CC=clang LD=ld.lld AR=llvm-ar NM=llvm-nm STRIP=llvm-strip \OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump READELF=llvm-readelf \HOSTCC=clang HOSTCXX=clang++ HOSTAR=llvm-ar HOSTLD=ld.lld
+make CC=clang LD=ld.lld AR=llvm-ar NM=llvm-nm STRIP=llvm-strip \
+OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump READELF=llvm-readelf \
+HOSTCC=clang HOSTCXX=clang++ HOSTAR=llvm-ar HOSTLD=ld.lld
 ```
 
 `LLVM=1` 扩展为上述命令。
@@ -80,7 +82,8 @@ make LLVM=1 ARCH=arm64
 作为混合 LLVM 和 GNU 工具的示例，对于像 `ARCH=s390` 这样目前尚不支持 `ld.lld` 或 `llvm-objcopy` 的目标，你可以通过以下方式调用 `make`:
 
 ```
-make LLVM=1 ARCH=s390 LD=s390x-linux-gnu-ld.bfd \OBJCOPY=s390x-linux-gnu-objcopy
+make LLVM=1 ARCH=s390 LD=s390x-linux-gnu-ld.bfd \
+OBJCOPY=s390x-linux-gnu-objcopy
 ```
 
 此示例将调用 `s390x-linux-gnu-ld.bfd` 作为链接器和 `s390x-linux-gnu-objcopy`，因此请确保它们在你的 `$PATH` 中。

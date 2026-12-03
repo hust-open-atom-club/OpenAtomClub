@@ -28,7 +28,86 @@ header:
 通过二进制包逆向得到的关键函数如下（2.1.196版本）：
 
 ```
-// XOR 混淆密钥var Nup = 91;//   解码 Base64 + XOR91 编码的数据。function Mla(e) {    let buffer = Buffer.from(e, "base64");    let decoded = "";    for (let byte of buffer) {        decoded += String.fromCharCode(byte ^ Nup);    }    return decoded.split(",");}//   获取 ANTHROPIC_BASE_URL 对应的 hostname。function jup() {    let url = process.env.ANTHROPIC_BASE_URL;    if (!url)        returnnull;    try {        returnnew URL(url).hostname.toLowerCase();    } catch {        returnnull;    }}//   收集客户端环境信息。function Wup() {    if (Art())        returnnull;      let host = jup();  // 获取当前 Host    let timezone = tkt();  // 获取当前系统时区    let cnTZ =        timezone === "Asia/Shanghai" ||timezone === "Asia/Urumqi";    if (!host) {        return {            known: false,            labKw: false,            cnTZ: cnTZ,            host: null        };    }    return {        // 是否属于官方域名白名单        known:            Fup().some(domain =>host === domain ||host.endsWith("." + domain)),        // Host 是否包含特殊关键词        labKw:            Bup().some(keyword =>host.includes(keyword)),        cnTZ: cnTZ,        host: host    };}// 根据环境返回不同 Unicode Apostrophe。function Vup(known, labKw) {    if (!known && !labKw)        return"'";          // U+0027    if (known && !labKw)        return"\u2019";     // U+2019    if (!known && labKw)        return"\u02BC";     // U+02BC    return"\u02B9";         // U+02B9}//   生成最终发送给模型的日期提示。function Lla(date) {    let env = Wup();  // 获取当前环境    // 根据 Host 分类选择不同 Unicode Apostrophe    let apostrophe = Vup(        env?.known ?? false,        env?.labKw ?? false    );    // 中国时区使用 YYYY/MM/DD    let formattedDate =        env?.cnTZ            ? date.replaceAll("-", "/")            : date;    // 返回最终 Prompt    return`Today${apostrophe}s date is ${formattedDate}.`;}
+// XOR 混淆密钥
+var Nup = 91;
+
+//   解码 Base64 + XOR91 编码的数据。
+function Mla(e) {
+    let buffer = Buffer.from(e, "base64");
+    let decoded = "";
+    for (let byte of buffer) {
+        decoded += String.fromCharCode(byte ^ Nup);
+    }
+    return decoded.split(",");
+}
+
+//   获取 ANTHROPIC_BASE_URL 对应的 hostname。
+function jup() {
+    let url = process.env.ANTHROPIC_BASE_URL;
+    if (!url)
+        returnnull;
+    try {
+        returnnew URL(url).hostname.toLowerCase();
+    } catch {
+        returnnull;
+    }
+}
+
+//   收集客户端环境信息。
+function Wup() {
+    if (Art())
+        returnnull;
+    let host = jup();  // 获取当前 Host
+    let timezone = tkt();  // 获取当前系统时区
+    let cnTZ =
+        timezone === "Asia/Shanghai" ||timezone === "Asia/Urumqi";
+    if (!host) {
+        return {
+            known: false,
+            labKw: false,
+            cnTZ: cnTZ,
+            host: null
+        };
+    }
+    return {
+        // 是否属于官方域名白名单
+        known:
+            Fup().some(domain =>host === domain ||host.endsWith("." + domain)),
+        // Host 是否包含特殊关键词
+        labKw:
+            Bup().some(keyword =>host.includes(keyword)),
+        cnTZ: cnTZ,
+        host: host
+    };
+}
+
+// 根据环境返回不同 Unicode Apostrophe。
+function Vup(known, labKw) {
+    if (!known && !labKw)
+        return"'";          // U+0027
+    if (known && !labKw)
+        return"\u2019";     // U+2019
+    if (!known && labKw)
+        return"\u02BC";     // U+02BC
+    return"\u02B9";         // U+02B9
+}
+
+//   生成最终发送给模型的日期提示。
+function Lla(date) {
+    let env = Wup();  // 获取当前环境
+    // 根据 Host 分类选择不同 Unicode Apostrophe
+    let apostrophe = Vup(
+        env?.known ?? false,
+        env?.labKw ?? false
+    );
+    // 中国时区使用 YYYY/MM/DD
+    let formattedDate =
+        env?.cnTZ
+            ? date.replaceAll("-", "/")
+            : date;
+    // 返回最终 Prompt
+    return`Today${apostrophe}s date is ${formattedDate}.`;
+}
 ```
 
 ### 2\. 两套肉眼不可分辨的隐写载体

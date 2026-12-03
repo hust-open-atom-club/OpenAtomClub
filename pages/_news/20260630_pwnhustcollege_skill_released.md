@@ -93,7 +93,9 @@ Codex 自动化运行过程
 可以看到，从登录到拿到 flag，整个过程中你只需要在关键决策点确认漏洞类型，其余繁琐的工具操作全部由 AI 完成。
 
 ```perl
-# 也可以单独使用侦察脚本scp -i ~/.ssh/key scripts/recon.sh hacker@pwn.cse.hust.edu.cn:/home/hacker/ssh -i ~/.ssh/key hacker@pwn.cse.hust.edu.cn 'bash /home/hacker/recon.sh'
+# 也可以单独使用侦察脚本
+scp -i ~/.ssh/key scripts/recon.sh hacker@pwn.cse.hust.edu.cn:/home/hacker/
+ssh -i ~/.ssh/key hacker@pwn.cse.hust.edu.cn 'bash /home/hacker/recon.sh'
 ```
 
 \> 项目地址

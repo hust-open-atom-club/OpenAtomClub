@@ -16,7 +16,8 @@ header:
 1. 安装 Go 工具链（要求 Go 的版本不低于1.16）：从官网下载最新的 Go 发行版，并将其解压到 `$HOME/goroot`。
 
 ```
-export GOROOT=$HOME/gorootexport GOPATH=$HOME/gopath
+export GOROOT=$HOME/goroot
+export GOPATH=$HOME/gopath
 ```
 
 2. 下载 syzkaller 源码:
@@ -30,7 +31,8 @@ git clone https://github.com/google/syzkaller
 3. 构建需要的 syzkaller 二进制文件:
 
 ```
-cd syzkallermake
+cd syzkaller
+make
 ```
 
 4. 将构建好的二进制文件和程序复制到待测试机器上（根据待测试机器，替换命令中的 `linux_amd64`）
@@ -48,7 +50,14 @@ scp -P 10022 -i bullseye.img.key bin/linux_amd64/syz-execprog bin/linux_amd64/sy
 下面是几个实用的 `syz-execprog` 参数：
 
 ```
-  -procs int      执行程序的并发进程数（默认值为 1）  -repeat int      重复执行的次数（0 代表无限执行）（默认值为 1）  -sandbox string      模糊测试的沙盒模式（none/setuid/namespace）（默认为 "setuid" 模式）  -threaded      是否使用线程模式（默认为 是）
+  -procs int
+      执行程序的并发进程数（默认值为 1）
+  -repeat int
+      重复执行的次数（0 代表无限执行）（默认值为 1）
+  -sandbox string
+      模糊测试的沙盒模式（none/setuid/namespace）（默认为 "setuid" 模式）
+  -threaded
+      是否使用线程模式（默认为 是）
 ```
 
 `-threaded=0` 参数将会使程序作为一个简单的单线程系统调用序列来执行；而 `-threaded=1` 强制每个系统调用使用单独的线程，这样就可以在阻塞的系统调用上继续执行。
@@ -56,7 +65,8 @@ scp -P 10022 -i bullseye.img.key bin/linux_amd64/syz-execprog bin/linux_amd64/sy
 而较老版本的 syzkaller 还有如下参数：
 
 ```
-  -collide      是否使用冲突系统调用以引发数据竞争（默认为是）
+  -collide
+      是否使用冲突系统调用以引发数据竞争（默认为是）
 ```
 
 `-collide=1` 参数的作用是当很多系统调用并发执行时，强制执行第二轮系统调用。当你使用较老版本的复现程序时，可能需要用到这个参数。

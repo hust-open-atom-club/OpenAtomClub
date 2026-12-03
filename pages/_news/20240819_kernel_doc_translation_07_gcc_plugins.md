@@ -72,13 +72,16 @@ dnf install libmpc-devel
 在内核配置中启用 GCC 插件基础设施和一些你想使用的插件：
 
 ```
-CONFIG_GCC_PLUGINS=yCONFIG_GCC_PLUGIN_LATENT_ENTROPY=y...
+CONFIG_GCC_PLUGINS=y
+CONFIG_GCC_PLUGIN_LATENT_ENTROPY=y
+...
 ```
 
 运行 gcc（本地或交叉编译器），确保能够检测到插件头文件：
 
 ```
-gcc -print-file-name=pluginCROSS_COMPILE=arm-linux-gnu- ${CROSS_COMPILE}gcc -print-file-name=plugin
+gcc -print-file-name=plugin
+CROSS_COMPILE=arm-linux-gnu- ${CROSS_COMPILE}gcc -print-file-name=plugin
 ```
 
 "plugin" 这个词意味着它们没有被检测到：

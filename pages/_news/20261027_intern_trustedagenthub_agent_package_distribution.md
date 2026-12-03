@@ -61,7 +61,21 @@ CLI 使用平台提供的版本、权限和安全评估结果，在下载和写�
 需要 Node.js 18 或更高版本及 npm。以下示例固定使用已发布的 `0.1.4` 版本：
 
 ```
-# 安装 CLInpm install -g trusted-agent-hub@0.1.4# 按关键词搜索能力包tah search skill# 安装到指定客户端tah install PACKAGE_NAME --client cursor# 核对已安装内容tah verify PACKAGE_NAME --client cursor# 更新或卸载tah update PACKAGE_NAME --client cursortah uninstall PACKAGE_NAME --client cursor
+# 安装 CLI
+npm install -g trusted-agent-hub@0.1.4
+
+# 按关键词搜索能力包
+tah search skill
+
+# 安装到指定客户端
+tah install PACKAGE_NAME --client cursor
+
+# 核对已安装内容
+tah verify PACKAGE_NAME --client cursor
+
+# 更新或卸载
+tah update PACKAGE_NAME --client cursor
+tah uninstall PACKAGE_NAME --client cursor
 ```
 
 npm 包名是 `trusted-agent-hub`，安装后的命令名是 `tah`。也可以通过 `npx trusted-agent-hub@0.1.4 --help` 查看命令说明。

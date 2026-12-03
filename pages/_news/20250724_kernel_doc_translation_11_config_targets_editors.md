@@ -24,7 +24,8 @@ gconfig（'gconf'）程序的帮助文本较少。
 要查看新配置符号的列表，请使用:
 
 ```
-cp user/some/old.config .configmake listnewconfig
+cp user/some/old.config .config
+make listnewconfig
 ```
 
 配置程序将列出所有新配置符号，每行一个。
@@ -32,7 +33,8 @@ cp user/some/old.config .configmake listnewconfig
 或者，你可以使用暴力破解方法:
 
 ```
-make oldconfigscripts/diffconfig .config.old .config | less
+make oldconfig
+scripts/diffconfig .config.old .config | less
 ```
 
 ## 环境变量
@@ -70,7 +72,24 @@ make oldconfigscripts/diffconfig .config.old .config | less
 :allyesconfig/allmodconfig/allnoconfig/randconfig 些变体也可以使用环境 变量 KCONFIG\_ALLCONFIG 作为标志或包含用户要求设置为特定值的配置符号的文件名。 如果 KCONFIG\_ALLCONFIG 未指定文件名，即 KCONFIG\_ALLCONFIG == "" 或 KCONFIG\_ALLCONFIG == "1"，则 `make *config` 将查找名为 "all{yes/mod/no/def/random}.config" 的文件（对应于所使用的 `*config` 命令）以强制符号值。如果找不到此文件，它会查找名为 "all.config" 的文件以包含强制值。
 
 ```
-这可以创建"微型"配置（miniconfig）或自定义配置文件，其中仅包含感兴趣的配置符号。然后，内核配置系统将生成完整的 .config 文件，包括 miniconfig 文件中的符号。`KCONFIG_ALLCONFIG`文件包含许多预设配置符号（通常是所有符号的子集）。这些变量设置仍需遵守正常的依赖性检查。示例:KCONFIG_ALLCONFIG=custom-notebook.config make allnoconfig或:KCONFIG_ALLCONFIG=mini.config make allnoconfig或:make KCONFIG_ALLCONFIG=mini.config allnoconfig这些示例将禁用大多数配置选项（allnoconfig），但启用或禁用 miniconfig 文件 中显式列出的选项。
+这可以创建"微型"配置（miniconfig）或自定义配置文件，其中仅包含感兴趣的配置符号。然后，内核配置系统将生成完整的 .config 文件，包括 miniconfig 文件中的符号。
+
+`KCONFIG_ALLCONFIG`
+文件包含许多预设配置符号（通常是所有符号的子集）。这些变量设置仍需遵守正常的依赖性检查。
+
+示例:
+
+KCONFIG_ALLCONFIG=custom-notebook.config make allnoconfig
+
+或:
+
+KCONFIG_ALLCONFIG=mini.config make allnoconfig
+
+或:
+
+make KCONFIG_ALLCONFIG=mini.config allnoconfig
+
+这些示例将禁用大多数配置选项（allnoconfig），但启用或禁用 miniconfig 文件 中显式列出的选项。
 ```
 
 `randconfig` 的环境变量：
@@ -84,7 +103,17 @@ make oldconfigscripts/diffconfig .config.old .config | less
 :该变量可用于倾斜概率分布。此变量可不设置或设置为空，或设置为以下三种不同格式：
 
 ```
-    +---------------------+-----------------+---------------------+    | KCONFIG_PROBABILITY | y:n 分配        | y:m:n 分配          |    +=====================+=================+=====================+    | 未设置或设置为空    | > 50 : 50       | > 33 : 33 : 34      |    +---------------------+-----------------+---------------------+    | N                   | > N : 100-N     | N/2 : N/2 : 100-N   |    +---------------------+-----------------+---------------------+    | \[1\] N:M           | N+M : 100-(N+M) | > N : M : 100-(N+M) |    +---------------------+-----------------+---------------------+    | \[2\] N:M:L         | > N : 100-N     | > M : L : 100-(M+L) |    +---------------------+-----------------+---------------------+
+    +---------------------+-----------------+---------------------+
+    | KCONFIG_PROBABILITY | y:n 分配        | y:m:n 分配          |
+    +=====================+=================+=====================+
+    | 未设置或设置为空    | > 50 : 50       | > 33 : 33 : 34      |
+    +---------------------+-----------------+---------------------+
+    | N                   | > N : 100-N     | N/2 : N/2 : 100-N   |
+    +---------------------+-----------------+---------------------+
+    | \[1\] N:M           | N+M : 100-(N+M) | > N : M : 100-(N+M) |
+    +---------------------+-----------------+---------------------+
+    | \[2\] N:M:L         | > N : 100-N     | > M : L : 100-(M+L) |
+    +---------------------+-----------------+---------------------+
 ```
 
 其中 N、M 和 L 是范围在 \[0,100\] 内的整数（以十进制表示），并且需满足：
@@ -96,7 +125,15 @@ make oldconfigscripts/diffconfig .config.old .config | less
 示例:
 
 ```
-    KCONFIG_PROBABILITY=10        10% 的布尔值将设置为 'y'，90% 设置为 'n'        5% 的三态值将设置为 'y'，5% 设置为 'm'，90% 设置为 'n'    KCONFIG_PROBABILITY=15:25        40% 的布尔值将设置为 'y'，60% 设置为 'n'        15% 的三态值将设置为 'y'，25% 设置为 'm'，60% 设置为 'n'    KCONFIG_PROBABILITY=10:15:15        10% 的布尔值将设置为 'y'，90% 设置为 'n'        15% 的三态值将设置为 'y'，15% 设置为 'm'，70% 设置为 'n'
+    KCONFIG_PROBABILITY=10
+        10% 的布尔值将设置为 'y'，90% 设置为 'n'
+        5% 的三态值将设置为 'y'，5% 设置为 'm'，90% 设置为 'n'
+    KCONFIG_PROBABILITY=15:25
+        40% 的布尔值将设置为 'y'，60% 设置为 'n'
+        15% 的三态值将设置为 'y'，25% 设置为 'm'，60% 设置为 'n'
+    KCONFIG_PROBABILITY=10:15:15
+        10% 的布尔值将设置为 'y'，90% 设置为 'n'
+        15% 的三态值将设置为 'y'，15% 设置为 'm'，70% 设置为 'n'
 ```
 
 `syncconfig` 的环境变量：
@@ -122,7 +159,9 @@ make oldconfigscripts/diffconfig .config.old .config | less
 示例:
 
 ```
-    /hotplug    这会列出所有包含 "hotplug" 的配置符号，例如，HOTPLUG_CPU，    MEMORY_HOTPLUG。
+    /hotplug
+    这会列出所有包含 "hotplug" 的配置符号，例如，HOTPLUG_CPU，
+    MEMORY_HOTPLUG。
 ```
 
 若需要搜索帮助，输入 / 后跟 TAB-TAB（高亮显示 \<Help\>）并按回车键。 这说明你还可以在搜索字符串中使用正则表达式（regex），所以如果你对 MEMORY\_HOTPLUG 不感兴趣，你可以尝试:
@@ -139,7 +178,8 @@ make oldconfigscripts/diffconfig .config.old .config | less
 例如，^ATH.K 匹配:
 
 ```
-    ATH5K ATH9K ATH5K_AHB ATH5K_DEBUG [...] ATH6KL ATH6KL_DEBUG    [...] ATH9K_AHB ATH9K_BTCOEX_SUPPORT ATH9K_COMMON [...]
+    ATH5K ATH9K ATH5K_AHB ATH5K_DEBUG [...] ATH6KL ATH6KL_DEBUG
+    [...] ATH9K_AHB ATH9K_BTCOEX_SUPPORT ATH9K_COMMON [...]
 ```
 
 其中只有 ATH5K 和 ATH9K 完全匹配，因此它们排在前面（按字母顺序），接下来是其他符号，同样按字母顺序排列。
@@ -153,7 +193,14 @@ make oldconfigscripts/diffconfig .config.old .config | less
 :可以使用变量 MENUCONFIG\_COLOR 选择不同的配色主题。使用以下命令选择主题:
 
 ```
-    make MENUCONFIG_COLOR=<theme> menuconfig可用的主题有:    - mono       => 选择适合单色显示器的颜色    - blackbg    => 选择具有黑色背景的配色方案    - classic    => 经典外观，蓝色背景    - bluetitle  => 经典外观的 LCD 友好版本（默认）
+    make MENUCONFIG_COLOR=<theme> menuconfig
+
+可用的主题有:
+
+    - mono       => 选择适合单色显示器的颜色
+    - blackbg    => 选择具有黑色背景的配色方案
+    - classic    => 经典外观，蓝色背景
+    - bluetitle  => 经典外观的 LCD 友好版本（默认）
 ```
 
 `MENUCONFIG_MODE`
@@ -161,7 +208,9 @@ make oldconfigscripts/diffconfig .config.old .config | less
 :此模式会将所有子菜单显示为一个大树状结构。
 
 ```
-示例:    make MENUCONFIG_MODE=single_menu menuconfig
+示例:
+
+    make MENUCONFIG_MODE=single_menu menuconfig
 ```
 
 ## nconfig
@@ -187,7 +236,9 @@ nconfig 是一个替代的基于文本的配置工具。它在终端（窗口）
 :此模式会将所有子菜单显示为一个大型树结构。
 
 ```
-示例:    make NCONFIG_MODE=single_menu nconfig
+示例:
+
+    make NCONFIG_MODE=single_menu nconfig
 ```
 
 ## xconfig

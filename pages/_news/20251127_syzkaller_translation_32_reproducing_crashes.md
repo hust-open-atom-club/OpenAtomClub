@@ -14,13 +14,27 @@ header:
 如果该漏洞是由 syzbot 报告的，首先需要构建该工具当时所用的内核版本。syzbot 会在报告里提供必要的信息：
 
 ```
-Hello,syzbot found the following issue on:HEAD commit:    ae58226b89ac Add linux-next specific files for 20241118git tree:       linux-nextconsole+strace: https://syzkaller.appspot.com/x/log.txt?x=14a67378580000kernel config:  https://syzkaller.appspot.com/x/.config?x=45719eec4c74e6badashboard link: https://syzkaller.appspot.com/bug?extid=2159cbb522b02847c053compiler:       Debian clang version 15.0.6, GNU ld (GNU Binutils for Debian) 2.40syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=137beac0580000C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=177beac0580000
+Hello,
+
+syzbot found the following issue on:
+
+HEAD commit:    ae58226b89ac Add linux-next specific files for 20241118
+git tree:       linux-next
+console+strace: https://syzkaller.appspot.com/x/log.txt?x=14a67378580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=45719eec4c74e6ba
+dashboard link: https://syzkaller.appspot.com/bug?extid=2159cbb522b02847c053
+compiler:       Debian clang version 15.0.6, GNU ld (GNU Binutils for Debian) 2.40
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=137beac0580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=177beac0580000
 ```
 
 在这种情况下，你需要执行以下操作：
 
 ```
-$ git checkout ae58226b89ac$ wget -O '.config' 'https://syzkaller.appspot.com/x/.config?x=45719eec4c74e6ba`$ make CC=clang LD=ld.lld olddefconfig$ make CC=clang LD=ld.lld -j$(nproc)
+$ git checkout ae58226b89ac
+$ wget -O '.config' 'https://syzkaller.appspot.com/x/.config?x=45719eec4c74e6ba`
+$ make CC=clang LD=ld.lld olddefconfig
+$ make CC=clang LD=ld.lld -j$(nproc)
 ```
 
 你还需要一个可启动的磁盘镜像。目前 syzbot 使用基于 Buildroot 的小型镜像，你可以选择在本地构建build locally<sup>[1]</sup>或直接下载[download](https://storage.googleapis.com/syzkaller/images/buildroot_amd64_2024.09.gz)。
@@ -28,19 +42,22 @@ $ git checkout ae58226b89ac$ wget -O '.config' 'https://syzkaller.appspot.com/x/
 下载并构建复现环境：
 
 ```
-$ wget -O 'repro.c' 'https://syzkaller.appspot.com/x/repro.c?x=177beac0580000'$ gcc repro.c -lpthread -static -o repro
+$ wget -O 'repro.c' 'https://syzkaller.appspot.com/x/repro.c?x=177beac0580000'
+$ gcc repro.c -lpthread -static -o repro
 ```
 
 运行虚拟机：
 
 ```
-$ export DISK_IMAGE='buildroot_amd64_2024.09'$ qemu-system-x86_64 -m 2G -smp 2,sockets=2,cores=1 -drive file=$DISK_IMAGE,format=raw -net nic,model=e1000 -net user,host=10.0.2.10,hostfwd=tcp::10022-:22 -enable-kvm -nographic -snapshot -machine pc-q35-7.1
+$ export DISK_IMAGE='buildroot_amd64_2024.09'
+$ qemu-system-x86_64 -m 2G -smp 2,sockets=2,cores=1 -drive file=$DISK_IMAGE,format=raw -net nic,model=e1000 -net user,host=10.0.2.10,hostfwd=tcp::10022-:22 -enable-kvm -nographic -snapshot -machine pc-q35-7.1
 ```
 
 运行复现程序：
 
 ```
-$ scp -P 10022 -o UserKnownHostsFile=/dev/null  -o StrictHostKeyChecking=no -o IdentitiesOnly=yes ./repro root@127.0.0.1:/root/$ ssh -p 10022 -o UserKnownHostsFile=/dev/null  -o StrictHostKeyChecking=no -o IdentitiesOnly=yes root@127.0.0.1 'chmod +x ./repro && ./repro'
+$ scp -P 10022 -o UserKnownHostsFile=/dev/null  -o StrictHostKeyChecking=no -o IdentitiesOnly=yes ./repro root@127.0.0.1:/root/
+$ ssh -p 10022 -o UserKnownHostsFile=/dev/null  -o StrictHostKeyChecking=no -o IdentitiesOnly=yes root@127.0.0.1 'chmod +x ./repro && ./repro'
 ```
 
 ## 使用 Syz 复现程序
@@ -52,7 +69,9 @@ Syzkaller 总是首先生成一个" Syz "复现程序（使用 Syzkaller DSL<sup
 下载并构建 syzkaller<sup>[4]</sup>。若已安装 Docker，步骤会更简单：
 
 ```
-$ git clone https://github.com/google/syzkaller.git$ cd syzkaller$ ./tools/syz-env make
+$ git clone https://github.com/google/syzkaller.git
+$ cd syzkaller
+$ ./tools/syz-env make
 ```
 
 按照上文所述步骤构建内核并启动虚拟机。
@@ -66,7 +85,8 @@ $ wget -O 'repro.syz' 'https://syzkaller.appspot.com/x/repro.syz?x=137beac058000
 将复现程序和 syzkaller 二进制文件复制到测试机：
 
 ```
-$ export SYZKALLER_PATH="~/syzkaller"$ scp -P 10022 -o UserKnownHostsFile=/dev/null  -o StrictHostKeyChecking=no -o IdentitiesOnly=yes $SYZKALLER_PATH/bin/linux_amd64/* ./repro.syz root@127.0.0.1:/root/
+$ export SYZKALLER_PATH="~/syzkaller"
+$ scp -P 10022 -o UserKnownHostsFile=/dev/null  -o StrictHostKeyChecking=no -o IdentitiesOnly=yes $SYZKALLER_PATH/bin/linux_amd64/* ./repro.syz root@127.0.0.1:/root/
 ```
 
 现在您可以使用 `syz-execprog` 工具来真正执行程序。
@@ -78,7 +98,14 @@ $ ssh -p 10022 -o UserKnownHostsFile=/dev/null  -o StrictHostKeyChecking=no -o I
 以下是 `syz-execprog` 工具的几个实用参数说明：
 
 ```
-  -procs int        指定并行执行的进程数量（默认值：1）  -repeat int     设置程序重复执行次数（0表示无限循环，默认值：1）  -sandbox string     指定模糊测试使用的沙箱类型（可选值：none/setuid/namespace，默认值："setuid"）  -threaded     在执行器中启用线程模式（默认启用）
+  -procs int
+        指定并行执行的进程数量（默认值：1）
+  -repeat int
+     设置程序重复执行次数（0表示无限循环，默认值：1）
+  -sandbox string
+     指定模糊测试使用的沙箱类型（可选值：none/setuid/namespace，默认值："setuid"）
+  -threaded
+     在执行器中启用线程模式（默认启用）
 ```
 
 当设置 `-threaded=0` 时，所有系统调用将在同一线程中顺序执行；而 `-threaded=1` 则会强制每个系统调用在独立线程中执行，从而确保即使遇到阻塞式系统调用也能继续推进测试流程。
@@ -86,7 +113,8 @@ $ ssh -p 10022 -o UserKnownHostsFile=/dev/null  -o StrictHostKeyChecking=no -o I
 在 2021 年之前的版本中，`syz-execprog` 还支持以下附加参数:
 
 ```
-  -collide        强制系统调用并发执行以触发数据竞争（默认启用）
+  -collide
+        强制系统调用并发执行以触发数据竞争（默认启用）
 ```
 
 `-collide=1` 参数会强制在系统调用对并发执行时进行第二轮调用，以检测潜在的数据竞争问题。
@@ -113,13 +141,20 @@ $ ssh -p 10022 -o UserKnownHostsFile=/dev/null  -o StrictHostKeyChecking=no -o I
 安装步骤如下：
 
 ```
-$ git clone git://evilpiepirate.org/ktest.git$ cd ktest$ export KTEST_PATH=$(pwd)$ sudo ./root_image init$ sudo ./root_image create$ cargo install --path $KTEST_PATH
+$ git clone git://evilpiepirate.org/ktest.git
+$ cd ktest
+$ export KTEST_PATH=$(pwd)
+$ sudo ./root_image init
+$ sudo ./root_image create
+$ cargo install --path $KTEST_PATH
 ```
 
 复现 syzbot 漏洞流程如下：
 
 ```
-$ cd ~/linux$ git checkout <kernel-commit>$ $KTEST_PATH/build-test-kernel run $KTEST_PATH/tests/syzbot-repro.ktest <bug-id>
+$ cd ~/linux
+$ git checkout <kernel-commit>
+$ $KTEST_PATH/build-test-kernel run $KTEST_PATH/tests/syzbot-repro.ktest <bug-id>
 ```
 
 其中 `<bug-id>` 可从 syzbot 报告中获取，例如：

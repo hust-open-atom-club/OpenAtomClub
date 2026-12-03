@@ -52,7 +52,8 @@ header:
 这一步骤不是必需的，但是如果你不确定之前的步骤是否完全正确。可以在这一步进行一个验证。首先要确保你的 Repo2Lark 是处于运行状态的。然后打开你的目标仓库执行命令：
 
 ```
-git commit --allow-empty -m "your commit message" #这是用来创建一个空提交，对代码不进行任何修改git push origin < your branch > #一定要确保这个branch是你的仓库所处的branch
+git commit --allow-empty -m "your commit message" #这是用来创建一个空提交，对代码不进行任何修改
+git push origin < your branch > #一定要确保这个branch是你的仓库所处的branch
 ```
 
 如果以上的配置没有任何错误，那么你应该可以看到飞书的转发消息。

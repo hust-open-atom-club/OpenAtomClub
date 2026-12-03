@@ -92,13 +92,28 @@ Nginx收到请求后并不直接放行，而是先向Garmr发一次内部子请�
 接入只需要在 Nginx 承载大文件的location上挂一次子请求，其余路径不受影响：
 
 ```
-location ~* \.(iso|img|qcow2|zip|7z|tar\.gz)$ {    auth_request /_pow_auth;    auth_request_set $pow_limit_bytes $upstream_http_x_pow_limit_rate_bytes;    limit_rate $pow_limit_bytes;}location = /_pow_auth {    internal;    proxy_pass http://127.0.0.1:8080/verify_pow;    proxy_set_header X-Original-URI  $original_path;    proxy_set_header X-Original-Args $original_args;    proxy_set_header X-Real-IP       $remote_addr;}
+location ~* \.(iso|img|qcow2|zip|7z|tar\.gz)$ {
+    auth_request /_pow_auth;
+    auth_request_set $pow_limit_bytes $upstream_http_x_pow_limit_rate_bytes;
+    limit_rate $pow_limit_bytes;
+}
+
+location = /_pow_auth {
+    internal;
+    proxy_pass http://127.0.0.1:8080/verify_pow;
+    proxy_set_header X-Original-URI  $original_path;
+    proxy_set_header X-Original-Args $original_args;
+    proxy_set_header X-Real-IP       $remote_addr;
+}
 ```
 
 配置与规则的维护走命令行，服务不需要运行：
 
 ```
-garmr config show                                    # 查看当前配置，敏感值脱敏garmr config edit                                    # 编辑、校验、预览差异后写入garmr config rollback 3                              # 回滚到某个历史版本garmr rule preview -path /ubuntu.iso -pow missing    # 模拟请求走一遍规则链
+garmr config show                                    # 查看当前配置，敏感值脱敏
+garmr config edit                                    # 编辑、校验、预览差异后写入
+garmr config rollback 3                              # 回滚到某个历史版本
+garmr rule preview -path /ubuntu.iso -pow missing    # 模拟请求走一遍规则链
 ```
 
 ## 项目架构

@@ -38,7 +38,19 @@ Syzkaller 是一种覆盖率导向的模糊测试器。有关覆盖率收集的�
 当 `syzkaller` 找到一个崩溃程序时，它将信息保存在 `workdir/crashes` 目录中。该目录对于每种不同的崩溃类型有一个单独的子目录。每个子目录包含一个 `description` 文件，包含用于识别崩溃的唯一字符串（用于漏洞识别和去重）；以及最多100对 `logN` 和 `reportN` 文件，每一个测试机器的崩溃对应一对文件：
 
 ```
- - crashes/   - 6e512290efa36515a7a27e53623304d20d1c3e     - description     - log0     - report0     - log1     - report1     ...   - 77c578906abe311d06227b9dc3bffa4c52676f     - description     - log0     - report0     ...
+ - crashes/
+   - 6e512290efa36515a7a27e53623304d20d1c3e
+     - description
+     - log0
+     - report0
+     - log1
+     - report1
+     ...
+   - 77c578906abe311d06227b9dc3bffa4c52676f
+     - description
+     - log0
+     - report0
+     ...
 ```
 
 崩溃报告描述可以通过一组正则表达式提取。如果使用不同的内核架构或看到以前未见过的内核错误消息，则可能需要扩展此正则表达式集合。

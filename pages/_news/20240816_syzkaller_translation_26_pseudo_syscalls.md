@@ -24,7 +24,14 @@ header:
 真正的伪系统调用函数可能看起来就像下面的这个例子一样：
 
 ```
-#if SYZ_EXECUTOR || __NR_syz_mycall/* Add all the necessary #include and #define headers */static long syz_mycall(volatile long a0, volatile long a1){        /* Function body */}#endif
+#if SYZ_EXECUTOR || __NR_syz_mycall
+/* Add all the necessary #include and #define headers */
+
+static long syz_mycall(volatile long a0, volatile long a1)
+{
+        /* Function body */
+}
+#endif
 ```
 
 确保满足所有函数的要求并且可以编译成功。注意，函数名称必须以 "syz\_" 开头。它还可以接受不同数量的参数。参数的类型必须是 `volatile long`，返回类型是 `long`。之所以需要使用 `long`，是为了避免潜在的调用约定问题，因为它被转换为接受 `long` 的函数指针。用 `volatile` 的原因很有趣：许多 libc 函数都用各种参数约束注释（例如，此参数不应为 `NULL`，或者该参数必须是有效的文件描述符）；复现程序（ C reproducers）可能使用常量参数调用这些函数，而编译器可能会看到某些约束被违反（例如，将 `NULL` 传递给 `non-NULL` 参数，或者将 `-1` 作为文件描述符传递），并生成错误或者警告。使用 `volatile` 可以防止这种情况。

@@ -49,7 +49,9 @@ FreeVRG 是华科开放原子开源俱乐部的开源实习课题项目，全称
 需要 Python 3.11–3.12、PDM 与 CodeQL CLI（基线 2.25.6），确认 `codeql version` 可用后：
 
 ```
-git clone https://github.com/hust-open-atom-club/FreeVRG.gitcd FreeVRG && pdm installcp .env.example .env
+git clone https://github.com/hust-open-atom-club/FreeVRG.git
+cd FreeVRG && pdm install
+cp .env.example .env
 ```
 
 配置全在 `.env`：必填 `LLM_BACKEND`（`mock` 或 `openai-compatible`）、`LLM_API_KEY`、`LLM_BASE_URL`；`PATTERN_MODEL` 与 `RULE_MODEL` 分别指定两个 Agent 的模型，`MAX_REPAIR_ROUNDS` 控制修复轮数，`CODEQL_PATH` 指向 CLI。
@@ -69,7 +71,8 @@ pdm run python main.py data/samples/freebsd-sa-20-26.json
 scope 取 `exact`／`component`／`freebsd`／`upstream` 决定扫哪里，semantic 取 `syntactic`／`structural`／`dataflow`／`semantic` 决定语义强度。
 
 ```
-pdm run python scripts/generate_rule_variants.py data/patterns/freebsd-sa-20-26.md \  --variant component:dataflow --overwrite
+pdm run python scripts/generate_rule_variants.py data/patterns/freebsd-sa-20-26.md \
+  --variant component:dataflow --overwrite
 ```
 
 ### 机制级验证
@@ -77,7 +80,9 @@ pdm run python scripts/generate_rule_variants.py data/patterns/freebsd-sa-20-26.
 先由样本生成 harness，再建库并把 `VALIDATION_DATABASES_DIR` 指向库目录（库名约定 `<CVE>-vulnerable` 与 `<CVE>-fixed`），然后重跑主链路；失败按结构、编译、召回、误报、环境归因，超限转人工。
 
 ```
-pdm run python scripts/generate_harnesses.py data/samples/freebsd-sa-20-26.json \  --output-root data/generated-harnessesscripts/build_harness_databases.sh --root data/generated-harnesses --force
+pdm run python scripts/generate_harnesses.py data/samples/freebsd-sa-20-26.json \
+  --output-root data/generated-harnesses
+scripts/build_harness_databases.sh --root data/generated-harnesses --force
 ```
 
 ### 建索引与拆多 CVE
@@ -85,13 +90,16 @@ pdm run python scripts/generate_harnesses.py data/samples/freebsd-sa-20-26.json 
 索引从官方公告、上游仓库与 commit 元数据构建，按快照日期裁剪；样本由 fix commit 的 diff 抽出 before／after 函数体。
 
 ```
-pdm run python scripts/build_dataset.py --output-dir data/dataset --snapshot-date 2026-06-21pdm run python scripts/build_samples.py --dataset data/dataset/dataset_index.json \  --freebsd-src vendor/freebsd-src --output-dir data/samples --sa-id FreeBSD-SA-20:26
+pdm run python scripts/build_dataset.py --output-dir data/dataset --snapshot-date 2026-06-21
+pdm run python scripts/build_samples.py --dataset data/dataset/dataset_index.json \
+  --freebsd-src vendor/freebsd-src --output-dir data/samples --sa-id FreeBSD-SA-20:26
 ```
 
 多 CVE 公告这样拆，子样本会标注证据强度：
 
 ```
-pdm run python scripts/split_multi_cve_sample.py data/samples/多CVE/FreeBSD-SA-XX-YY.json \  --output-dir data/samples/split --overwrite
+pdm run python scripts/split_multi_cve_sample.py data/samples/多CVE/FreeBSD-SA-XX-YY.json \
+  --output-dir data/samples/split --overwrite
 ```
 
 查覆盖用 `check_rule_coverage.py`，事实源是 `data/rule_registry.json`。

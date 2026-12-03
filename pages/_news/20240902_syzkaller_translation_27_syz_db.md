@@ -22,7 +22,14 @@ header:
 `syz-db` 目前提供以下通用参数：
 
 ```
-  -arch string     目标架构  -os string     目标操作系统  -version uint     数据库版本  -vv int     详细程度
+  -arch string
+     目标架构
+  -os string
+     目标操作系统
+  -version uint
+     数据库版本
+  -vv int
+     详细程度
 ```
 
 这些参数可用于以下命令：

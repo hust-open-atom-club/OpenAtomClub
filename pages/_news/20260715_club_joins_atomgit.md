@@ -65,7 +65,15 @@ AtomGit 是开放原子开源基金会的官方托管平台，近两年在 CI/CD
 **快速上手：**
 
 ```
-# 克隆项目git clone https://gitcode.com/hust-open-atom-club/atomgit-cli.git# 构建cd atomgit-cli && make build# 登录并开始使用./bin/ag auth login./bin/ag repo list
+# 克隆项目
+git clone https://gitcode.com/hust-open-atom-club/atomgit-cli.git
+
+# 构建
+cd atomgit-cli && make build
+
+# 登录并开始使用
+./bin/ag auth login
+./bin/ag repo list
 ```
 
 项目完全开源，欢迎 Star、试用和贡献代码！现在项目已经进入测试阶段，我们需要测试人员对项目功能进行细节而全面的测评，有兴趣的开发者可以通过邮箱联系我们。

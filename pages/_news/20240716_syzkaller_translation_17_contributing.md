@@ -42,7 +42,10 @@ header:
 提交信息应遵循以下模板：
 
 ```
-dir/path: 单行描述<空行>扩展的多行描述，包括您要解决的问题以及如何解决问题。
+dir/path: 单行描述
+<空行>
+扩展的多行描述，包括
+您要解决的问题以及如何解决问题。
 ```
 
 `dir/path` 是本次提交更改的主目录的相对路径（参见 [提交历史](https://github.com/google/syzkaller/commits/master) 中的示例）。如果多个软件包/目录发生重大改动，则允许使用以下格式：
@@ -85,7 +88,10 @@ all: 单行描述
 - 然后将您的仓库添加为附加源：
 
     ```
-    cd syzkallergit remote add my-origin https://github.com/YOUR_GITHUB_USERNAME/syzkaller.gitgit fetch my-origingit checkout -b my-branch my-origin/master
+    cd syzkaller
+    git remote add my-origin https://github.com/YOUR_GITHUB_USERNAME/syzkaller.git
+    git fetch my-origin
+    git checkout -b my-branch my-origin/master
     ```
 
 这会将您的仓库添加到 git origin `my-origin`，并基于 `master` 分支创建并切换新的分支 `my-branch` 。
@@ -111,7 +117,9 @@ alias syz-env="$(go env GOPATH)/src/github.com/google/syzkaller/tools/syz-env"
 然后，几乎所有的 make 调用都可以用它来封装：
 
 ```
-syz-env make formatsyz-env make presubmitsyz-env make extract SOURCEDIR=$(readlink -f ~/linux)
+syz-env make format
+syz-env make presubmit
+syz-env make extract SOURCEDIR=$(readlink -f ~/linux)
 ```
 
 或其他命令/脚本，例如：
@@ -137,7 +145,8 @@ docker login https://docker.pkg.github.com
 然后拉取镜像，并将其重新标记为 `syz-env` 所期望的名称：
 
 ```
-docker pull docker.pkg.github.com/google/syzkaller/envdocker tag docker.pkg.github.com/google/syzkaller/env gcr.io/syzkaller/env
+docker pull docker.pkg.github.com/google/syzkaller/env
+docker tag docker.pkg.github.com/google/syzkaller/env gcr.io/syzkaller/env
 ```
 
 \[5\]

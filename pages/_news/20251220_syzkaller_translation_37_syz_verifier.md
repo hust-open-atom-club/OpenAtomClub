@@ -62,7 +62,20 @@ make verifier runner executor
 下面展示了一份此类报告的摘录：
 
 ```
-ERRNO mismatches found for program:[=] io_uring_register$IORING_REGISTER_PERSONALITY(0xffffffffffffffff, 0x9, 0x0, 0x0)        ↳ Pool: 0, Flags: 3, Errno: 9 (bad file descriptor)        ↳ Pool: 1, Flags: 3, Errno: 9 (bad file descriptor)[=] syz_genetlink_get_family_id$devlink(&(0x7f0000000000), 0xffffffffffffffff)        ↳ Pool: 0, Flags: 3, Errno: 2 (no such file or directory)        ↳ Pool: 1, Flags: 3, Errno: 2 (no such file or directory)[!] r1 = io_uring_setup(0x238e, &(0x7f0000000240)={0x0, 0xf39a, 0x20, 0x0, 0x146})        ↳ Pool: 0, Flags: 3, Errno: 6 (no such device or address)        ↳ Pool: 1, Flags: 3, Errno: 9 (bad file descriptor)...
+ERRNO mismatches found for program:
+
+[=] io_uring_register$IORING_REGISTER_PERSONALITY(0xffffffffffffffff, 0x9, 0x0, 0x0)
+        ↳ Pool: 0, Flags: 3, Errno: 9 (bad file descriptor)
+        ↳ Pool: 1, Flags: 3, Errno: 9 (bad file descriptor)
+
+[=] syz_genetlink_get_family_id$devlink(&(0x7f0000000000), 0xffffffffffffffff)
+        ↳ Pool: 0, Flags: 3, Errno: 2 (no such file or directory)
+        ↳ Pool: 1, Flags: 3, Errno: 2 (no such file or directory)
+
+[!] r1 = io_uring_setup(0x238e, &(0x7f0000000240)={0x0, 0xf39a, 0x20, 0x0, 0x146})
+        ↳ Pool: 0, Flags: 3, Errno: 6 (no such device or address)
+        ↳ Pool: 1, Flags: 3, Errno: 9 (bad file descriptor)
+...
 ```
 
 结果的顺序由传递配置文件时的顺序决定，因此， `Pool: 0` 报告的是使用 `kernel0.cfg` 创建的内核的结果，以此类推。

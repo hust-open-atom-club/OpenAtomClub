@@ -54,7 +54,11 @@ header:
     示例：
 
     ```
-    Assisted-by: ChatGPT + GPT-5.5Assisted-by: Claude Code + Claude Opus 4.7Assisted-by: Cursor + Gemini 2.5 ProAssisted-by: Cline + DeepSeek V4Assisted-by: Codex + GPT-5-Codex
+    Assisted-by: ChatGPT + GPT-5.5
+    Assisted-by: Claude Code + Claude Opus 4.7
+    Assisted-by: Cursor + Gemini 2.5 Pro
+    Assisted-by: Cline + DeepSeek V4
+    Assisted-by: Codex + GPT-5-Codex
     ```
 
     其中：

@@ -33,7 +33,16 @@ CodeWhale（原DeepSeek-TUI），一个纯Rust实现的终端AI编程智能体�
 deepin V23.1龙芯版为 **ABI 2.0（新世界）** 版本，内核和glibc版本均满足Rust官方要求，无需额外折腾。先来确认一下系统环境：
 
 ```bash
-# 查看架构uname -m# 查看内核版本uname -r# deepin V23.1龙芯版内核 >= 6.6，满足要求# 查看glibc版本ldd --version# deepin V23.1 glibc >= 2.36，满足要求
+# 查看架构
+uname -m
+
+# 查看内核版本
+uname -r
+# deepin V23.1龙芯版内核 >= 6.6，满足要求
+
+# 查看glibc版本
+ldd --version
+# deepin V23.1 glibc >= 2.36，满足要求
 ```
 
 ![](/assets/images/20260610_install_codewhale_on_loongson_3a6000/img-01.webp)
@@ -45,7 +54,8 @@ deepin V23.1龙芯版为 **ABI 2.0（新世界）** 版本，内核和glibc版�
 deepin为Debian系发行版，直接用***apt*** 搞定：
 
 ```bash
-sudo apt updatesudo apt install build-essential pkg-config libssl-dev git curl libdbus-1-dev
+sudo apt update
+sudo apt install build-essential pkg-config libssl-dev git curl libdbus-1-dev
 ```
 
 **03 安装Rust工具链**
@@ -65,7 +75,8 @@ source"$HOME/.cargo/env"
 来，验证一下：
 
 ```css
-rustc --versioncargo --version
+rustc --version
+cargo --version
 ```
 
 ![](/assets/images/20260610_install_codewhale_on_loongson_3a6000/img-02.webp)
@@ -79,7 +90,17 @@ rustc --versioncargo --version
 编辑 ***~/.cargo/config.toml：***
 
 ```cs
-mkdir -p ~/.cargocat > ~/.cargo/config.toml << 'EOF'[source.crates-io]replace-with = "tuna"[source.tuna]registry = "sparse+https://mirrors.tuna.tsinghua.edu.cn/crates.io-index/"[net]git-fetch-with-cli = trueEOF
+mkdir -p ~/.cargo
+cat > ~/.cargo/config.toml << 'EOF'
+[source.crates-io]
+replace-with = "tuna"
+
+[source.tuna]
+registry = "sparse+https://mirrors.tuna.tsinghua.edu.cn/crates.io-index/"
+
+[net]
+git-fetch-with-cli = true
+EOF
 ```
 
 **05 安装 CodeWhale（原DeepSeek-TUI)**
@@ -89,19 +110,26 @@ CodeWhale（原DeepSeek-TUI）是一个面向DeepSeek V4的终端原生编程智
 目前官方建议直接通过 ***cargo install***：
 
 ```nginx
-cargo install codewhale-cli --locked# 安装TUI交互界面（提供交互式终端 UI）
+cargo install codewhale-cli --locked
+# 安装TUI交互界面（提供交互式终端 UI）
 ```
 
 安装完成后验证：
 
 ```shell
-$ codewhale --versioncodewhale 0.8.54
+$ codewhale --version
+codewhale 0.8.54
 ```
 
 如果想从源码编译，编译过程需要下载依赖并从源码构建，龙芯3A6000上大约 **15 分钟**（视网络和CPU负载而定），泡杯茶等一等就好。
 
 ```shell
-$ git clone https://github.com/Hmbown/CodeWhale.git$ cd CodeWhale$ cargo install --path crates/cli --locked   # provides codewhale$ cargo install --path crates/tui --locked   # provides codewhale-tui$ codewhale --versioncodewhale 0.8.54 (9463266cb127)
+$ git clone https://github.com/Hmbown/CodeWhale.git
+$ cd CodeWhale
+$ cargo install --path crates/cli --locked   # provides codewhale
+$ cargo install --path crates/tui --locked   # provides codewhale-tui
+$ codewhale --version
+codewhale 0.8.54 (9463266cb127)
 ```
 
 **06 开始使用**
@@ -117,7 +145,20 @@ codewhale
 试试这些常用操作：
 
 ```nginx
-# 一次性提问codewhale "用Rust写一个Hello World"# 自动模式——自动选模型和推理强度codewhale --model auto "帮我分析这段代码的性能瓶颈"# YOLO模式——自动批准工具调用，适合可信工作区codewhale --yolo# 恢复上次会话codewhale resume --last# 切换中文界面（在TUI内输入）/config locale zh-Hans
+# 一次性提问
+codewhale "用Rust写一个Hello World"
+
+# 自动模式——自动选模型和推理强度
+codewhale --model auto "帮我分析这段代码的性能瓶颈"
+
+# YOLO模式——自动批准工具调用，适合可信工作区
+codewhale --yolo
+
+# 恢复上次会话
+codewhale resume --last
+
+# 切换中文界面（在TUI内输入）
+/config locale zh-Hans
 ```
 
 TUI内几个常用快捷键：

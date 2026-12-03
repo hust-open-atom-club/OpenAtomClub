@@ -18,7 +18,39 @@ syz-testbed 是一个用于简化对不同 syzkaller 版本（或配置）进行
 syz-testbed 需要一个 JSON 配置文件。示例：
 
 ```
-{  "workdir": "/tmp/syz-testbed-workdir/","corpus": "/tmp/corpus.db","target": "syz-manager","max_instances": 5,"run_time": "24h","http": "0.0.0.0:50000","checkouts": [    {      "name": "first",      "repo": "https://github.com/google/syzkaller.git",    },    {      "name": "second",      "repo": "https://github.com/google/syzkaller.git",      "branch": "some-dev-branch",    }  ],"manager_config": {   "target": "linux/amd64",   "kernel_obj": "/tmp/linux-stable",   "image": "/tmp/kernel-image/bullseye.img",   "sshkey": "/tmp/kernel-image/bullseye.id_rsa",   "procs": 8,   "type": "qemu",   "vm": {          "count": 2,          "kernel": "/tmp/linux-stable/arch/x86/boot/bzImage",          "cpu": 2,          "mem": 2048   }  }}
+{
+  "workdir": "/tmp/syz-testbed-workdir/",
+"corpus": "/tmp/corpus.db",
+"target": "syz-manager",
+"max_instances": 5,
+"run_time": "24h",
+"http": "0.0.0.0:50000",
+"checkouts": [
+    {
+      "name": "first",
+      "repo": "https://github.com/google/syzkaller.git",
+    },
+    {
+      "name": "second",
+      "repo": "https://github.com/google/syzkaller.git",
+      "branch": "some-dev-branch",
+    }
+  ],
+"manager_config": {
+   "target": "linux/amd64",
+   "kernel_obj": "/tmp/linux-stable",
+   "image": "/tmp/kernel-image/bullseye.img",
+   "sshkey": "/tmp/kernel-image/bullseye.id_rsa",
+   "procs": 8,
+   "type": "qemu",
+   "vm": {
+          "count": 2,
+          "kernel": "/tmp/linux-stable/arch/x86/boot/bzImage",
+          "cpu": 2,
+          "mem": 2048
+   }
+  }
+}
 ```
 
 给定上述配置文件，syz-testbed 将执行以下操作：
@@ -30,7 +62,30 @@ syz-testbed 需要一个 JSON 配置文件。示例：
 目录结构如下：
 
 ```
-/tmp/syz-testbed-workdir/└── checkouts    ├── first    │   ├── run-first-0    │   │   ├── log.txt    │   │   ├── manager.cfg    │   │   └── workdir    │   ├── run-first-1    │   │   ├── log.txt    │   │   ├── manager.cfg    │   │   └── workdir    │   └── run-first-4    │   │   ├── log.txt    │   │   ├── manager.cfg    │   │   └── workdir    └── second        ├── run-second-2        │   ├── log.txt        │   ├── manager.cfg        │   └── workdir        └── run-second-3            ├── log.txt            ├── manager.cfg            └── workdir
+/tmp/syz-testbed-workdir/
+└── checkouts
+    ├── first
+    │   ├── run-first-0
+    │   │   ├── log.txt
+    │   │   ├── manager.cfg
+    │   │   └── workdir
+    │   ├── run-first-1
+    │   │   ├── log.txt
+    │   │   ├── manager.cfg
+    │   │   └── workdir
+    │   └── run-first-4
+    │   │   ├── log.txt
+    │   │   ├── manager.cfg
+    │   │   └── workdir
+    └── second
+        ├── run-second-2
+        │   ├── log.txt
+        │   ├── manager.cfg
+        │   └── workdir
+        └── run-second-3
+            ├── log.txt
+            ├── manager.cfg
+            └── workdir
 ```
 
 4. 在 24 小时后（因为 `run_hours` 为 24），停止这 5 个实例。
@@ -57,7 +112,23 @@ syz-testbed 提供两种统计“视图”：
 因此，统计数据的布局如下：
 
 ```
-$ tree -L 2 /tmp/syz-testbed-workdir//tmp/syz-testbed-workdir/├── stats_all│   ├── benches│   │   ├── avg_first.txt│   │   ├── avg_second.txt│   ├── bugs.csv│   ├── checkout_stats.csv│   └── instance_stats.csv├── stats_completed│   ├── benches│   │   ├── avg_first.txt│   │   ├── avg_second.txt│   ├── bugs.csv│   ├── checkout_stats.csv│   └── instance_stats.csv└── testbed.csv
+$ tree -L 2 /tmp/syz-testbed-workdir/
+/tmp/syz-testbed-workdir/
+├── stats_all
+│   ├── benches
+│   │   ├── avg_first.txt
+│   │   ├── avg_second.txt
+│   ├── bugs.csv
+│   ├── checkout_stats.csv
+│   └── instance_stats.csv
+├── stats_completed
+│   ├── benches
+│   │   ├── avg_first.txt
+│   │   ├── avg_second.txt
+│   ├── bugs.csv
+│   ├── checkout_stats.csv
+│   └── instance_stats.csv
+└── testbed.csv
 ```
 
 1. `bugs.csv` 包含所有运行实例发现的所有 bug。若某个 checkout 启动了多个实例（即 `count` \> 1），syz-testbed 会对它们发现的 bug 取并集。其目的在于尽可能收集该 syzkaller 版本可以发现的全部 bug。
@@ -77,7 +148,8 @@ $ git clone https://github.com/google/syzkaller.git
 然后构建 syz-testbed：
 
 ```
-$ cd syzkaller/tools/syz-testbed/$ go build
+$ cd syzkaller/tools/syz-testbed/
+$ go build
 ```
 
 编写并保存配置文件（例如保存到 `config.json`文件中）。随后，可以使用以下命令运行 syz-testbed：
@@ -97,7 +169,11 @@ syz-testbed 也可用于测试 syzkaller 的 bug 复现能力。为此，请在 
 例如：
 
 ```
-  "repro_config": {    "input_workdir": "/tmp/some-syzkaller-workdir",    "crashes_per_bug": 2,    "skip_bugs": ["SYZFAIL", "no output", "corrupted", "lost connection"]  },
+  "repro_config": {
+    "input_workdir": "/tmp/some-syzkaller-workdir",
+    "crashes_per_bug": 2,
+    "skip_bugs": ["SYZFAIL", "no output", "corrupted", "lost connection"]
+  },
 ```
 
 在这种情况下，syz-testbed 会遍历该 syzkaller 发现的所有 bug，跳过匹配 "SYZFAIL"、"no output"、"corrupted" 或 "lost connection" 的条目，然后为每个剩余的 bug 随机选取 2 份崩溃日志进行后续处理。

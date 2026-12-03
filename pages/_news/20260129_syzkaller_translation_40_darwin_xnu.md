@@ -75,7 +75,23 @@ header:
 - 进入 `~/kernel/xnu-<版本>/` 并运行以下命令（替换 `<your_disk>`）以构建和安装内核：
 
 ```
-mkdir -p BUILD/mntsudo mount -o nobrowse -t apfs /dev/<your_disk> $PWD/BUILD/mntmake SDKROOT=macosx TARGET_CONFIGS="KASAN X86_64 NONE" KSANCOV=1kmutil create -a x86_64 -Z -n boot sys \-B BUILD/BootKernelExtensions.kc.kasan \-S BUILD/SystemKernelExtensions.kc.kasan \-k BUILD/obj/kernel.kasan \--elide-identifier com.apple.driver.AppleIntelTGLGraphicsFramebuffersudo ditto BUILD/BootKernelExtensions.kc.kasan "$PWD/BUILD/mnt/System/Library/KernelCollections/"sudo ditto BUILD/SystemKernelExtensions.kc.kasan "$PWD/BUILD/mnt/System/Library/KernelCollections/"sudo ditto BUILD/obj/kernel.kasan "$PWD/BUILD/mnt/System/Library/Kernels/"sudo bless --folder $PWD/BUILD/mnt/System/Library/CoreServices --bootefi --create-snapshotsudo nvram boot-args="-v kcsuffix=kasan wlan.skywalk.enable=0"
+mkdir -p BUILD/mnt
+sudo mount -o nobrowse -t apfs /dev/<your_disk> $PWD/BUILD/mnt
+
+make SDKROOT=macosx TARGET_CONFIGS="KASAN X86_64 NONE" KSANCOV=1
+
+kmutil create -a x86_64 -Z -n boot sys \
+-B BUILD/BootKernelExtensions.kc.kasan \
+-S BUILD/SystemKernelExtensions.kc.kasan \
+-k BUILD/obj/kernel.kasan \
+--elide-identifier com.apple.driver.AppleIntelTGLGraphicsFramebuffer
+
+sudo ditto BUILD/BootKernelExtensions.kc.kasan "$PWD/BUILD/mnt/System/Library/KernelCollections/"
+sudo ditto BUILD/SystemKernelExtensions.kc.kasan "$PWD/BUILD/mnt/System/Library/KernelCollections/"
+sudo ditto BUILD/obj/kernel.kasan "$PWD/BUILD/mnt/System/Library/Kernels/"
+
+sudo bless --folder $PWD/BUILD/mnt/System/Library/CoreServices --bootefi --create-snapshot
+sudo nvram boot-args="-v kcsuffix=kasan wlan.skywalk.enable=0"
 ```
 
 重启后运行 `uname -a` 应显示新内核：`Darwin users-Mac.local 20.6.0 Darwin Kernel Version 20.6.0: Mon Aug  9 16:12:43 PDT 2021; user:xnu-7195.141.2/BUILD/obj/KASAN_X86_64 x86_64`
@@ -83,7 +99,10 @@ mkdir -p BUILD/mntsudo mount -o nobrowse -t apfs /dev/<your_disk> $PWD/BUILD/mnt
 为高效进行模糊测试，需要在宿主机准备内核二进制文件、符号表和源代码。执行以下复制操作：
 
 ```
-mkdir -p ~/115/src/Users/user/kernel/ ~/115/objrsync -r mac:/Users/user/kernel/xnu-7195.141.2 ~/115/src/Users/user/kernel/mv ~/115/src/Users/user/kernel/xnu-7195.141.2/BUILD/obj/KASAN_X86_64/kernel.kasan ~/115/obj/mv ~/115/src/Users/user/kernel/xnu-7195.141.2/BUILD/obj/KASAN_X86_64/kernel.kasan.dSYM/ ~/115/obj/
+mkdir -p ~/115/src/Users/user/kernel/ ~/115/obj
+rsync -r mac:/Users/user/kernel/xnu-7195.141.2 ~/115/src/Users/user/kernel/
+mv ~/115/src/Users/user/kernel/xnu-7195.141.2/BUILD/obj/KASAN_X86_64/kernel.kasan ~/115/obj/
+mv ~/115/src/Users/user/kernel/xnu-7195.141.2/BUILD/obj/KASAN_X86_64/kernel.kasan.dSYM/ ~/115/obj/
 ```
 
 ## 为 Qemu 准备虚拟机
@@ -97,13 +116,36 @@ OpenCore 具有较高可配置性，但我们不关心真实的硬件。[本文�
 首先确定要覆盖的分区。在 macOS 虚拟机中（当前仍通过 Fusion 启动）执行以下命令，可见 EFI 分区位于 `/dev/disk0s1`：
 
 ```
-user@users-Mac ~ % diskutil list/dev/disk0 (internal, physical):   #:                       TYPE NAME                    SIZE       IDENTIFIER   0:      GUID_partition_scheme                        *69.8 GB    disk0   1:                        EFI EFI                     209.7 MB   disk0s1   2:                 Apple_APFS Container disk1         69.6 GB    disk0s2/dev/disk1 (synthesized):   #:                       TYPE NAME                    SIZE       IDENTIFIER   0:      APFS Container Scheme -                      +69.6 GB    disk1                                 Physical Store disk0s2   1:                APFS Volume macos - Data            43.2 GB    disk1s1   2:                APFS Volume Preboot                 385.6 MB   disk1s2   3:                APFS Volume Recovery                623.2 MB   disk1s3   4:                APFS Volume VM                      1.1 MB     disk1s4   5:                APFS Volume macos                   16.0 GB    disk1s5   6:              APFS Snapshot com.apple.bless.4099... 16.0 GB    disk1s5s1
+user@users-Mac ~ % diskutil list
+/dev/disk0 (internal, physical):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:      GUID_partition_scheme                        *69.8 GB    disk0
+   1:                        EFI EFI                     209.7 MB   disk0s1
+   2:                 Apple_APFS Container disk1         69.6 GB    disk0s2
+
+/dev/disk1 (synthesized):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:      APFS Container Scheme -                      +69.6 GB    disk1
+                                 Physical Store disk0s2
+   1:                APFS Volume macos - Data            43.2 GB    disk1s1
+   2:                APFS Volume Preboot                 385.6 MB   disk1s2
+   3:                APFS Volume Recovery                623.2 MB   disk1s3
+   4:                APFS Volume VM                      1.1 MB     disk1s4
+   5:                APFS Volume macos                   16.0 GB    disk1s5
+   6:              APFS Snapshot com.apple.bless.4099... 16.0 GB    disk1s5s1
 ```
 
 下载 [OpenCore-v13.iso.gz](https://github.com/thenickdude/KVM-Opencore/releases/download/v13/OpenCore-v13.iso.gz) 并通过 `gzip -d OpenCore-v13.iso.gz` 解压。查看分区映射以确定镜像块大小及 EFI 分区偏移量和大小：
 
 ```
-user@users-Mac ~ % hdiutil pmap ./OpenCore-v13.isoMEDIA: ""; Size 150 MB [307200 x 512]; Max Transfer Blocks 2048SCHEME: 1 GPT, "GPT Partition Scheme" [16]SECTION: 1 Type:'MAP'; Size 150 MB [307200 x 512]; Offset 34 Blocks (307133 + 67) x 512ID Type                 Offset       Size         Name                      (1)-- -------------------- ------------ ------------ -------------------- -------- 1 EFI                            40       307120 disk image
+user@users-Mac ~ % hdiutil pmap ./OpenCore-v13.iso
+
+MEDIA: ""; Size 150 MB [307200 x 512]; Max Transfer Blocks 2048
+SCHEME: 1 GPT, "GPT Partition Scheme" [16]
+SECTION: 1 Type:'MAP'; Size 150 MB [307200 x 512]; Offset 34 Blocks (307133 + 67) x 512
+ID Type                 Offset       Size         Name                      (1)
+-- -------------------- ------------ ------------ -------------------- --------
+ 1 EFI                            40       307120 disk image
 ```
 
 组合这些值执行 dd 命令：`sudo dd if=./OpenCore-v13.iso of=/dev/disk0s1 bs=512 iseek=40 count=307120`
@@ -113,7 +155,27 @@ user@users-Mac ~ % hdiutil pmap ./OpenCore-v13.isoMEDIA: ""; Size 150 MB [307200
 编辑 `~/mnt/EFI/OC/config.plist`：
 
 ```
-index 8537ca8..a46de97 100755--- a/Users/user/mnt/EFI/OC/config.plist+++ b/Users/user/mnt/EFI/OC/config.plist@@ -799,7 +799,7 @@    <key>PollAppleHotKeys</key>    <true/>    <key>ShowPicker</key>-   <true/>+   <false/>    <key>TakeoffDelay</key>    <integer>0</integer>    <key>Timeout</key>@@ -944,7 +944,7 @@     <key>SystemAudioVolume</key>     <data>Rg==</data>     <key>boot-args</key>-    <string>keepsyms=1</string>+    <string>-v kcsuffix=kasan wlan.skywalk.enable=0 keepsyms=1 debug=0x100008 kasan.checks=4294967295</string>     <key>csr-active-config</key>     <data>Jg8=</data>     <key>prev-lang:kbd</key>
+index 8537ca8..a46de97 100755
+--- a/Users/user/mnt/EFI/OC/config.plist
++++ b/Users/user/mnt/EFI/OC/config.plist
+@@ -799,7 +799,7 @@
+    <key>PollAppleHotKeys</key>
+    <true/>
+    <key>ShowPicker</key>
+-   <true/>
++   <false/>
+    <key>TakeoffDelay</key>
+    <integer>0</integer>
+    <key>Timeout</key>
+@@ -944,7 +944,7 @@
+     <key>SystemAudioVolume</key>
+     <data>Rg==</data>
+     <key>boot-args</key>
+-    <string>keepsyms=1</string>
++    <string>-v kcsuffix=kasan wlan.skywalk.enable=0 keepsyms=1 debug=0x100008 kasan.checks=4294967295</string>
+     <key>csr-active-config</key>
+     <data>Jg8=</data>
+     <key>prev-lang:kbd</key>
 ```
 
 此时仍可通过 Fusion 启动虚拟机，但 OpenCore 将被忽略，这属正常现象。
@@ -138,13 +200,25 @@ macOS 启动时会通过读取系统管理控制器（SMC）的值验证是否�
 启动 Qemu（替换 `<YOUR_APPLE_SMC_HERE>` 和磁盘路径中的用户名）：
 
 ```
-qemu-system-x86_64 \  -device isa-applesmc,osk="<YOUR_APPLE_SMC_HERE>" \  -accel hvf -machine q35 -smp "2",cores="2",sockets="1" -m "4096" \  -cpu Penryn,vendor=GenuineIntel,+invtsc,vmware-cpuid-freq=on,"+pcid,+ssse3,+sse4.2,+popcnt,+avx,+aes,+xsave,+xsaveopt,check" \  -drive if=pflash,format=raw,readonly=on,file="/usr/local/share/OVMF/OVMF_CODE.fd" \  -drive if=pflash,format=raw,readonly=on,file="/usr/local/share/OVMF/OVMF_VARS.fd" \  -device ich9-intel-hda -device hda-duplex -device ich9-ahci,id=sata \  -device ide-hd,bus=sata.4,drive=MacHDD \  -drive id=MacHDD,if=none,file="/Users/user/115/macos_11_5.qcow",format=qcow2 \  -netdev user,id=net0,hostfwd=tcp::1042-:22, -device e1000-82545em,netdev=net0,id=net0 \  -device usb-ehci,id=ehci -usb -device usb-kbd -device usb-tablet \  -monitor stdio -vga vmware
+qemu-system-x86_64 \
+  -device isa-applesmc,osk="<YOUR_APPLE_SMC_HERE>" \
+  -accel hvf -machine q35 -smp "2",cores="2",sockets="1" -m "4096" \
+  -cpu Penryn,vendor=GenuineIntel,+invtsc,vmware-cpuid-freq=on,"+pcid,+ssse3,+sse4.2,+popcnt,+avx,+aes,+xsave,+xsaveopt,check" \
+  -drive if=pflash,format=raw,readonly=on,file="/usr/local/share/OVMF/OVMF_CODE.fd" \
+  -drive if=pflash,format=raw,readonly=on,file="/usr/local/share/OVMF/OVMF_VARS.fd" \
+  -device ich9-intel-hda -device hda-duplex -device ich9-ahci,id=sata \
+  -device ide-hd,bus=sata.4,drive=MacHDD \
+  -drive id=MacHDD,if=none,file="/Users/user/115/macos_11_5.qcow",format=qcow2 \
+  -netdev user,id=net0,hostfwd=tcp::1042-:22, -device e1000-82545em,netdev=net0,id=net0 \
+  -device usb-ehci,id=ehci -usb -device usb-kbd -device usb-tablet \
+  -monitor stdio -vga vmware
 ```
 
 您应该既能看到 macOS 界面，也能通过 `ssh user@localhost -p 1042` 连接。确认已启动至 KASAN 内核：
 
 ```
-user@users-Mac ~ % uname -aDarwin users-Mac.local 20.6.0 Darwin Kernel Version 20.6.0: Mon Aug  9 16:12:43 PDT 2021; user:xnu-7195.141.2/BUILD/obj/KASAN_X86_64 x86_64
+user@users-Mac ~ % uname -a
+Darwin users-Mac.local 20.6.0 Darwin Kernel Version 20.6.0: Mon Aug  9 16:12:43 PDT 2021; user:xnu-7195.141.2/BUILD/obj/KASAN_X86_64 x86_64
 ```
 
 现在关闭虚拟机。我们很快会让 syzkaller 重新启动它。
@@ -155,13 +229,16 @@ user@users-Mac ~ % uname -aDarwin users-Mac.local 20.6.0 Darwin Kernel Version 2
 - 在 .zshrc 中添加如下内容：
 
 ```
-export GOPATH=/Users/user/goexport PATH=$GOPATH/bin:$PATH
+export GOPATH=/Users/user/go
+export PATH=$GOPATH/bin:$PATH
 ```
 
 - 重新登录并按如下方式构建 syzkaller：
 
 ```
-git clone https://github.com/google/syzkallercd syzkallermake HOSTOS=darwin HOSTARCH=amd64 TARGETOS=darwin TARGETARCH=amd64 SOURCEDIR=/Users/user/115/src/Users/user/kernel/xnu-7195.141.2
+git clone https://github.com/google/syzkaller
+cd syzkaller
+make HOSTOS=darwin HOSTARCH=amd64 TARGETOS=darwin TARGETARCH=amd64 SOURCEDIR=/Users/user/115/src/Users/user/kernel/xnu-7195.141.2
 ```
 
 ## 使用 Syzkaller 进行模糊测试
@@ -172,7 +249,27 @@ git clone https://github.com/google/syzkallercd syzkallermake HOSTOS=darwin HOST
 - 将以下内容保存为 `~/115/syzkaller.cfg`。记得替换 `<YOUR_APPLE_SMC_HERE>`：
 
 ```
-{    "target": "darwin/amd64",    "http": "127.0.0.1:56741",    "sshkey": "/Users/user/.ssh/id_macos115",    "workdir": "/Users/user/sk_darwin/",    "kernel_obj": "/Users/user/115/obj/",    "kernel_src": "/Users/user/115/src/",    "syzkaller": "/Users/user/go/src/github.com/google/syzkaller",    "procs": 2,    "type": "qemu",    "cover": true,    "image": "/Users/user/115/macos_11_5.qcow",    "vm": {        "count": 2,        "cpu": 2,        "mem": 4096,        "efi_code_device": "/usr/local/share/OVMF/OVMF_CODE.fd",        "efi_vars_device": "/usr/local/share/OVMF/OVMF_VARS.fd",        "apple_smc_osk": "<YOUR_APPLE_SMC_HERE>"    }}
+{
+    "target": "darwin/amd64",
+    "http": "127.0.0.1:56741",
+    "sshkey": "/Users/user/.ssh/id_macos115",
+    "workdir": "/Users/user/sk_darwin/",
+    "kernel_obj": "/Users/user/115/obj/",
+    "kernel_src": "/Users/user/115/src/",
+    "syzkaller": "/Users/user/go/src/github.com/google/syzkaller",
+    "procs": 2,
+    "type": "qemu",
+    "cover": true,
+    "image": "/Users/user/115/macos_11_5.qcow",
+    "vm": {
+        "count": 2,
+        "cpu": 2,
+        "mem": 4096,
+        "efi_code_device": "/usr/local/share/OVMF/OVMF_CODE.fd",
+        "efi_vars_device": "/usr/local/share/OVMF/OVMF_VARS.fd",
+        "apple_smc_osk": "<YOUR_APPLE_SMC_HERE>"
+    }
+}
 ```
 
 通过 `~/115/bin/syz-manager -config=/root/115/syzkaller.cfg` 启动 syzkaller，并在浏览器中打开 [http://localhost:56741](http://localhost:56741)。

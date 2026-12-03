@@ -57,7 +57,24 @@ header:
 `ag` 支持 **npm、Homebrew、WinGet、Scoop、Nix** 等多种安装方式，无论你用 Linux、macOS 还是 Windows，总能找到最顺手的那一个：
 
 ```perl
-# npmnpm install -g @hust-open-atom-club/atomgit-cli# Homebrew（macOS / Linux）brew install hust-open-atom-club/tap/atomgit-cli# WinGet（Windows）winget install HUSTOpenAtomClub.AtomGitCLI# Scoop（Windows）scoop bucket add hust-open-atom-club https://github.com/hust-open-atom-club/ScoopBucketscoop install atomgit-cli# Nix（unstable 频道）nix profile install nixpkgs#atomgit-cli# Go 开发者直接安装go install atomgit.com/hust-open-atom-club/atomgit-cli/cmd/ag@latest
+# npm
+npm install -g @hust-open-atom-club/atomgit-cli
+
+# Homebrew（macOS / Linux）
+brew install hust-open-atom-club/tap/atomgit-cli
+
+# WinGet（Windows）
+winget install HUSTOpenAtomClub.AtomGitCLI
+
+# Scoop（Windows）
+scoop bucket add hust-open-atom-club https://github.com/hust-open-atom-club/ScoopBucket
+scoop install atomgit-cli
+
+# Nix（unstable 频道）
+nix profile install nixpkgs#atomgit-cli
+
+# Go 开发者直接安装
+go install atomgit.com/hust-open-atom-club/atomgit-cli/cmd/ag@latest
 ```
 
 ```
@@ -69,7 +86,8 @@ ag auth login
 ```
 
 ```
-完整的使用指南、认证配置和常见问题解答都已经整理在项目的 docs/ 目录和 README 中，从入门到进阶，应有尽有。
+完整的使用指南、认证配置和常见问题解答都已经整理在项目的
+docs/
 ```
 
 ---

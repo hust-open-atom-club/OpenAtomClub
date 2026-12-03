@@ -38,7 +38,8 @@ header:
 - 没配好环境就只能面对不停的报错报错报错
 
 ```
-为什么不弄成一键安装的？实际上大量服务老百姓的东西都是一键安装的，但是你是来学计算机的，你必须克服这一关，环境配置是学习过程中的必经之路。通过手动配置，你能掌握系统底层的工作原理，并为将来解决更复杂的问题打下基础。
+为什么不弄成一键安装的？
+实际上大量服务老百姓的东西都是一键安装的，但是你是来学计算机的，你必须克服这一关，环境配置是学习过程中的必经之路。通过手动配置，你能掌握系统底层的工作原理，并为将来解决更复杂的问题打下基础。
 ```
 
 ## 兼容问题
@@ -46,7 +47,8 @@ header:
 - 环境差异可能导致程序在不同机器上无法正常运行，尤其是在项目初期忽视环境设置时，后续问题会变得棘手。
 
 ```
-橘生淮南则为橘，生于淮北则为枳：同样的代码，在不同的环境下可能表现得完全不同。你问为什么同样的代码在你的电脑上不能跑，你和马龙用一块球拍你也能拿大满贯吗？
+橘生淮南则为橘，生于淮北则为枳：同样的代码，在不同的环境下可能表现得完全不同。
+你问为什么同样的代码在你的电脑上不能跑，你和马龙用一块球拍你也能拿大满贯吗？
 ```
 
 ## 依赖地狱
@@ -65,7 +67,18 @@ header:
 4. 环境变量：环境变量定义了程序如何运行。例如，`PATH` 环境变量决定了系统如何找到可执行文件。
 
 ```
-这里正好引出一个初学者很容易养成的坏习惯把代码写死了！！！这不对$ 为什么要避免硬编码？1. 维护麻烦：当你把路径、用户名、URL 等信息直接写在代码里，如果将来这些信息需要更改（比如换了数据库地址），你得手动修改每个用到这些信息的地方，这会让代码维护变得繁琐。2.不灵活：硬编码的东西只适用于当前的环境。如果把代码搬到另一个环境（比如从你的电脑搬到服务器上），硬编码的路径或者设置可能会导致代码无法正常工作。3.容易出错：硬编码值可能会出现不一致的情况，比如你更新了某个配置但忘了修改所有相关地方，导致代码运行时发生错误。$ 环境变量的作用环境变量可以让你在不修改代码的情况下改变程序的行为。它们能帮助程序根据运行时的不同情况（比如在哪个服务器上运行）加载不同的配置，非常灵活。
+这里正好引出一个初学者很容易养成的坏习惯
+把代码写死了！！！这不对
+
+$ 为什么要避免硬编码？
+
+1. 维护麻烦：当你把路径、用户名、URL 等信息直接写在代码里，如果将来这些信息需要更改（比如换了数据库地址），你得手动修改每个用到这些信息的地方，这会让代码维护变得繁琐。
+2.不灵活：硬编码的东西只适用于当前的环境。如果把代码搬到另一个环境（比如从你的电脑搬到服务器上），硬编码的路径或者设置可能会导致代码无法正常工作。
+3.容易出错：硬编码值可能会出现不一致的情况，比如你更新了某个配置但忘了修改所有相关地方，导致代码运行时发生错误。
+
+$ 环境变量的作用
+
+环境变量可以让你在不修改代码的情况下改变程序的行为。它们能帮助程序根据运行时的不同情况（比如在哪个服务器上运行）加载不同的配置，非常灵活。
 ```
 
 ## 使用合适的工具：
@@ -114,19 +127,25 @@ header:
 如果官方的脚本在运行时出现了网络速度较慢的问题，可选地可以通过修改 `rustup` 的镜像地址（修改为中国科学技术大学的镜像服务器）来加速：
 
 ```
-export RUSTUP_DIST_SERVER=https://mirrors.ustc.edu.cn/rust-staticexport RUSTUP_UPDATE_ROOT=https://mirrors.ustc.edu.cn/rust-static/rustupcurl https://sh.rustup.rs -sSf | sh
+export RUSTUP_DIST_SERVER=https://mirrors.ustc.edu.cn/rust-static
+export RUSTUP_UPDATE_ROOT=https://mirrors.ustc.edu.cn/rust-static/rustup
+curl https://sh.rustup.rs -sSf | sh
 ```
 
 或者使用 tuna 源来加速 参见 `rustup` 帮助：
 
 ```
-export RUSTUP_DIST_SERVER=https://mirrors.tuna.tsinghua.edu.cn/rustupexport RUSTUP_UPDATE_ROOT=https://mirrors.tuna.tsinghua.edu.cn/rustup/rustupcurl https://sh.rustup.rs -sSf | sh
+export RUSTUP_DIST_SERVER=https://mirrors.tuna.tsinghua.edu.cn/rustup
+export RUSTUP_UPDATE_ROOT=https://mirrors.tuna.tsinghua.edu.cn/rustup/rustup
+curl https://sh.rustup.rs -sSf | sh
 ```
 
 或者也可以通过在运行前设置命令行中的科学上网代理来实现：e.g. Shadowsocks 代理，请根据自身配置灵活调整下面的链接
 
 ```
-export https_proxy=http://127.0.0.1:1080export http_proxy=http://127.0.0.1:1080export ftp_proxy=http://127.0.0.1:1080
+export https_proxy=http://127.0.0.1:1080
+export http_proxy=http://127.0.0.1:1080
+export ftp_proxy=http://127.0.0.1:1080
 ```
 
 安装完成后，我们可以重新打开一个终端来让之前设置的环境变量生效。我们也可以手动将环境变量设置应用到当前终端，只需要输入以下命令：
@@ -152,19 +171,31 @@ export https_proxy=http://127.0.0.1:1080export http_proxy=http://127.0.0.1:1080e
 目前适用于操作系统实验开发的 rustc 编译器的版本为 1.73.0，你可以选择更新版本的 rustc 编译器。但注意只能用 rustc 的 nightly 类型的版本。可通过如下命令安装 rustc 的 nightly 版本，并把该版本设置为 rustc 的默认版本。
 
 ```
-rustup install nightlyrustup default nightly
+rustup install nightly
+rustup default nightly
 ```
 
 再次确认一下我们安装了正确的 `rustc` 版本：
 
 ```
-sunny@SunnyDream:~$ rustc --versionrustc 1.73.0-nightly (33a2c2487 2023-07-12)
+sunny@SunnyDream:~$ rustc --version
+rustc 1.73.0-nightly (33a2c2487 2023-07-12)
 ```
 
 我们最好把软件包管理器 `cargo` 所用的软件包镜像地址 `crates.io` 也换成中国科学技术大学的镜像服务器来加速三方库的下载。
 
 ```
-我们打开（如果没有就新建） ~/.cargo/config 文件，并把内容修改为：[source.crates-io]registry = "https://github.com/rust-lang/crates.io-index"replace-with = 'ustc'[source.ustc]registry = "git://mirrors.ustc.edu.cn/crates.io-index"  同样，也可以使用 tuna 源 参见 crates.io 帮助：[source.crates-io]replace-with = 'tuna'[source.tuna]registry = "https://mirrors.tuna.tsinghua.edu.cn/git/crates.io-index.git"
+我们打开（如果没有就新建） ~/.cargo/config 文件，并把内容修改为：
+[source.crates-io]
+registry = "https://github.com/rust-lang/crates.io-index"
+replace-with = 'ustc'
+[source.ustc]
+registry = "git://mirrors.ustc.edu.cn/crates.io-index"
+  同样，也可以使用 tuna 源 参见 crates.io 帮助：
+[source.crates-io]
+replace-with = 'tuna'
+[source.tuna]
+registry = "https://mirrors.tuna.tsinghua.edu.cn/git/crates.io-index.git"
 ```
 
 ### 安装需求库
@@ -172,7 +203,9 @@ sunny@SunnyDream:~$ rustc --versionrustc 1.73.0-nightly (33a2c2487 2023-07-12)
 接下来安装一些 `Rust` 相关的软件包
 
 ```
-rustup target add riscv64gc-unknown-none-elfrustup component add llvm-tools-previewrustup component add rust-src
+rustup target add riscv64gc-unknown-none-elf
+rustup component add llvm-tools-preview
+rustup component add rust-src
 ```
 
 **警告⚠️**

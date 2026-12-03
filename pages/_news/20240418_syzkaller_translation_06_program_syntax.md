@@ -18,19 +18,41 @@ Syzkaller 使用一种紧凑的的领域特定语言（DSL）来记录其执行�
 例如：
 
 ```makefile
-r0 = syz_open_dev$loop(&(0x7f00000011c0), 0x0, 0x0)r1 = openat$6lowpan_control(0xffffffffffffff9c, &(0x7f00000000c0), 0x2, 0x0)ioctl$LOOP_SET_FD(r0, 0x4c00, r1)
+r0 = syz_open_dev$loop(&(0x7f00000011c0), 0x0, 0x0)
+r1 = openat$6lowpan_control(0xffffffffffffff9c, &(0x7f00000000c0), 0x2, 0x0)
+ioctl$LOOP_SET_FD(r0, 0x4c00, r1)
 ```
 
 该程序中的每一行描述了一个特定的系统调用的调用执行，前两个调用将返回结果存入临时变量 **`r0`** 和 **`r1`**，这两个变量将会作为调用参数传入第三个系统调用。
 
 ```sql
-line = assignment | callassignment = variable " = " callcall = syscall-name "(" [arg ["," arg]*] ")"  ["(" [call-prop ["," call-prop*] ")"]arg = "nil" | "AUTO" | const-arg | resource-arg | result-arg | pointer-arg | string-arg | struct-arg | array-arg | union-argconst-arg = "0x" hex-integerresource-arg = variable ["/" hex-integer] ["+" hex-integer]result-arg = "<" variable "=>" argpointer-arg = "&" pointer-arg-addr ["=ANY"] "=" argpointer-arg-addr = "AUTO" | "(" pointer-addr ["/" region-size] ")"string-arg = "'" escaped-string "'" | "\"" escaped-string "\"" | "\"$" escaped-string "\""struct-arg =  "{" [arg ["," arg]*] "}"array-arg = "[" [arg ["," arg]*] "]"union-arg = "@" field-name ["=" arg]call-prop = prop-name ": " prop-valuevariable = "r" dec-integerpointer-addr = hex-integerregion-size = hex-integer
+line = assignment | call
+assignment = variable " = " call
+call = syscall-name "(" [arg ["," arg]*] ")"  ["(" [call-prop ["," call-prop*] ")"]
+arg = "nil" | "AUTO" | const-arg | resource-arg | result-arg | pointer-arg | string-arg | struct-arg | array-arg | union-arg
+const-arg = "0x" hex-integer
+resource-arg = variable ["/" hex-integer] ["+" hex-integer]
+result-arg = "<" variable "=>" arg
+pointer-arg = "&" pointer-arg-addr ["=ANY"] "=" arg
+pointer-arg-addr = "AUTO" | "(" pointer-addr ["/" region-size] ")"
+string-arg = "'" escaped-string "'" | "\"" escaped-string "\"" | "\"$" escaped-string "\""
+struct-arg =  "{" [arg ["," arg]*] "}"
+array-arg = "[" [arg ["," arg]*] "]"
+union-arg = "@" field-name ["=" arg]
+call-prop = prop-name ": " prop-value
+variable = "r" dec-integer
+pointer-addr = hex-integer
+region-size = hex-integer
 ```
 
 程序也可能包含空行和注释
 
 ```makefile
-# 获取一个文件句柄r0 = openat(0xffffffffffffff9c, &AUTO='./file1\x00', 0x42, 0x1ff)# 执行一个写操作write(r0, &AUTO="01010101", 0x4)
+# 获取一个文件句柄
+r0 = openat(0xffffffffffffff9c, &AUTO='./file1\x00', 0x42, 0x1ff)
+
+# 执行一个写操作
+write(r0, &AUTO="01010101", 0x4)
 ```
 
 ### **内存管理**
@@ -40,7 +62,8 @@ line = assignment | callassignment = variable " = " callcall = syscall-name "(" 
 通过使用 **`AUTO`** 关键字，程序可以为 Syzkaller 提供对数据存储的完全掌控。例如，当一个参数必须通过引用传递但其取值的确切位置不是特别重要时，使用 **`AUTO`** 关键字将会很方便。
 
 ```php
-r1 = syz_genetlink_get_family_id$nl80211(&AUTO='nl80211\x00', 0xffffffffffffffff)ioctl$sock_SIOCGIFINDEX_80211(r0, 0x8933, &AUTO={'wlan0\x00', <r2=>0x0})
+r1 = syz_genetlink_get_family_id$nl80211(&AUTO='nl80211\x00', 0xffffffffffffffff)
+ioctl$sock_SIOCGIFINDEX_80211(r0, 0x8933, &AUTO={'wlan0\x00', <r2=>0x0})
 ```
 
 此外，一些数据可以（通过指定指针的地址偏移）“锚定” 到特定的地址。当一块内存区域必须在多个调用之间共享时，这一点可能尤其重要。在这种情况下，指针地址必须设置在 0x7f0000000000 偏移处。在实际执行之前，Syzkaller 会将指针调整到实际 mmap 区域的开头。
@@ -58,7 +81,8 @@ r1 = syz_genetlink_get_family_id$nl80211(&AUTO='nl80211\x00', 0xffffffffffffffff
 该属性采用（十进制的）整型参数**`N`**。如果该参数为非负数，错误将会注入到第 **`N`** 次执行。
 
 ```nginx
-r0 = openat$6lowpan_control(0xffffffffffffff9c, &(0x7f00000000c0), 0x2, 0x0)ioctl$LOOP_SET_FD(r0, 0x4c00, r0) (fail_nth: 5)
+r0 = openat$6lowpan_control(0xffffffffffffff9c, &(0x7f00000000c0), 0x2, 0x0)
+ioctl$LOOP_SET_FD(r0, 0x4c00, r0) (fail_nth: 5)
 ```
 
 #### **异步**
@@ -68,7 +92,10 @@ r0 = openat$6lowpan_control(0xffffffffffffff9c, &(0x7f00000000c0), 0x2, 0x0)ioct
 指示 **`syz-executor`** 不要等待到该调用结束而是立即继续下一个调用。
 
 ```perl
-r0 = openat(0xffffffffffffff9c, &AUTO='./file1\x00', 0x42, 0x1ff)write(r0, &AUTO="01010101", 0x4) (async)read(r0, &AUTO=""/4, 0x4)close(r0)
+r0 = openat(0xffffffffffffff9c, &AUTO='./file1\x00', 0x42, 0x1ff)
+write(r0, &AUTO="01010101", 0x4) (async)
+read(r0, &AUTO=""/4, 0x4)
+close(r0)
 ```
 
 设置 **`async`** 标志时，请注意以下注意事项：

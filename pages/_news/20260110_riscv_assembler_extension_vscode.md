@@ -64,7 +64,33 @@ riscv-asm-analyzer插件的核心技术在于其高效的指令解析算法和�
 插件采用纯JavaScript实现的指令解析引擎，无需依赖外部工具链，确保跨平台兼容性和快速响应：
 
 ```
-function disassemblebinary(binary, extension) {    // 处理32位基础指令    if (binary.length === 8) {        const opCode = binary.slice(-7); // 提取操作码（bits 6:0）        const instructionType = determineInstructionType(opCode, extension);        switch (instructionType) {            case'R-Type':                // 解析R型指令字段                const funt7 = parseField(binary, 31, 25);                const rs2 = parseField(binary, 24, 20);                const rs1 = parseField(binary, 19, 15);                const funt3 = parseField(binary, 14, 12);                const rd = parseField(binary, 11, 7);                // 根据操作码和功能码生成汇编指令                return generateRTypeAssembly(funt7, rs2, rs1, funt3, rd);            case'I-Type':                // 解析I型指令字段，包括立即数                const immI = calculateImmediateIType(binary);                const rs1I = parseField(binary, 19, 15);                const funt3I = parseField(binary, 14, 12);                const rdI = parseField(binary, 11, 7);                // 生成带立即数的汇编指令                return generateITypeAssembly(immI, rs1I, funt3I, rdI);            // ... 其他指令类型处理        }    }}
+function disassemblebinary(binary, extension) {
+    // 处理32位基础指令
+    if (binary.length === 8) {
+        const opCode = binary.slice(-7); // 提取操作码（bits 6:0）
+        const instructionType = determineInstructionType(opCode, extension);
+        switch (instructionType) {
+            case'R-Type':
+                // 解析R型指令字段
+                const funt7 = parseField(binary, 31, 25);
+                const rs2 = parseField(binary, 24, 20);
+                const rs1 = parseField(binary, 19, 15);
+                const funt3 = parseField(binary, 14, 12);
+                const rd = parseField(binary, 11, 7);
+                // 根据操作码和功能码生成汇编指令
+                return generateRTypeAssembly(funt7, rs2, rs1, funt3, rd);
+            case'I-Type':
+                // 解析I型指令字段，包括立即数
+                const immI = calculateImmediateIType(binary);
+                const rs1I = parseField(binary, 19, 15);
+                const funt3I = parseField(binary, 14, 12);
+                const rdI = parseField(binary, 11, 7);
+                // 生成带立即数的汇编指令
+                return generateITypeAssembly(immI, rs1I, funt3I, rdI);
+            // ... 其他指令类型处理
+        }
+    }
+}
 ```
 
 ### VS Code API深度集成
@@ -72,7 +98,21 @@ function disassemblebinary(binary, extension) {    // 处理32位基础指令   
 插件充分利用VS Code扩展API，提供流畅的用户体验：
 
 ```
-// 注册命令面板命令vscodecommandsregisterCommand('riscvasm-analyzer.convertBinary', async () => {    const input = await/vscodewindow.showInputBox({    prompt: 'Enter binary instruction (e.g. 0x001000EF):',        placeHolder: '32-bit or 16-bit binary instruction'});if (input) {    const binary = parseBinaryInput(input);    const assembly = disassemblebinary(binary);    // 在输出面板显示结果    const outputChannel =/vscodewindow.createOutputChannel('RISC-V Assembly');    outputChannel.appendLine(`Binary: ${binary}\nAssembly: ${assembly}`);    outputChannel.show();}});
+// 注册命令面板命令
+vscodecommandsregisterCommand('riscvasm-analyzer.convertBinary', async () => {
+    const input = await/vscodewindow.showInputBox({
+    prompt: 'Enter binary instruction (e.g. 0x001000EF):',
+        placeHolder: '32-bit or 16-bit binary instruction'
+});
+if (input) {
+    const binary = parseBinaryInput(input);
+    const assembly = disassemblebinary(binary);
+    // 在输出面板显示结果
+    const outputChannel =/vscodewindow.createOutputChannel('RISC-V Assembly');
+    outputChannel.appendLine(`Binary: ${binary}\nAssembly: ${assembly}`);
+    outputChannel.show();
+}
+});
 ```
 
 ### RISC-V指令格式深度解析
@@ -91,13 +131,17 @@ function disassemblebinary(binary, extension) {    // 处理32位基础指令   
 立即数处理是插件技术实现的关键难点之一。对于B - Type指令，插件采用以下算法计算实际偏移量：
 
 ```
-offset = ((imm[11] << 11) |    (imm[10: 5] << 5) |        (imm[4: 1] << 1) |            (imm[12] << 12)) & 0xFFFF_FFFE;
+offset = ((imm[11] << 11) |
+    (imm[10: 5] << 5) |
+        (imm[4: 1] << 1) |
+            (imm[12] << 12)) & 0xFFFF_FFFE;
 ```
 
 对于U - Type指令，插件则实现分步加载逻辑：
 
 ```
-lui x5, 0x12345 # x5 = 0x12345000addi x5, x5, 0x000 # 补全低12位 → 完整赋值
+lui x5, 0x12345 # x5 = 0x12345000
+addi x5, x5, 0x000 # 补全低12位 → 完整赋值
 ```
 
 ### 扩展指令集支持机制
@@ -105,7 +149,28 @@ lui x5, 0x12345 # x5 = 0x12345000addi x5, x5, 0x000 # 补全低12位 → 完整�
 插件通过模块化设计实现了对RISC-V扩展指令集的灵活支持：
 
 ```
-// 扩展指令集配置示例const extensions = {    'C': {        'opCodeMask': 0b11, // 16位压缩指令的操作码在最低2位        'disassembler': cExtensionDisassembler    },    'M': {        'opCodeMask': 0b1111111,        'disassembler': mExtensionDisassembler    },    // ... 其他扩展配置};// 根据配置动态加载扩展解析器function loadExtensions(selectedExtensions) {    const activeExtensions = {};    for (const ext of selectedExtensions) {        if (extensions[ext]) {            activeExtensions[ext] = extensions[ext];        }    }    return activeExtensions;}
+// 扩展指令集配置示例
+const extensions = {
+    'C': {
+        'opCodeMask': 0b11, // 16位压缩指令的操作码在最低2位
+        'disassembler': cExtensionDisassembler
+    },
+    'M': {
+        'opCodeMask': 0b1111111,
+        'disassembler': mExtensionDisassembler
+    },
+    // ... 其他扩展配置
+};
+// 根据配置动态加载扩展解析器
+function loadExtensions(selectedExtensions) {
+    const activeExtensions = {};
+    for (const ext of selectedExtensions) {
+        if (extensions[ext]) {
+            activeExtensions[ext] = extensions[ext];
+        }
+    }
+    return activeExtensions;
+}
 ```
 
 ## 四、应用场景：让开发更高效
