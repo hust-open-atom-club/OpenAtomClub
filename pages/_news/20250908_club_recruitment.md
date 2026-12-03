@@ -2,6 +2,7 @@
 title: 2025华科开放原子开源俱乐部招新
 layout: splash
 excerpt: 2025-09-11
+date: 2025-09-11
 header:
   overlay_image: /assets/images/index.jpg
   overlay_filter: 0.25

@@ -2,6 +2,7 @@
 title: "第一届模糊测试理论与工具实践开源工坊"
 layout: splash
 excerpt: "2024-3-31"
+date: 2024-03-31
 header:
   overlay_image: /assets/images/index.jpg
   overlay_filter: 0.25

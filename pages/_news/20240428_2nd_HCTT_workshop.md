@@ -2,6 +2,7 @@
 title: "HCTT第二次开源工坊来啦！"
 layout: splash
 excerpt: "2024-4-28"
+date: 2024-04-28
 header:
   overlay_image: /assets/images/index.jpg
   overlay_filter: 0.25

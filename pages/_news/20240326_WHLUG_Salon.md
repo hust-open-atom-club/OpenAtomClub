@@ -2,6 +2,7 @@
 title: "WHLUG线下沙龙圆满成功|干货满满，精彩回顾"
 layout: splash
 excerpt: "2024-3-26"
+date: 2024-03-26
 header:
   overlay_image: /assets/images/index.jpg
   overlay_filter: 0.25

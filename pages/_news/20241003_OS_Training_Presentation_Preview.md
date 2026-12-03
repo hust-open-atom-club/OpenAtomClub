@@ -2,6 +2,7 @@
 title: "开源操作系统训练营-华科大线上宣讲系列活动"
 layout: splash
 excerpt: "2024-10-03"
+date: 2024-10-03
 header:
   overlay_image: /assets/images/index.jpg
   overlay_filter: 0.25

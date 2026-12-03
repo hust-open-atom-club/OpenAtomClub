@@ -2,6 +2,7 @@
 title: "线下沙龙：2024年秋冬季开源操作系统训练营报名开启"
 layout: splash
 excerpt: "2024-9-26"
+date: 2024-09-26
 header:
   overlay_image: /assets/images/index.jpg
   overlay_filter: 0.25

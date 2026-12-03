@@ -2,6 +2,7 @@
 title: "第三届模糊测试理论与工具实践开源工坊"
 layout: splash
 excerpt: "2024-5-19"
+date: 2024-05-19
 header:
   overlay_image: /assets/images/index.jpg
   overlay_filter: 0.25

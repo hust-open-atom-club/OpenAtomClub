@@ -2,6 +2,7 @@
 title: 俱乐部指南｜如何从普通成员晋级骨干成员
 layout: splash
 excerpt: 2025-09-25
+date: 2025-09-25
 header:
   overlay_image: /assets/images/index.jpg
   overlay_filter: 0.25

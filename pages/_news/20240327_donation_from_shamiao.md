@@ -2,6 +2,7 @@
 title: "爱心涌动，温暖同行|感谢沙渺学长慷慨捐赠"
 layout: splash
 excerpt: "2024-3-27"
+date: 2024-03-27
 header:
   overlay_image: /assets/images/index.jpg
   overlay_filter: 0.25

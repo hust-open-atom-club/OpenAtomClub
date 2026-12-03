@@ -2,6 +2,7 @@
 title: "Introduction to HUST OpenAtom Open Source Club"
 layout: splash
 excerpt: "2025-8-14"
+date: 2025-08-14
 header:
   overlay_image: /assets/images/index.jpg
   overlay_filter: 0.25

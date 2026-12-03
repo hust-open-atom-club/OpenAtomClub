@@ -2,6 +2,7 @@
 title: GitHub前端项目部署到Netlify的教程
 layout: splash
 excerpt: 2025-09-12
+date: 2025-09-12
 header:
   overlay_image: /assets/images/index.jpg
   overlay_filter: 0.25
