@@ -83,6 +83,8 @@ https://hust.openatom.club/assets/dsh-plugins/index.json
 | dsh-context | 包内 `icon.svg`（0.90.0） | Apache-2.0 |
 | dsh-delete-session | 上游仓库没有图标，暂用字母占位 | — |
 | dsh-plugin-input-history | 上游仓库没有图标，暂用字母占位 | — |
+| dsh-live-token-stats | 上游仓库没有图标，暂用字母占位 | — |
+| dsh-wsl-workspace | 上游仓库没有图标，暂用字母占位 | — |
 
 图标素材的版权归各自作者，这里随索引一起托管在 `hust.openatom.club`，避免依赖 jsDelivr / raw.githubusercontent 的连通性。上游更新图标时替换同名文件即可；内联 `data:` 图标和绝对 https 地址也支持。
 
