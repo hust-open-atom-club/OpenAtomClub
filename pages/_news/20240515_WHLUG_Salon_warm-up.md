@@ -2,6 +2,7 @@
 title: "WHLUG报名开启！5月25日（周六）我们华中科技大学主校区见"
 layout: splash
 excerpt: "2024-5-15"
+date: 2024-05-15
 header:
   overlay_image: /assets/images/index.jpg
   overlay_filter: 0.25

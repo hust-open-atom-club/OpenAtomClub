@@ -2,6 +2,7 @@
 title: 2025年“开源安全奖励计划”工作正式启动！
 layout: splash
 excerpt: 2025-10-14
+date: 2025-10-14
 header:
   overlay_image: /assets/images/index.jpg
   overlay_filter: 0.25

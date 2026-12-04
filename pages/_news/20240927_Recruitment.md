@@ -2,6 +2,7 @@
 title: "俱乐部招新 2024"
 layout: splash
 excerpt: "2024-9-27"
+date: 2024-09-27
 header:
   overlay_image: /assets/images/index.jpg
   overlay_filter: 0.25

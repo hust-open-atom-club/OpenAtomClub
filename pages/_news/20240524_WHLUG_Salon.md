@@ -2,6 +2,7 @@
 title: "Deepin&华中科技大学，一场技术盛宴等你来"
 layout: splash
 excerpt: "2024-5-24"
+date: 2024-05-24
 header:
   overlay_image: /assets/images/index.jpg
   overlay_filter: 0.25

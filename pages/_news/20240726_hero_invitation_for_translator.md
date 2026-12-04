@@ -2,6 +2,7 @@
 title: "华中科技大学开放原子开源俱乐部翻译'英雄帖'"
 layout: splash
 excerpt: "2024-7-26"
+date: 2024-07-26
 header:
   overlay_image: /assets/images/index.jpg
   overlay_filter: 0.25

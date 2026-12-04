@@ -2,6 +2,7 @@
 title: "华科大线上宣讲-开源社区维护者大揭秘第一期"
 layout: splash
 excerpt: "2024-10-06"
+date: 2024-10-06
 header:
   overlay_image: /assets/images/index.jpg
   overlay_filter: 0.25

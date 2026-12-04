@@ -2,6 +2,7 @@
 title: "RustSBI第20次开源工坊来啦！"
 layout: splash
 excerpt: "2024-5-12"
+date: 2024-05-12
 header:
   overlay_image: /assets/images/index.jpg
   overlay_filter: 0.25

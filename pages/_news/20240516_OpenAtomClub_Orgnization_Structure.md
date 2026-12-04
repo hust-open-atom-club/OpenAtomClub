@@ -2,6 +2,7 @@
 title: "华科开放原子开源俱乐部最新组织架构公示"
 layout: splash
 excerpt: "2024-5-16"
+date: 2024-05-16
 header:
   overlay_image: /assets/images/index.jpg
   overlay_filter: 0.25

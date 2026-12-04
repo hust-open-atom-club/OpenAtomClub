@@ -2,6 +2,7 @@
 title: "开源交流新据点：Discord 社区上线啦"
 layout: splash
 excerpt: "2025-08-28"
+date: 2025-08-28
 header:
   overlay_image: /assets/images/20250828_Discord/20250828_Discord_discord_what-is-discord.jpg
   overlay_filter: 0.25
@@ -93,5 +94,5 @@ Discord 的服务器—频道—模块三层结构，让讨论更加有序：无
 
 
 
-文稿、排版|袁令羲
-校对|慕冬亮
+文稿、排版\|袁令羲
+校对\|慕冬亮

@@ -2,6 +2,7 @@
 title: "华科大线上宣讲-第一期精彩回顾"
 layout: splash
 excerpt: "2024-10-09"
+date: 2024-10-09
 header:
   overlay_image: /assets/images/index.jpg
   overlay_filter: 0.25

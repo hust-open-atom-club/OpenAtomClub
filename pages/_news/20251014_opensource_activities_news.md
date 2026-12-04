@@ -2,6 +2,7 @@
 title: 开源活动速递 (2025年10月05日)
 layout: splash
 excerpt: 2025-10-14
+date: 2025-10-14
 header:
   overlay_image: /assets/images/index.jpg
   overlay_filter: 0.25
