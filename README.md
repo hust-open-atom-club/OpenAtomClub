@@ -20,6 +20,22 @@
 </div>
 这属于华中科技大学开放原子开源俱乐部的官网页面。
 
+## DSH 插件源
+
+本站托管了俱乐部维护的 [DeepSeek Harness（DSH）](https://github.com/deepseek-ai/deepseek-harness) 插件索引，收录俱乐部自研的插件和同学常用的社区插件，清单见 <https://hust.openatom.club/plugins/dsh/>。
+
+在 DSH 里添加索引源：
+
+1. 打开 **插件** 页面，在 **实验性插件** 下开启 **自定义插件索引**。
+2. 切换到 **发现** 标签，点击 **添加索引源**。
+3. 粘贴下面的地址并确认，之后就能在「发现」里浏览和安装插件。
+
+   ```text
+   https://hust.openatom.club/assets/dsh-plugins/index.json
+   ```
+
+收录新插件的方法见 [`assets/dsh-plugins/README.md`](assets/dsh-plugins/README.md)。
+
 ## 添加与修改页面
 
 本网站采用 [Minimal Mistakes 主题](https://mmistakes.github.io/minimal-mistakes/)，各自定义项目参见主题的文档。
@@ -30,15 +46,4 @@
 
 ## 本地预览与构建
 
-1. 安装 Ruby 开发环境：根据[Ruby安装-菜鸟教程](https://www.runoob.com/ruby/ruby-installation-windows.html) 安装 Ruby，运行`gem install bundler`
-2. 运行 `bundle install --path=vendor/bundle` 以安装依赖的软件包
-3. 运行 `bundle exec jekyll serve`，此时即可在 <http://localhost:4000/> 预览网站
-4. 编译整个网站的命令为
-
-   ```shell
-   bundle exec jekyll build
-   ```
-
-   在命令行末尾添加 `--profile` 可以查看编译性能分析（每个源文件耗时），添加 `--trace` 可以在出错时输出 stack trace
-
-   正式部署时需要添加环境变量 `JEKYLL_ENV=production`，详情请见 GitHub Actions 的 workflow 配置
+安装好 Ruby 和 Bundler 后，运行 `bundle install` 安装依赖，再运行 `bundle exec jekyll serve` 即可在 <http://localhost:4000/> 预览网站。Ruby 版本要求、构建参数和正式部署流程见 [`docs/development.md`](docs/development.md)。
