@@ -55,7 +55,7 @@ header:
 
 - **Include administrators** (对管理员也生效，强烈推荐！)
 
-注意，目前最新的 **Github** 分支保护规则（**Ruleset**）中，"Include administrators"功能被 **白名单（bypass）** 取代了，**白名单**为空，默认对所有人生效。
+注意，目前最新的 **Github** 分支保护规则（**Ruleset**）中，\"Include administrators\"功能被 **白名单（bypass）** 取代了，**白名单**为空，默认对所有人生效。
 
 ![](/assets/images/20260315_github_branch_protection_rule/img-06.webp)
 

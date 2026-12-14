@@ -41,11 +41,11 @@ header:
 
 或者直接将飞书 Webhook URL 中的 "open.feushu.cn" 替换为 "webhook.zeabur.app"。
 
-确保填写无误后，在"Content Type"行，选择"application/json"，在推送的事件上，建议勾选“Send me everything”，根据需要完成该界面的其他配置，图中仅为参考。
+确保填写无误后，在\"Content Type\"行，选择\"application/json\"，在推送的事件上，建议勾选“Send me everything”，根据需要完成该界面的其他配置，图中仅为参考。
 
 ![](/assets/images/20251126_repo2lark_webhook_part_2/img-06.webp)
 
-最后点击"Add webhook"，完成 Github 的配置。
+最后点击\"Add webhook\"，完成 Github 的配置。
 
 ## Webhook 转发测试
 

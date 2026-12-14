@@ -38,7 +38,7 @@ header:
 
 ## 二、使用教程：三步上手
 
-1. 安装插件：打开VS Code，在扩展市场中搜索"riscv-asm-analyzer"，点击安装并重启编辑器。
+1. 安装插件：打开VS Code，在扩展市场中搜索\"riscv-asm-analyzer\"，点击安装并重启编辑器。
 
 ![](/assets/images/20260110_riscv_assembler_extension_vscode/img-01.webp)
 

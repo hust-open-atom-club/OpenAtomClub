@@ -1,5 +1,5 @@
 ---
-title: "Linus Torvalds 重申 Linux 内核并不是\"反 AI\"项目或“社会运动”式项目"
+title: "Linus Torvalds 重申 Linux 内核并不是“反 AI”项目或“社会运动”式项目"
 layout: splash
 excerpt: "2026-07-16"
 date: 2026-07-16
