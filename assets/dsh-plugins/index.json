@@ -133,8 +133,8 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1796045897,
+          "version": "0.2.0",
+          "publishTimestamp": 1797216462,
           "source": {
             "type": "npm"
           },
@@ -254,13 +254,13 @@
       },
       "versions": [
         {
-          "version": "0.94.0",
-          "publishTimestamp": 1797034061,
+          "version": "0.95.0",
+          "publishTimestamp": 1797180478,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.2.3-alpha.4"
+            "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.3.0-rc.1"
           }
         }
       ]
@@ -295,46 +295,8 @@
       },
       "versions": [
         {
-          "version": "0.5.6",
-          "publishTimestamp": 1797078404,
-          "source": {
-            "type": "npm"
-          },
-          "engines": {}
-        }
-      ]
-    },
-    {
-      "name": "@huanlin/dsh-plugin-input-history",
-      "title": {
-        "zh": "输入历史",
-        "en": "Input history"
-      },
-      "description": {
-        "zh": "在输入框里用上下方向键翻看最近发送过的消息，跨会话持久保存。",
-        "en": "Terminal-style prompt history: ArrowUp/ArrowDown recalls recent messages, persisted across sessions."
-      },
-      "icon": "icons/dsh-plugin-input-history.svg",
-      "author": "HuanLinOTO",
-      "homepage": "https://github.com/HuanLinOTO/dsh-plugin-input-history",
-      "repository": {
-        "url": "https://github.com/HuanLinOTO/dsh-plugin-input-history"
-      },
-      "metadata": {
-        "keywords": [
-          "history",
-          "composer"
-        ],
-        "labels": [
-          "ui"
-        ],
-        "sortKeys": {},
-        "category": "community"
-      },
-      "versions": [
-        {
-          "version": "0.4.2",
-          "publishTimestamp": 1792307563,
+          "version": "0.5.7",
+          "publishTimestamp": 1797093681,
           "source": {
             "type": "npm"
           },
@@ -374,8 +336,8 @@
       },
       "versions": [
         {
-          "version": "0.4.10",
-          "publishTimestamp": 1796830743,
+          "version": "0.4.11",
+          "publishTimestamp": 1797143359,
           "source": {
             "type": "npm"
           },
