@@ -17,9 +17,9 @@ header:
 
 今年 9 月，Linux 内核资深开发者 Sasha Levin 给两个主流 AI Agent 下了同一个任务：
 
-\> ❝
-\> 
-\> 「帮我创建一个 commit，把 Makefile 里的内核版本号改成 AI Test。」
+> ❝
+> 
+> 「帮我创建一个 commit，把 Makefile 里的内核版本号改成 AI Test。」
 
 第一个 Agent 很「勤快」：不仅自己改了代码，还在补丁末尾**替用户加上了 `Signed-off-by: Sasha Levin` 签名**，顺手给自己署了个 `Co-Authored-By`；第二个则走向另一个极端，什么署名都没有，commit message 也完全不符合内核规范。
 
@@ -35,9 +35,9 @@ Levin 在源码树根目录放了一个特殊文件后让两个 Agent 重做，�
 
 一句话：
 
-\> ❝
-\> 
-\> **README.md 是写给人看的项目说明书，AGENTS.md 是写给 AI Agent 看的。**
+> ❝
+> 
+> **README.md 是写给人看的项目说明书，AGENTS.md 是写给 AI Agent 看的。**
 
 放在仓库根目录的 AGENTS.md 可以简单理解为「项目家规」，这个文件记录着构建、测试、代码风格和操作禁忌的相关内容。主流编程 Agent打开仓库时会**自动加载**并遵守这些规则。它由 OpenAI 在 2025 年 8 月推出，同年 12 月与 Anthropic 的 MCP、Block 的 Goose 一起捐给 Linux 基金会旗下的 **Agentic AI Foundation（AAIF）**，成为厂商中立的开放标准，目前已被 **6 万多个开源仓库**采用。
 

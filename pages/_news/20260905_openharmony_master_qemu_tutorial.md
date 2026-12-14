@@ -17,9 +17,9 @@ OpenHarmony 主线代码持续演进。除了固定的 Release 版本外，OpenH
 
 本文记录如何从 OpenHarmony CI 获取 `master` 分支的一次成功滚动构建，提取其中的系统镜像，配置 QEMU 运行环境，并完成虚拟机启动和基本验证。
 
-\> ❝
-\> 
-\> 特别注意：本文使用的是 `master` 分支滚动构建产物，不是固定的 OpenHarmony Release 版本。由于 `master` 会持续变化，因此不一定保证实验过程可以对应所有版本。文中会记录构建实例标识、构建时间、Pipeline ID 以及 manifest 快照和校验值。
+> ❝
+> 
+> 特别注意：本文使用的是 `master` 分支滚动构建产物，不是固定的 OpenHarmony Release 版本。由于 `master` 会持续变化，因此不一定保证实验过程可以对应所有版本。文中会记录构建实例标识、构建时间、Pipeline ID 以及 manifest 快照和校验值。
 
 ## 第一部分 准备镜像
 
@@ -67,9 +67,9 @@ OpenHarmony 主线代码持续演进。除了固定的 Release 版本外，OpenH
 | QEMU 安装目录 | D:\Program Files\qemu |
 | QEMU 虚拟机内存 | 4 GiB |
 
-\> ❝
-\> 
-\> 特别注意：本次从 OpenHarmony 每日构建的 `master` 渠道下载的是原始编译产物，该产物解压后预计包含 **300 万余个文件**，展开后的数据规模约为 **120 GB**。因此，开始下载前建议确认目标磁盘至少有 **250 GB 可用空间**。
+> ❝
+> 
+> 特别注意：本次从 OpenHarmony 每日构建的 `master` 渠道下载的是原始编译产物，该产物解压后预计包含 **300 万余个文件**，展开后的数据规模约为 **120 GB**。因此，开始下载前建议确认目标磁盘至少有 **250 GB 可用空间**。
 
 ### 二、提取系统镜像
 
@@ -241,9 +241,9 @@ C:\Users\<用户名>\AppData\Local\OpenHarmony\QEMU\State\instances\arm64_linux_
 python $launcher --profile $profile --images $images --qemu-dir $qemuDir --disk-cache writeback run --instance 00 --display sdl
 ```
 
-\> ❝
-\> 
-\> 特别注意：部分 Windows 环境中，启动器创建 qcow2 文件后会设置 Unix 风格的 `600` 权限。此设置可能使 QEMU 进程无法读取 overlay，启动时出现“Image is not in qcow2 format”或“拒绝访问”等误导性提示。此时先不要删除或重建镜像，可对当前实例目录补充当前用户的修改权限：
+> ❝
+> 
+> 特别注意：部分 Windows 环境中，启动器创建 qcow2 文件后会设置 Unix 风格的 `600` 权限。此设置可能使 QEMU 进程无法读取 overlay，启动时出现“Image is not in qcow2 format”或“拒绝访问”等误导性提示。此时先不要删除或重建镜像，可对当前实例目录补充当前用户的修改权限：
 
 ```
 $instanceDir = 'C:\Users\HP-Pro\AppData\Local\OpenHarmony\QEMU\State\instances\arm64_linux_full\90d2c95385c3d933\00'
@@ -313,10 +313,10 @@ python $launcher --profile $profile --images $images --qemu-dir $qemuDir reset -
 
 完成启动、HDC 连接和日志检查后，即可进入软件安装、功能验证或问题复现步骤。
 
-\> ❝
-\> 
-\> 排错提示：`icacls` 的 `/T` 参数后面不要输入全角符号。例如把 `/T` 误写成 `/T、`（全角顿号）会直接报 `Invalid parameter "/T、"`，导致授权命令没有真正执行。另外 `$env:USERNAME` 有时只返回短账号名（如 `HP-Pro`），对部分域/管理员环境应改用上面的 `[System.Security.Principal.WindowsIdentity]::GetCurrent().Name` 以取得完整账号（如 `HP\HP-Pro`）。
+> ❝
+> 
+> 排错提示：`icacls` 的 `/T` 参数后面不要输入全角符号。例如把 `/T` 误写成 `/T、`（全角顿号）会直接报 `Invalid parameter "/T、"`，导致授权命令没有真正执行。另外 `$env:USERNAME` 有时只返回短账号名（如 `HP-Pro`），对部分域/管理员环境应改用上面的 `[System.Security.Principal.WindowsIdentity]::GetCurrent().Name` 以取得完整账号（如 `HP\HP-Pro`）。
 
-\> ❝
-\> 
-\> 注意：启动器默认对每个 qcow2 驱动使用 `cache=none`（即 Windows 上的 O\_DIRECT 直写）。在部分 Windows 环境下，`qemu-img info` 能正常识别镜像文件，但 `qemu-system` 用 `cache=none` 打开时却报 `Image is not in qcow2 format`，这是 O\_DIRECT 直写与 qcow2/raw backing 组合不兼容所致。加 `--disk-cache writeback` 改为回写缓存即可稳定启动；`writeback` 会在 QEMU 关闭时把写入刷到磁盘，不推荐用 `unsafe`，因为存在数据丢失风险。备选方案是设置环境变量 `QEMU_DISK_CACHE=writeback`。
+> ❝
+> 
+> 注意：启动器默认对每个 qcow2 驱动使用 `cache=none`（即 Windows 上的 O\_DIRECT 直写）。在部分 Windows 环境下，`qemu-img info` 能正常识别镜像文件，但 `qemu-system` 用 `cache=none` 打开时却报 `Image is not in qcow2 format`，这是 O\_DIRECT 直写与 qcow2/raw backing 组合不兼容所致。加 `--disk-cache writeback` 改为回写缓存即可稳定启动；`writeback` 会在 QEMU 关闭时把写入刷到磁盘，不推荐用 `unsafe`，因为存在数据丢失风险。备选方案是设置环境变量 `QEMU_DISK_CACHE=writeback`。

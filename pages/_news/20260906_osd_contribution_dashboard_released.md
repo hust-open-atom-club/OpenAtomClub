@@ -9,7 +9,7 @@ header:
   overlay_filter: 0.25
 ---
 
-\> 想知道俱乐部最近在 GitHub 上忙些什么，打开 Open Source Dashboard 就能看到各个 SIG 的更新和新贡献者的参与记录。
+> 想知道俱乐部最近在 GitHub 上忙些什么，打开 Open Source Dashboard 就能看到各个 SIG 的更新和新贡献者的参与记录。
 
 平时查看 GitHub，我们很容易注意到某个仓库刚合并的 PR，却不容易了解整个俱乐部一段时间内的协作情况。为此，俱乐部开发并开源了 Open Source Dashboard，将组织内各项目的公开数据集中展示。
 

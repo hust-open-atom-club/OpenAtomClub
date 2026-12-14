@@ -13,22 +13,21 @@ Linux内核高校贡献排行榜，是由我们华中科技大学开放原子俱
 
 （注：部分高校的内核贡献者不一定使用学校域名提交内核补丁，例如，我们俱乐部指导教师慕冬亮老师最早开始做贡献使用的是 Gmail，后续才改成了华科邮箱。因此本站根据高校域名进行统计,难免有所疏漏,最终排名仅供参考）。
 
-\> **如何查看榜单：  
-\> **
-\> 
-\> 直接访问榜单网址：[https://edurank.hust.openatom.club/](https://edurank.hust.openatom.club/)
+> **如何查看榜单：**
+> 
+> 直接访问榜单网址：[https://edurank.hust.openatom.club/](https://edurank.hust.openatom.club/)
 
-\> **开源仓库地址：**[https://github.com/hust-open-atom-club/linux-edu-rank](https://github.com/hust-open-atom-club/linux-edu-rank)
+> **开源仓库地址：**[https://github.com/hust-open-atom-club/linux-edu-rank](https://github.com/hust-open-atom-club/linux-edu-rank)
 
-\> **如何在本地运行该仓库：**
-\> 
-\> 克隆仓库，并在本地运行指令：
+> **如何在本地运行该仓库：**
+> 
+> 克隆仓库，并在本地运行指令：
 
 ```
 ./linux-statistic.py --path /path/to/linux-kernel-repo --branch BRANCH_NAME --repo DISPLAY_REPO_NAME
 ```
 
-\> 相关结果将以 result.json 文件和 detail 文件夹的形式保存，通过本地浏览器查看  
+> 相关结果将以 result.json 文件和 detail 文件夹的形式保存，通过本地浏览器查看  
 
 ![](/assets/images/20240730_linux_kernel_university_contribution_ranking/img-01.webp)
 

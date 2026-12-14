@@ -70,7 +70,7 @@ AI 不是替你学，而是帮你省——省下来的时间，留给理解 ret2
 
 ## 🚀 快速上手与实战演示
 
-\> 使用 Codex 开始做题前，先点击平台关卡页面的 **Start** 按钮启动题目，确保 SSH 连接通畅。
+> 使用 Codex 开始做题前，先点击平台关卡页面的 **Start** 按钮启动题目，确保 SSH 连接通畅。
 
 将仓库作为 Codex Skill 加载后，只需在对话中提及 pwn.hust.college 的关卡，Skill 就会自动接管全流程。以下是我们用一道实际题目做的完整演示。
 
@@ -98,9 +98,9 @@ scp -i ~/.ssh/key scripts/recon.sh hacker@pwn.cse.hust.edu.cn:/home/hacker/
 ssh -i ~/.ssh/key hacker@pwn.cse.hust.edu.cn 'bash /home/hacker/recon.sh'
 ```
 
-\> 项目地址
-\> 
-\> [https://github.com/hust-open-atom-club/pwnhustcollege\_skill](https://github.com/hust-open-atom-club/pwnhustcollege_skill)
+> 项目地址
+> 
+> [https://github.com/hust-open-atom-club/pwnhustcollege\_skill](https://github.com/hust-open-atom-club/pwnhustcollege_skill)
 
 如果你在 pwn.hust.college 上感到做题卡在了"搬砖"环节，不妨试下 pwnhustcollege\_skill。它不是要替你做题，而是帮你跳过最耗时的重复操作，把精力留给真正值得思考的部分——也许这就是你从"跑命令"到"想原理"的转折点。
 

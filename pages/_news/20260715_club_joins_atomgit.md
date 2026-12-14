@@ -9,7 +9,7 @@ header:
   overlay_filter: 0.25
 ---
 
-\> 多一个平台，多一条道路——让更多人更顺畅地参与开源。
+> 多一个平台，多一条道路——让更多人更顺畅地参与开源。
 
 ---
 
@@ -45,7 +45,7 @@ AtomGit 是开放原子开源基金会的官方托管平台，近两年在 CI/CD
 
 ## 三、启动 AtomGit 首个项目：AtomGit CLI
 
-\> 让命令行成为 AtomGit 的高效入口。
+> 让命令行成为 AtomGit 的高效入口。
 
 除了同步现有仓库，我们还在 AtomGit 上启动了首个原创项目——**AtomGit CLI**（命令行工具 `ag`）。
 
@@ -78,13 +78,13 @@ cd atomgit-cli && make build
 
 项目完全开源，欢迎 Star、试用和贡献代码！现在项目已经进入测试阶段，我们需要测试人员对项目功能进行细节而全面的测评，有兴趣的开发者可以通过邮箱联系我们。
 
-\> 📌 项目地址：[https://atomgit.com/hust-open-atom-club/atomgit-cli](https://atomgit.com/hust-open-atom-club/atomgit-cli)
-\> 
-\> 📌 联系邮箱：opensource@openatom.club
+> 📌 项目地址：[https://atomgit.com/hust-open-atom-club/atomgit-cli](https://atomgit.com/hust-open-atom-club/atomgit-cli)
+> 
+> 📌 联系邮箱：opensource@openatom.club
 
 此外，我们还基于 `ag` CLI 构建了 **AtomGit Skills**——一套面向 AI 编码助手的可复用技能包，覆盖「计划 Issue → 实现代码 → 审查 PR」的完整开发流水线，让 AI 助手能够直接通过 `ag` 驱动 AtomGit 平台完成协作任务。欢迎一同探索 AI + 开源协作的更多可能 🚀
 
-\> 📌 项目地址：[https://atomgit.com/hust-open-atom-club/atomgit-skills](https://atomgit.com/hust-open-atom-club/atomgit-skills)
+> 📌 项目地址：[https://atomgit.com/hust-open-atom-club/atomgit-skills](https://atomgit.com/hust-open-atom-club/atomgit-skills)
 
 ---
 
@@ -99,7 +99,7 @@ cd atomgit-cli && make build
 | 提交 PR | Fork → 开发 → 向 AtomGit 仓库发起 Pull Request |
 | 查看文档 | 各仓库 README 已同步更新 |
 
-\> 💡 原有参与渠道保持畅通，你可以在任意平台提交反馈，我们都会及时处理。
+> 💡 原有参与渠道保持畅通，你可以在任意平台提交反馈，我们都会及时处理。
 
 ---
 
@@ -113,8 +113,8 @@ cd atomgit-cli && make build
 
 ---
 
-\> 📌 俱乐部 AtomGit 主页：[https://atomgit.com/hust-open-atom-club](https://atomgit.com/hust-open-atom-club)
-\> 
-\> 📌 如有任何问题，欢迎通过 Issue 或俱乐部官方渠道联系我们。
+> 📌 俱乐部 AtomGit 主页：[https://atomgit.com/hust-open-atom-club](https://atomgit.com/hust-open-atom-club)
+> 
+> 📌 如有任何问题，欢迎通过 Issue 或俱乐部官方渠道联系我们。
 
 Assisted-by:Deepseek-V4-Pro

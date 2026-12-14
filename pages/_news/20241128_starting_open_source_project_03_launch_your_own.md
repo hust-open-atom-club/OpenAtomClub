@@ -9,9 +9,9 @@ header:
   overlay_filter: 0.25
 ---
 
-\> ”
-\> 
-\> 即使你没有很好的时间来开源你的工作。你也可以开源一个想法，正在进行中的工作，或是关闭了多年的源码。
+> ”
+> 
+> 即使你没有很好的时间来开源你的工作。你也可以开源一个想法，正在进行中的工作，或是关闭了多年的源码。
 
 一般来说，如果你乐意于他人对你工作的查看和反馈，你就应该开源你的项目。
 
@@ -76,9 +76,9 @@ header:
 
 例如，[Active Admin](https://github.com/activeadmin/activeadmin/) 以这样的方式开始它的[贡献指南](https://github.com/activeadmin/activeadmin/blob/HEAD/CONTRIBUTING.md)：
 
-\> ”
-\> 
-\> 首先， 非常感谢你考虑为 Active Admin 贡献帮助。正是你这样的人使 Active Admin 成为一个很棒的工具。
+> ”
+> 
+> 首先， 非常感谢你考虑为 Active Admin 贡献帮助。正是你这样的人使 Active Admin 成为一个很棒的工具。
 
 在你项目开始的初期，你的贡献文件可以很简单。你应该经常解释如何提交错误和文件问题，以及关于如何作出贡献的技术问题（例如测试）。
 

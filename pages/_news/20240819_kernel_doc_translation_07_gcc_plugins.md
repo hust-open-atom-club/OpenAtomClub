@@ -37,17 +37,17 @@ GCC 插件的设计目的是提供一个场所，用于试验 GCC 或 Clang 上�
 
 **$(src)/scripts/gcc-plugins**
 
-\> 这是 GCC 插件的目录。
+> 这是 GCC 插件的目录。
 
 **$(src)/scripts/gcc-plugins/gcc-common.h**
 
-\> 这是 GCC 插件的兼容性头文件。应始终包含它，而不是单独的 GCC 头文件。
+> 这是 GCC 插件的兼容性头文件。应始终包含它，而不是单独的 GCC 头文件。
 
 `(src)/scripts/gcc-plugins/gcc-generate-gimple-pass.h`,
 
 **(src)/scripts/gcc-plugins/gcc-generate-ipa-pass.h,`(src)/scripts/gcc-plugins/gcc-generate-simple_ipa-pass.h`,(src)/scripts/gcc-plugins/gcc-generate-rtl-pass.h**
 
-\> 这些头文件可以自动生成 GIMPLE、SIMPLE\_IPA、IPA 和 RTL passes 的注册结构。与手动创建结构相比，它们更受欢迎。
+> 这些头文件可以自动生成 GIMPLE、SIMPLE\_IPA、IPA 和 RTL passes 的注册结构。与手动创建结构相比，它们更受欢迎。
 
 ## 用法
 

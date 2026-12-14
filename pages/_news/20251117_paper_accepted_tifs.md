@@ -74,12 +74,12 @@ CCRYPT、LIBHYDROGEN 和 LIBXCRYPT 的 CCAEGIS 成本与基线对比
 
 ## 论文信息
 
-\> **Shiqi Liu, Zhouqi Jiang, Jie Wang, Wei Zhou, Kun Sun, Zhaohui Chen, Yulai Xie (2025). More Granular, Less Trust: Enforcing Intra-Process Isolation with Arm CCA in an Untrusted Management Environment. TIFS ’25.**
+> **Shiqi Liu, Zhouqi Jiang, Jie Wang, Wei Zhou, Kun Sun, Zhaohui Chen, Yulai Xie (2025). More Granular, Less Trust: Enforcing Intra-Process Isolation with Arm CCA in an Untrusted Management Environment. TIFS ’25.**
 
 ### 结语
 
 本次论文成功发表，充分彰显了我校开放原子开源俱乐部师生团队扎实的学术功底与专业素养。我们热切期待，未来能有更多优秀科研项目依托俱乐部平台落地生根、茁壮成长，结出累累硕果。
 
-\> **「华科开放原子开源俱乐部」是一个致力于促进开源文化发展、贡献优秀开源软件的活跃社区，我们坚信开源文化的重要性，相信共同的开源目标将会使我们变得更加强大和有影响力。因此，我们积极投入人力物力开展开源操作系统社区贡献，引导学校老师学生参与开源活动，向开源社区做出自己的贡献。**
+> **「华科开放原子开源俱乐部」是一个致力于促进开源文化发展、贡献优秀开源软件的活跃社区，我们坚信开源文化的重要性，相信共同的开源目标将会使我们变得更加强大和有影响力。因此，我们积极投入人力物力开展开源操作系统社区贡献，引导学校老师学生参与开源活动，向开源社区做出自己的贡献。**
 
-\> **「RustSBI」是针对国产 RISC-V 架构的安全引导程序，性能指标优异、安全性高，可完成安全引导、内核调试和可信环境等多项功能，将获得物联网、人造卫星和服务器等关键安全领域应用。RustSBI 适用于裸机固件、虚拟化软件和模拟器的开发工作，具有大模型 Agent 项目模块，可有效提升系统软件开发者的开发效率。RustSBI已被RISC-V 国际标准收录为 RISC-V SBI 接口的参考实现，其实现编号为 4。**
+> **「RustSBI」是针对国产 RISC-V 架构的安全引导程序，性能指标优异、安全性高，可完成安全引导、内核调试和可信环境等多项功能，将获得物联网、人造卫星和服务器等关键安全领域应用。RustSBI 适用于裸机固件、虚拟化软件和模拟器的开发工作，具有大模型 Agent 项目模块，可有效提升系统软件开发者的开发效率。RustSBI已被RISC-V 国际标准收录为 RISC-V SBI 接口的参考实现，其实现编号为 4。**
