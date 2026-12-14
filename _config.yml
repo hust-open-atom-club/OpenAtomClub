@@ -151,7 +151,9 @@ footer:
 
 
 # Reading Files
-include: ["_pages","_news","_wiki"]
+# Only _pages needs to be force-included. _news and _wiki are collections: listing them here makes
+# Jekyll read their files as ordinary pages too, publishing every article a second time under /pages/.
+include: ["_pages"]
 exclude:
   - "*.sublime-project"
   - "*.sublime-workspace"
