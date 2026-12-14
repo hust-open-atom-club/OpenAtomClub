@@ -77,12 +77,11 @@ https://hust.openatom.club/assets/dsh-plugins/index.json
 | 插件 | 图标来源 | 许可 |
 |---|---|---|
 | dsh-plugin-atomgit-cli | 包内 `icon.svg`（0.1.2） | MulanPSL-2.0 |
-| dsh-plugin-pwnhustcollege | 包内 `icon.svg`（0.1.0） | GPL-3.0-only |
+| dsh-plugin-pwnhustcollege | 包内 `icon.svg`（0.2.0） | GPL-3.0-only |
 | dsh-plugin-ima-skills | 包内 `icon.svg`（0.2.1） | MIT |
 | dsh-plugin-pinned-sessions | 包内 `icon.svg`（0.1.1 起随包发布，与仓库 commit 33f8046 一致） | MulanPSL-2.0 |
-| dsh-context | 包内 `icon.svg`（0.90.0） | Apache-2.0 |
+| dsh-context | 包内 `icon.svg`（0.95.0） | Apache-2.0 |
 | dsh-delete-session | 上游仓库没有图标，暂用字母占位 | — |
-| dsh-plugin-input-history | 上游仓库没有图标，暂用字母占位 | — |
 | dsh-live-token-stats | 上游仓库没有图标，暂用字母占位 | — |
 | dsh-wsl-workspace | 上游仓库没有图标，暂用字母占位 | — |
 
