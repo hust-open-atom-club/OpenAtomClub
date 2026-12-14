@@ -29,7 +29,7 @@ header:
 
 **Oh-DSH**不需要额外安装 Web Terminal 或 shell 插件，而是把**DSH runtime + Node.js + Electron + 本地能力**一起打包进了一个应用——正如同已经牢牢占据开发者日常工作流中关键位置的 **ChatGPT App**、**OpenCode Desktop**，只不过这一回的Agent内核，是以扩展性为核心特性的 **DSH**。
 
-\> **DSH 万物皆插件，则万物亦为 Oh-DSH 所用。**
+> **DSH 万物皆插件，则万物亦为 Oh-DSH 所用。**
 
 **核心能力一览：**
 
@@ -59,7 +59,7 @@ DSH 正式公测当晚，仓库随之解禁，并转移至华科开放原子开�
 | Issue/PR | 欢迎反馈，尤其是多平台适配、插件市场与交互体验 |
 | 联系我们 | opensource@openatom.club |
 
-\> 注：当前 macOS 平台的测试包尚未签名公证（其他平台无需签名），首次启动需在 Finder 中右键应用选择「打开」，或用 `xattr -d com.apple.quarantine`移除 DMG 隔离属性。
+> 注：当前 macOS 平台的测试包尚未签名公证（其他平台无需签名），首次启动需在 Finder 中右键应用选择「打开」，或用 `xattr -d com.apple.quarantine`移除 DMG 隔离属性。
 
 ## 五、写在最后
 

@@ -103,7 +103,7 @@ FIDO 根据多流输入的数量和频率，预留每个通道基础数据长度
 
 ## 论文和开源仓库信息
 
-\> Shandian Shen, Wei Zhou, Keming Zhao, Peng Liu, Chung Hwan Kim, and Le Guan. Stop Starving or Stuffing Me: Boosting Firmware Fuzzing Efficiency with On-demand Input Delivery. In Proceedings of the 47rd IEEE Symposium on Security and Privacy, 2026.
+> Shandian Shen, Wei Zhou, Keming Zhao, Peng Liu, Chung Hwan Kim, and Le Guan. Stop Starving or Stuffing Me: Boosting Firmware Fuzzing Efficiency with On-demand Input Delivery. In Proceedings of the 47rd IEEE Symposium on Security and Privacy, 2026.
 
 论文: [https://www.computer.org/csdl/proceedings-article/sp/2026/606500c695/2geEWr9XMXu](https://www.computer.org/csdl/proceedings-article/sp/2026/606500c695/2geEWr9XMXu)
 

@@ -17,9 +17,9 @@ Claude Code 是当前公认最强的 AI 编程工具之一，但对于重度依�
 
 Claude Code 官网推荐的安装方式是使用官方脚本。你可以在终端中执行以下命令来完成安装：
 
-\> ❝
-\> 
-\> 提示：由于网络环境的差异，这种方式在国内大概率无法成功。
+> ❝
+> 
+> 提示：由于网络环境的差异，这种方式在国内大概率无法成功。
 
 macOS、Linux、WSL：
 
@@ -39,9 +39,9 @@ irm https://claude.ai/install.ps1 | iex
 npm install -g @anthropic-ai/claude-code
 ```
 
-\> ❝
-\> 
-\> 注意：不要漏掉 `@anthropic-ai/`。
+> ❝
+> 
+> 注意：不要漏掉 `@anthropic-ai/`。
 
 安装完成后，验证是否安装成功：
 
@@ -67,9 +67,9 @@ claude --version
 
 ![](/assets/images/20260517_claude_code_deepseek_v4_setup/img-03.webp)
 
-\> ❝
-\> 
-\> 注意：不要将这个页面直接截图给他人，也不要分享你的 API Key。
+> ❝
+> 
+> 注意：不要将这个页面直接截图给他人，也不要分享你的 API Key。
 
 ---
 

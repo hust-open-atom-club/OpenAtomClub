@@ -107,9 +107,9 @@ Rust 测试中常用的断言宏是来自 Rust 标准库（`core`）中的 `asse
 
 作为文档中的测试示例，应当像 “实际代码” 一样编写。 例如：不要使用 `unwrap()` 或 `expect()`，请使用 [?](https://doc.rust-lang.org/reference/expressions/operator-expr.html) 运算符。 更多背景信息，请参阅：
 
-\> ★
-\> 
-\> [https://rust.docs.kernel.org/kernel/error/type.Result.html#error-codes-in-c-and-rust](https://rust.docs.kernel.org/kernel/error/type.Result.html#error-codes-in-c-and-rust)
+> ★
+> 
+> [https://rust.docs.kernel.org/kernel/error/type.Result.html#error-codes-in-c-and-rust](https://rust.docs.kernel.org/kernel/error/type.Result.html#error-codes-in-c-and-rust)
 
 ## `#[test]` 测试
 

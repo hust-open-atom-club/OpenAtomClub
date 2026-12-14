@@ -101,7 +101,7 @@ ApplyHunk：基于反馈的补丁修正， LLM 生成的补丁可能存在格式
 
 ## 论文信息
 
-\> Z. Li, Z. Yu, J. Song, M. Xu, Y. Luo, and D. Mu. Portgpt: Towards automated backporting using large language models. In Proceedings of the 47rd IEEE Symposium on Security and Privacy, 2026.
+> Z. Li, Z. Yu, J. Song, M. Xu, Y. Luo, and D. Mu. Portgpt: Towards automated backporting using large language models. In Proceedings of the 47rd IEEE Symposium on Security and Privacy, 2026.
 
 更多有关论文的具体细节，欢迎关注原文。
 

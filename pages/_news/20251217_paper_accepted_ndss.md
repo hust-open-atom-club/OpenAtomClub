@@ -118,7 +118,7 @@ Linux 内核作为支撑全球绝大多数服务器、超级计算机以及众�
 
 ## 论文信息
 
-\> Y. Hu, P. Ding, Z. Lin, D. Mu, and Y. Li. SoK: Take a Deep Step into Linux Kernel Hardening Effectiveness from the Offensive-Defensive Perspective. In Proceedings of the 2026 Network and Distributed System Security Symposium (NDSS), 2026.
+> Y. Hu, P. Ding, Z. Lin, D. Mu, and Y. Li. SoK: Take a Deep Step into Linux Kernel Hardening Effectiveness from the Offensive-Defensive Perspective. In Proceedings of the 2026 Network and Distributed System Security Symposium (NDSS), 2026.
 
 更多有关论文的具体细节，欢迎关注原文。
 

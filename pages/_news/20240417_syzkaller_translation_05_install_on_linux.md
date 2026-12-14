@@ -99,7 +99,7 @@ Syzkaller 在工作虚拟机或物理设备上执行内核模糊测试。这些�
 
     ```sql
     qemu-system-x86_64: error: failed to set MSR 0x48b to 0x159ff00000000
-    qemu-system-x86_64: /build/qemu-EmNSP4/qemu-4.2/target/i386/kvm.c:2947: kvm_put_msrs: Assertion `ret == cpu-\>kvm_msr_buf-\>nmsrs' failed.
+    qemu-system-x86_64: /build/qemu-EmNSP4/qemu-4.2/target/i386/kvm.c:2947: kvm_put_msrs: Assertion `ret == cpu->kvm_msr_buf->nmsrs' failed.
     ```
 
 解决方案：从 QEMU 命令行中删除 `-cpu host,migratable=off`。不过最简单的方法是将 `syz-manager` 配置文件中的 `qemu_args` 设置为 `-enable-kvm`。

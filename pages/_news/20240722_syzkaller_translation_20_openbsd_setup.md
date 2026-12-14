@@ -94,12 +94,12 @@ $ make -C compile/SYZKALLER
     ```
     $ vmctl stop -w syzkaller-1
     $ vmctl start -c -t syzkaller -d "$VMIMG" syzkaller-1
-    $ ssh "root@100.64.${VMID}.3" 'cat \>~/.ssh/authorized_keys' \<$SSHKEY.pub
+    $ ssh "root@100.64.${VMID}.3" 'cat >~/.ssh/authorized_keys' <$SSHKEY.pub
     ```
 5. 可选地，可以禁用 ASLR 库来提升开机速度：
 
     ```
-    $ ssh "root@100.64.${VMID}.3" 'echo library_aslr=NO \>\>/etc/rc.conf.local'
+    $ ssh "root@100.64.${VMID}.3" 'echo library_aslr=NO >>/etc/rc.conf.local'
     ```
 6. 最后，停止虚拟机：
 
