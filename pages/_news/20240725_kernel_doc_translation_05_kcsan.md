@@ -154,7 +154,7 @@ KCSAN 可以识别 *被标记的原子操作* （ `READ_ONCE`, `WRITE_ONCE` , `a
 
 对于有着复杂并发设计的代码，竞争状况不总是表现为数据竞争。如果并发操作引起了意料之外的系统行为，则认为发生了竞争状况。另一方面，数据竞争是在 C 语言层面定义的。下面的宏定义可以用来检测非数据竞争的漏洞并发代码的属性。
 
-::: {.kernel-doc functions="ASSERT\_EXCLUSIVE\_WRITER ASSERT\_EXCLUSIVE\_WRITER\_SCOPED ASSERT\_EXCLUSIVE\_ACCESS ASSERT\_EXCLUSIVE\_ACCESS\_SCOPED ASSERT\_EXCLUSIVE\_BITS"} include/linux/kcsan-checks.h :::
+::: {.kernel-doc functions=\"ASSERT\_EXCLUSIVE\_WRITER ASSERT\_EXCLUSIVE\_WRITER\_SCOPED ASSERT\_EXCLUSIVE\_ACCESS ASSERT\_EXCLUSIVE\_ACCESS\_SCOPED ASSERT\_EXCLUSIVE\_BITS\"} include/linux/kcsan-checks.h :::
 
 ## 实现细节
 
@@ -194,7 +194,7 @@ void T2(void)
 
 当启用了弱内存建模，KCSAN 将考虑对 `T1` 中的 `x` 进行模拟重新排序。在写入 `flag` 之后，x再次被检查是否有并发访问：因为 `T2` 可以在写入 `flag` 之后继续进行，因此检测到数据竞争。如果遇到了正确的屏障，`x` 在正确 释放 `flag` 后将不会被考虑重新排序，因此不会检测到数据竞争。
 
-在复杂性上的权衡以及实际的限制意味着只能检测到一部分由于缺失内存屏障而导致的数据竞争。由于当前可用的编译器支持，KCSAN 的实现仅限于建模"缓冲"（延迟访问）的效果，因为运行时不能“预取”访问。同时要注意，观测点只设置在普通访问上，这是唯一一个 KCSAN 会模拟重新排序的访问类型。这意味着标记访问的重新排序不会被建模。
+在复杂性上的权衡以及实际的限制意味着只能检测到一部分由于缺失内存屏障而导致的数据竞争。由于当前可用的编译器支持，KCSAN 的实现仅限于建模\"缓冲\"（延迟访问）的效果，因为运行时不能“预取”访问。同时要注意，观测点只设置在普通访问上，这是唯一一个 KCSAN 会模拟重新排序的访问类型。这意味着标记访问的重新排序不会被建模。
 
 上述情况的一个后果是获取操作不需要屏障插桩（不需要预取）。此外，引入地址或控制依赖的标记访问不需要特殊处理（标记访问不能重新排序，后续依赖的访问不能被预取）。
 

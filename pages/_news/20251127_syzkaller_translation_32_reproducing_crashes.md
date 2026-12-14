@@ -62,7 +62,7 @@ $ ssh -p 10022 -o UserKnownHostsFile=/dev/null  -o StrictHostKeyChecking=no -o I
 
 ## 使用 Syz 复现程序
 
-Syzkaller 总是首先生成一个" Syz "复现程序（使用 Syzkaller DSL<sup>[3]</sup> 编写）。随后，Syzkaller 会尝试将这个 Syz 复现程序转换为 C 语言代码。但由于 syz-executor 运行环境与 C 复现程序模拟环境之间存在差异，这个转换过程并不总是能成功。因此，在某些情况下，可能只有 Syz 版本的复现程序可用。
+Syzkaller 总是首先生成一个\" Syz \"复现程序（使用 Syzkaller DSL<sup>[3]</sup> 编写）。随后，Syzkaller 会尝试将这个 Syz 复现程序转换为 C 语言代码。但由于 syz-executor 运行环境与 C 复现程序模拟环境之间存在差异，这个转换过程并不总是能成功。因此，在某些情况下，可能只有 Syz 版本的复现程序可用。
 
 要在本地运行 Syz 复现程序，所需的操作步骤与前一节基本相同。
 

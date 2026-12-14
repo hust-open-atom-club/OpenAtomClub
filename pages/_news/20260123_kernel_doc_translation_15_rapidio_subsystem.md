@@ -37,11 +37,11 @@ RapidIO 是一种高速的交换式互联结构，其特性主要面向嵌入式
 
 ### 函数
 
-::: {.kernel-doc internal=""} include/linux/rio\_drv.h :::
+::: {.kernel-doc internal=\"\"} include/linux/rio\_drv.h :::
 
-::: {.kernel-doc export=""} drivers/rapidio/rio-driver.c :::
+::: {.kernel-doc export=\"\"} drivers/rapidio/rio-driver.c :::
 
-::: {.kernel-doc export=""} drivers/rapidio/rio.c :::
+::: {.kernel-doc export=\"\"} drivers/rapidio/rio.c :::
 
 ## 内部机制
 
@@ -49,25 +49,25 @@ RapidIO 是一种高速的交换式互联结构，其特性主要面向嵌入式
 
 ### 结构
 
-::: {.kernel-doc internal=""} include/linux/rio.h :::
+::: {.kernel-doc internal=\"\"} include/linux/rio.h :::
 
 ### 枚举与发现
 
-::: {.kernel-doc internal=""} drivers/rapidio/rio-scan.c :::
+::: {.kernel-doc internal=\"\"} drivers/rapidio/rio-scan.c :::
 
 ### 驱动功能
 
-::: {.kernel-doc internal=""} drivers/rapidio/rio.c :::
+::: {.kernel-doc internal=\"\"} drivers/rapidio/rio.c :::
 
-::: {.kernel-doc internal=""} drivers/rapidio/rio-access.c :::
+::: {.kernel-doc internal=\"\"} drivers/rapidio/rio-access.c :::
 
 ### 设备模型支持
 
-::: {.kernel-doc internal=""} drivers/rapidio/rio-driver.c :::
+::: {.kernel-doc internal=\"\"} drivers/rapidio/rio-driver.c :::
 
 ### PPC32 支持
 
-::: {.kernel-doc internal=""} arch/powerpc/sysdev/fsl\_rio.c :::
+::: {.kernel-doc internal=\"\"} arch/powerpc/sysdev/fsl\_rio.c :::
 
 ## 致谢
 

@@ -227,7 +227,7 @@ hb build
 
 ![](/assets/images/20251027_openharmony_build_flash_dayu200/img-06.webp)
 
-5.确认开发板是否进入烧写模式 如果界面显示"发现一个 `LOADER` 设备", 说明开发板进入 `Loader` 模式等待烧写固件。 如果界面显示"没有发现设备"， 说明开发板没有进入烧写模式， 请按以下操作步骤让开发板进入烧写模式
+5.确认开发板是否进入烧写模式 如果界面显示\"发现一个 `LOADER` 设备\", 说明开发板进入 `Loader` 模式等待烧写固件。 如果界面显示\"没有发现设备\"， 说明开发板没有进入烧写模式， 请按以下操作步骤让开发板进入烧写模式
 
 ![](/assets/images/20251027_openharmony_build_flash_dayu200/img-07.webp)
 

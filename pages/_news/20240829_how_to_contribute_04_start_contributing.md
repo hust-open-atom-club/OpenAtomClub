@@ -53,7 +53,7 @@ header:
 
 - 最后一次提交是在什么时候？
 - 项目目前有多少贡献者？
-- 人们提交的频繁吗？(在 GitHub，可以在顶栏里点击"commits"来展现。）
+- 人们提交的频繁吗？(在 GitHub，可以在顶栏里点击\"commits\"来展现。）
 
 接下来，就是看项目的 issue 数量。
 
@@ -78,7 +78,7 @@ header:
 - 在 issue 的问题中，维护者的回答是否非常有帮助？
 - 人们在 issue 的讨论中、在线聊天室、论坛是否很友好？
 - PR 是否被 review？
-- 维护者是否对做贡献的人们道声"谢谢"？
+- 维护者是否对做贡献的人们道声\"谢谢\"？
 
 ![](/assets/images/20240829_how_to_contribute_04_start_contributing/img-01.webp)
 

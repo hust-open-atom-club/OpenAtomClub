@@ -49,7 +49,7 @@ header:
 
 迁至：自建 GitLab 实例 Framagit
 
-法国非营利组织 Framasoft 发起"去 GitHub 化"运动，公开抗议微软对开源基础设施的垄断，要求完全掌握开发工具链。
+法国非营利组织 Framasoft 发起\"去 GitHub 化\"运动，公开抗议微软对开源基础设施的垄断，要求完全掌握开发工具链。
 
 ## 4\. Mastodon
 
@@ -175,7 +175,7 @@ Audacity 被 Muse Group 收购后引入遥测和 CLA 引发社区强烈反对，
 
 ---
 
-## 2022 年："Give Up GitHub" 运动爆发
+## 2022 年：\"Give Up GitHub\" 运动爆发
 
 ## 15\. Software Freedom Conservancy（SFC）
 
@@ -185,7 +185,7 @@ Audacity 被 Muse Group 收购后引入遥测和 CLA 引发社区强烈反对，
 
 迁至：Codeberg
 
-开源法律维权组织发起"Give Up GitHub"运动，公开谴责 GitHub 用开源代码训练 Copilot 却不遵守许可证规定，带头将全部项目迁出。
+开源法律维权组织发起\"Give Up GitHub\"运动，公开谴责 GitHub 用开源代码训练 Copilot 却不遵守许可证规定，带头将全部项目迁出。
 
 ## 16\. 0 A.D.
 
@@ -245,7 +245,7 @@ KDE 虽长期自建 GitLab，但此前 GitHub 承担镜像和部分 PR/Issue 交
 
 迁至：Codeberg
 
-Clojure 生态核心构建工具，明确抗议 GitHub Copilot 未经授权使用项目代码训练 AI，迁移声明中直言"GitHub 是滥用垄断地位的公司掠夺性分支"。
+Clojure 生态核心构建工具，明确抗议 GitHub Copilot 未经授权使用项目代码训练 AI，迁移声明中直言\"GitHub 是滥用垄断地位的公司掠夺性分支\"。
 
 ## 22\. Strudel
 
@@ -269,7 +269,7 @@ JavaScript 版 TidalCycles 音乐 live coding 平台，作为开源音乐工具�
 
 迁至：自建 Forgejo 实例
 
-官方博客宣布"告别 GitHub"，反对封闭生态及 Copilot 对开发者权益的侵害，迁移至自由软件 Forgejo。
+官方博客宣布\"告别 GitHub\"，反对封闭生态及 Copilot 对开发者权益的侵害，迁移至自由软件 Forgejo。
 
 ## 24\. Nitter
 
@@ -337,7 +337,7 @@ JavaScript 版 TidalCycles 音乐 live coding 平台，作为开源音乐工具�
 
 迁至：Codeberg
 
-本项目是本轮迁移潮中影响力最大的案例之一。负责人 Andrew Kelley 直言 GitHub 工程文化"腐化"：GitHub Actions 频繁随机故障，平台将 AI 优先于基础代码协作功能。Zig 是热门系统级编译语言，其迁出标志开源社区对 GitHub 信心崩塌到达新高度。
+本项目是本轮迁移潮中影响力最大的案例之一。负责人 Andrew Kelley 直言 GitHub 工程文化\"腐化\"：GitHub Actions 频繁随机故障，平台将 AI 优先于基础代码协作功能。Zig 是热门系统级编译语言，其迁出标志开源社区对 GitHub 信心崩塌到达新高度。
 
 迁移细节：不迁移历史 Issues，从 Codeberg#30000开始新计数，GitHub 仓库设为只读。
 
@@ -405,7 +405,7 @@ GNU 项目旗下的函数式包管理系统，于 2025 年 5 月 11 日宣布从
 
 由 HashiCorp 创始人 Mitchell Hashimoto 推出的热门 GPU 加速终端。核心顾虑是 GitHub 未经开发者许可抓取项目代码投喂 Copilot 训练 AI，以及 GitHub Actions 频繁故障严重影响开发效率。Hashimoto 保持了整整一个月的故障日志，几乎每天都有 outages 阻碍工作。
 
-重要说明：截至 2026 年 7 月，Ghostty 的新托管平台尚未公开宣布。Hashimoto 原话："We'll see where it goes after that." 任何关于其已迁至 Codeberg 或 Forgejo 的说法均属猜测。
+重要说明：截至 2026 年 7 月，Ghostty 的新托管平台尚未公开宣布。Hashimoto 原话：\"We'll see where it goes after that.\" 任何关于其已迁至 Codeberg 或 Forgejo 的说法均属猜测。
 
 ## 36\. Bitcoin 闪电网络 Rust-Lightning
 
@@ -417,7 +417,7 @@ GNU 项目旗下的函数式包管理系统，于 2025 年 5 月 11 日宣布从
 
 比特币闪电网络核心 Rust 实现，因 GitHub无理由永久封禁仓库且无申诉通道，比特币开发团队集体迁出，转向完全自主可控的 Forgejo 自建环境。
 
-事件细节：被误封的贡献者 Luis Schwab 一周内被误封两次；核心开发者 Matt Corallo 通过企业客户经理 escalate 后仍无结果；Poelstra 指出 GitHub 基础功能（PR 追踪）已损坏多日。该事件引发加密货币开源社区广泛震动，Corallo 公开呼吁"比特币项目应该离开 GitHub"。
+事件细节：被误封的贡献者 Luis Schwab 一周内被误封两次；核心开发者 Matt Corallo 通过企业客户经理 escalate 后仍无结果；Poelstra 指出 GitHub 基础功能（PR 追踪）已损坏多日。该事件引发加密货币开源社区广泛震动，Corallo 公开呼吁\"比特币项目应该离开 GitHub\"。
 
 ## 37\. Godot 游戏引擎（部分脱离）
 
@@ -445,7 +445,7 @@ GNU 项目旗下的函数式包管理系统，于 2025 年 5 月 11 日宣布从
 
 2026 年 5 月 29 日：主仓库迁移完成，5,800+ 技术讨论全部迁移，GitHub 仓库标记为 archived
 
-创始人 Norman Feske 明确表示"Genode 不是为被 AI 产品吞食而开发的"。
+创始人 Norman Feske 明确表示\"Genode 不是为被 AI 产品吞食而开发的\"。
 
 ## 39\. BookStack
 
@@ -469,7 +469,7 @@ GNU 项目旗下的函数式包管理系统，于 2025 年 5 月 11 日宣布从
 
 ## 趋势判断：多基础设施时代已来
 
-未来开源生态不会进入"后 GitHub 时代"，而是进入"GitHub + 多种社区基础设施"的共存时代。
+未来开源生态不会进入\"后 GitHub 时代\"，而是进入\"GitHub + 多种社区基础设施\"的共存时代。
 
 ![](/assets/images/20260714_after_github_exodus_part_2/img-01.webp)
 
@@ -486,13 +486,13 @@ GNU 项目旗下的函数式包管理系统，于 2025 年 5 月 11 日宣布从
 
 核心洞察
 
-Codeberg 成为最大受益者：接收了 14 个项目，占全部案例的 36%。其德国非营利身份和 Forgejo 开源底座，使其成为"不想自建但又想脱离商业平台"项目的首选。
+Codeberg 成为最大受益者：接收了 14 个项目，占全部案例的 36%。其德国非营利身份和 Forgejo 开源底座，使其成为\"不想自建但又想脱离商业平台\"项目的首选。
 
 自建基础设施仍是大型社区的首选：GNOME、KDE、Mastodon 等拥有充足运维资源的社区，依然倾向于完全掌控基础设施。
 
-"被迫迁移"与"主动规划"并存：Nitter、Lightning Network Rust 属于被平台驱逐的被动迁移；Zig、Genode、BookStack 则是经过长期观察后的主动决策。
+"被迫迁移"与\"主动规划\"并存：Nitter、Lightning Network Rust 属于被平台驱逐的被动迁移；Zig、Genode、BookStack 则是经过长期观察后的主动决策。
 
-Issues 历史成为最大迁移障碍：Zig 选择放弃历史 Issues，BookStack 和 Genode 选择全量迁移，反映了项目对"社区记忆"的不同权重判断。
+Issues 历史成为最大迁移障碍：Zig 选择放弃历史 Issues，BookStack 和 Genode 选择全量迁移，反映了项目对\"社区记忆\"的不同权重判断。
 
 ---
 
@@ -500,7 +500,7 @@ Issues 历史成为最大迁移障碍：Zig 选择放弃历史 Issues，BookStac
 
 GitHub 依然是全球最大的代码托管平台，拥有数千万开发者和仓库。但这场持续近十年的实践表明，开源社区正在重新思考一个根本问题：基础设施的集中化是否值得用自主性去交换？
 
-Codeberg、Forgejo、SourceHut 等替代平台的崛起，以及自建 GitLab 的流行，并非要取代 GitHub，而是在构建一个更加多元、抗脆弱的开源生态。当 Zig 这样的系统级语言、Bitcoin 闪电网络这样的金融基础设施、Genode OS 这样的操作系统框架都选择离开时，这已不仅仅是"小众抗议"——而是一个时代的信号。
+Codeberg、Forgejo、SourceHut 等替代平台的崛起，以及自建 GitLab 的流行，并非要取代 GitHub，而是在构建一个更加多元、抗脆弱的开源生态。当 Zig 这样的系统级语言、Bitcoin 闪电网络这样的金融基础设施、Genode OS 这样的操作系统框架都选择离开时，这已不仅仅是\"小众抗议\"——而是一个时代的信号。
 
 不是离开 GitHub，而是不再只有 GitHub。
 

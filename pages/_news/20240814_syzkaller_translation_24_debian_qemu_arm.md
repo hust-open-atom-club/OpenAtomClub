@@ -17,7 +17,7 @@ header:
 
 ## 内核
 
-以下指令已在 `v4.16.1` 上进行测试。请首先检查补丁"[arm: port KCOV to arm](https://groups.google.com/d/msg/syzkaller/zLThPHplyIc/9ncfpRvVCAAJ)"是否已经应用或回溯过，随后使用如下命令创建内核配置：
+以下指令已在 `v4.16.1` 上进行测试。请首先检查补丁\"[arm: port KCOV to arm](https://groups.google.com/d/msg/syzkaller/zLThPHplyIc/9ncfpRvVCAAJ)\"是否已经应用或回溯过，随后使用如下命令创建内核配置：
 
 ```
 make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- vexpress_defconfig

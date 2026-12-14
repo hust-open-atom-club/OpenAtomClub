@@ -13,13 +13,13 @@ header:
 
 上了一节软件安全课，老师讲完栈溢出原理，你在 pwn.hust.college 上开始做题。SSH 登录、file 看类型、checksec 查保护、objdump 反汇编、strings 找线索——还没开始思考漏洞在哪，光侦察就花了半小时。等你想清楚是 ret2libc 还是 ROP 的时候，又要从零手写 pwntools 脚本……一关做完，大半天没了。
 
-不是你不够聪明，而是太多精力被"搬砖操作"吃掉了。
+不是你不够聪明，而是太多精力被\"搬砖操作\"吃掉了。
 
 现在，俱乐部开源了一个新项目——**pwnhustcollege\_skill**，让 AI 智能体帮你把搬砖的事全干了，你只做最该做的事：**判断与决策**。
 
 🧠 它是什么  
 
-pwnhustcollege\_skill 是一个基于 Codex（Claude Code）的 Skill 技能包，专为 pwn.hust.college 教学平台设计。它不是"替你做题"的作弊器，而是"替你跑流程"的自动化引擎——SSH 连接、二进制侦察、漏洞模式匹配、利用脚本生成与远程执行，全链路闭环，仅在漏洞类型判定这一核心决策点暂停，交由你确认后才继续。
+pwnhustcollege\_skill 是一个基于 Codex（Claude Code）的 Skill 技能包，专为 pwn.hust.college 教学平台设计。它不是\"替你做题\"的作弊器，而是\"替你跑流程\"的自动化引擎——SSH 连接、二进制侦察、漏洞模式匹配、利用脚本生成与远程执行，全链路闭环，仅在漏洞类型判定这一核心决策点暂停，交由你确认后才继续。
 
 一句话概括：**AI 跑流程，你做决策**。
 
@@ -64,7 +64,7 @@ AI 不是替你学，而是帮你省——省下来的时间，留给理解 ret2
 
 **远程执行，而非本地**——所有分析在平台远程主机上运行，工具已预装，你不需要本地配环境。
 
-**单一决策门控**——全程自动化，只在"漏洞类型 → 利用策略"这一关键节点暂停。不多问，不少问，恰到好处。
+**单一决策门控**——全程自动化，只在\"漏洞类型 → 利用策略\"这一关键节点暂停。不多问，不少问，恰到好处。
 
 **不自动化 flag 提交**——拿到 flag 还得你自己去网页提交，这是学习闭环的最后一步，AI 不帮你跳过。
 
@@ -102,6 +102,6 @@ ssh -i ~/.ssh/key hacker@pwn.cse.hust.edu.cn 'bash /home/hacker/recon.sh'
 > 
 > [https://github.com/hust-open-atom-club/pwnhustcollege\_skill](https://github.com/hust-open-atom-club/pwnhustcollege_skill)
 
-如果你在 pwn.hust.college 上感到做题卡在了"搬砖"环节，不妨试下 pwnhustcollege\_skill。它不是要替你做题，而是帮你跳过最耗时的重复操作，把精力留给真正值得思考的部分——也许这就是你从"跑命令"到"想原理"的转折点。
+如果你在 pwn.hust.college 上感到做题卡在了\"搬砖\"环节，不妨试下 pwnhustcollege\_skill。它不是要替你做题，而是帮你跳过最耗时的重复操作，把精力留给真正值得思考的部分——也许这就是你从\"跑命令\"到\"想原理\"的转折点。
 
 Assisted-by: ima.copilot: DeepSeek V4
