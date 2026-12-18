@@ -384,6 +384,46 @@
           "engines": {}
         }
       ]
+    },
+    {
+      "name": "@deepseek-harness-tui/dsh-tui",
+      "title": {
+        "zh": "dsh-TUI 终端界面",
+        "en": "dsh-TUI"
+      },
+      "description": {
+        "zh": "DSH 的终端界面（TUI）：在终端里和 agent 对话，查看会话、工具卡片、审批与子代理；像素鲸鱼，支持鼠标交互。",
+        "en": "Interactive terminal interface for DeepSeek Harness agents, sessions and tools."
+      },
+      "icon": "icons/dsh-tui.svg",
+      "author": "chimney",
+      "homepage": "https://github.com/ccch1mneyyy/dsh-TUI#readme",
+      "repository": {
+        "url": "https://github.com/ccch1mneyyy/dsh-TUI"
+      },
+      "metadata": {
+        "keywords": [
+          "tui",
+          "terminal",
+          "cli"
+        ],
+        "labels": [
+          "ui",
+          "cli"
+        ],
+        "sortKeys": {},
+        "category": "community"
+      },
+      "versions": [
+        {
+          "version": "0.21.3",
+          "publishTimestamp": 1797319782,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {}
+        }
+      ]
     }
   ]
 }
