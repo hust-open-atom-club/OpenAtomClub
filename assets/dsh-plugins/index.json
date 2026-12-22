@@ -133,8 +133,8 @@
       },
       "versions": [
         {
-          "version": "0.2.0",
-          "publishTimestamp": 1797216462,
+          "version": "0.2.1",
+          "publishTimestamp": 1797923313,
           "source": {
             "type": "npm"
           },
@@ -254,8 +254,8 @@
       },
       "versions": [
         {
-          "version": "0.97.0",
-          "publishTimestamp": 1797522819,
+          "version": "0.99.0",
+          "publishTimestamp": 1797903932,
           "source": {
             "type": "npm"
           },
@@ -422,6 +422,85 @@
             "type": "npm"
           },
           "engines": {}
+        }
+      ]
+    },
+    {
+      "name": "dshmarket",
+      "title": {
+        "zh": "DSH 插件市场",
+        "en": "dsh-market"
+      },
+      "description": {
+        "zh": "DSH 可视化插件市场：逛一逛，点一下，装好——浏览、搜索并一键安装社区插件。",
+        "en": "Visual plugin market inside DeepSeek Harness — browse, search, and one-click install community plugins."
+      },
+      "icon": "icons/dsh-market.svg",
+      "author": "dsh-market",
+      "homepage": "https://dshmarket.com",
+      "repository": {
+        "url": "https://github.com/dsh-market/dsh-market"
+      },
+      "metadata": {
+        "keywords": [
+          "marketplace",
+          "market",
+          "plugin-manager"
+        ],
+        "labels": [
+          "ui"
+        ],
+        "sortKeys": {},
+        "category": "community"
+      },
+      "versions": [
+        {
+          "version": "1.88.8",
+          "publishTimestamp": 1797838639,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {}
+        }
+      ]
+    },
+    {
+      "name": "dsh-better-sidebar",
+      "title": {
+        "zh": "更好用的侧边栏",
+        "en": "DSH Better Sidebar"
+      },
+      "description": {
+        "zh": "真正更好用的 DeepSeek Harness 侧边栏：开箱即用的开发工作台，可在「设置 → 侧边卡片」深度自定义，一键回退官方标签页。",
+        "en": "A genuinely better sidebar & bottom workbench for DeepSeek Harness — deeply customizable in Settings → Side card with one-click fallback to official tabs."
+      },
+      "icon": "icons/dsh-better-sidebar.svg",
+      "author": "omdsh-dev",
+      "homepage": "https://github.com/omdsh-dev/DSH-better-sidebar#readme",
+      "repository": {
+        "url": "https://github.com/omdsh-dev/DSH-better-sidebar"
+      },
+      "metadata": {
+        "keywords": [
+          "sidebar",
+          "workbench"
+        ],
+        "labels": [
+          "ui"
+        ],
+        "sortKeys": {},
+        "category": "community"
+      },
+      "versions": [
+        {
+          "version": "0.35.1",
+          "publishTimestamp": 1797153598,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.1 <0.4.0"
+          }
         }
       ]
     }
