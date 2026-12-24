@@ -455,12 +455,14 @@
       },
       "versions": [
         {
-          "version": "1.88.8",
-          "publishTimestamp": 1797838639,
+          "version": "1.88.10",
+          "publishTimestamp": 1798043612,
           "source": {
             "type": "npm"
           },
-          "engines": {}
+          "engines": {
+            "dsh": ">=0.1.0-rc.7"
+          }
         }
       ]
     },
