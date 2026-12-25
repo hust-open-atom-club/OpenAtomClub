@@ -73,7 +73,7 @@ header:
 
 HUST openatom Club Translation Team，负责翻译国外优秀媒体关于 Linux 开源生态系统（尤其注重内核）的技术、资讯等内容。
 
-- **链接**：[https://hctt.hust.openatom.club](https://hctt.hust.openatom.club)
+- **链接**：[https://hctt.openatom.club](https://hctt.openatom.club)
 
 ### 开源活动截止日期项目
 
