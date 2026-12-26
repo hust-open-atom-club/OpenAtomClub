@@ -254,13 +254,13 @@
       },
       "versions": [
         {
-          "version": "0.99.1",
-          "publishTimestamp": 1798004741,
+          "version": "0.100.0",
+          "publishTimestamp": 1798161112,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.3.0-rc.2"
+            "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.3.0-rc.5"
           }
         }
       ]
@@ -455,8 +455,8 @@
       },
       "versions": [
         {
-          "version": "1.88.10",
-          "publishTimestamp": 1798043612,
+          "version": "1.88.11",
+          "publishTimestamp": 1798105973,
           "source": {
             "type": "npm"
           },
