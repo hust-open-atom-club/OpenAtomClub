@@ -80,7 +80,7 @@ header:
 - PR 是否被 review？
 - 维护者是否对做贡献的人们道声\"谢谢\"？
 
-![](/assets/images/20240829_how_to_contribute_04_start_contributing/img-01.webp)
+![引文署名 @kfogel 的头像](/assets/images/20240829_how_to_contribute_04_start_contributing/img-01.webp)
 
  当你看到一个很长的对话时，来自核心开发者的零星的响应排在列表的后面。你就得考虑，他们在作建设性的总结？是否保持风度的情况下做出最后的决定？如果你看到的是更多的口水仗，而且还在继续，这通常意味着社区的能量重心已经不在开发上了。
 

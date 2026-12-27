@@ -13,18 +13,18 @@ header:
 
 在颁奖仪式上，俱乐部成员邹亚龙同学代表队伍领取第三届NVDB-CAVD杯年度总决赛三等奖奖杯。
 
-![](/assets/images/20250114_good_news_nvdb_cavd_cup_third_prize/img-01.webp)
+![第三届NVDB-CAVD杯年度总决赛颁奖典礼现场，获奖队伍在舞台上合影](/assets/images/20250114_good_news_nvdb_cavd_cup_third_prize/img-01.webp)
 
 （右三为邹亚龙同学）
 
-![](/assets/images/20250114_good_news_nvdb_cavd_cup_third_prize/img-02.webp)
+![NVDB-CAVD杯参赛队伍五名成员合影](/assets/images/20250114_good_news_nvdb_cavd_cup_third_prize/img-02.webp)
 
 （团队成员合影，从左到右依次为，向明轩、王相智、邹亚龙、程子丘、梁宇航）
 
-![](/assets/images/20250114_good_news_nvdb_cavd_cup_third_prize/img-03.webp)
+![第三届NVDB-CAVD杯汽车信息安全年度总决赛三等奖荣誉证书](/assets/images/20250114_good_news_nvdb_cavd_cup_third_prize/img-03.webp)
 
 同时邹亚龙、丁鹏宇和王俊海三名同学还获颁高危级别漏洞的原创漏洞证书。
 
-![](/assets/images/20250114_good_news_nvdb_cavd_cup_third_prize/img-04.webp)
+![网络安全威胁和漏洞信息共享平台（NVDB）颁发的原创漏洞证书，漏洞类型为事件型-未授权访问（高危）](/assets/images/20250114_good_news_nvdb_cavd_cup_third_prize/img-04.webp)
 
 也希望更多的俱乐部成员能参与到漏洞挖掘和学习中来，在比赛中锻炼自己的能力，同时也可以为企业、为社会尽一份自己的力量。

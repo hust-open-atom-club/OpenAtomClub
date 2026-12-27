@@ -9,4 +9,4 @@ header:
   overlay_filter: 0.25
 ---
 
-![](/assets/images/20240910_happy_teachers_day_2024/img-01.webp)
+![教师节插画：书桌上的书本、眼镜、鲜花与咖啡](/assets/images/20240910_happy_teachers_day_2024/img-01.webp)

@@ -49,7 +49,7 @@ AtomGit 是开放原子开源基金会的官方托管平台，近两年在 CI/CD
 
 除了同步现有仓库，我们还在 AtomGit 上启动了首个原创项目——**AtomGit CLI**（命令行工具 `ag`）。
 
-![](/assets/images/20260715_club_joins_atomgit/img-01.webp)
+![AtomGit 首页最新 G-Star 项目列表，红框标出华中科技大学开放原子开源俱乐部的 atomgit-cli 仓库](/assets/images/20260715_club_joins_atomgit/img-01.webp)
 
 `ag` 是一款受 GitHub CLI (`gh`) 启发的 AtomGit 命令行工具，使用 Go 语言与 Cobra 框架开发，目前已发布 **v0.5.0**。它将 AtomGit 上的常见操作全部搬到了终端里，让你无需离开命令行即可高效完成日常开发工作流。
 

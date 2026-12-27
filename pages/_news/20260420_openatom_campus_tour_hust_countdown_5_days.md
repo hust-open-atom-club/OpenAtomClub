@@ -15,4 +15,4 @@ header:
 
 ## 主论坛议题速览
 
-![](/assets/images/20260420_openatom_campus_tour_hust_countdown_5_days/img-01.webp)
+![开放原子“校源行”华中科技大学站主论坛议程海报](/assets/images/20260420_openatom_campus_tour_hust_countdown_5_days/img-01.webp)

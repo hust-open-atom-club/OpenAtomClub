@@ -66,11 +66,11 @@ OS内核实验室肩负着未来ICT、终端全场景、华为云、智能车等
 
 **报名问卷**
 
-![](/assets/images/20240607_huawei_kernel_tech_talk/img-01.webp)
+![华为内核技术专题分享报名问卷二维码](/assets/images/20240607_huawei_kernel_tech_talk/img-01.webp)
 
 **扫码进入活动群，了解更多资讯**  
 
-![](/assets/images/20240607_huawei_kernel_tech_talk/img-02.webp)
+![华为技术分享微信群二维码](/assets/images/20240607_huawei_kernel_tech_talk/img-02.webp)
 
 ![](/assets/images/20240607_huawei_kernel_tech_talk/img-03.webp)
 
@@ -82,4 +82,4 @@ OS内核实验室肩负着未来ICT、终端全场景、华为云、智能车等
 
 “开源内核修炼”
 
-![](/assets/images/20240607_huawei_kernel_tech_talk/img-06.webp)
+![“开源内核修炼”公众号二维码](/assets/images/20240607_huawei_kernel_tech_talk/img-06.webp)

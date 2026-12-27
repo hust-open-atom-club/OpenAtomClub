@@ -33,43 +33,43 @@ header:
 
 1. 进入你的 GitHub 仓库，点击 **Settings**。
 
-![](/assets/images/20260315_github_branch_protection_rule/img-01.webp)
+![GitHub 仓库页面，顶部 Settings 标签被红框标出](/assets/images/20260315_github_branch_protection_rule/img-01.webp)
 
 2. 在左侧菜单选择 **Branches** ，点击 **add branch ruleset**。
 
-![](/assets/images/20260315_github_branch_protection_rule/img-02.webp)
+![分支保护规则设置页，左侧 Branches 菜单和 Add branch ruleset 按钮被红框标出](/assets/images/20260315_github_branch_protection_rule/img-02.webp)
 
 3. 找到 **Target branches**,点击 **Add target**添加目标分支。
 
-![](/assets/images/20260315_github_branch_protection_rule/img-03.webp)
+![Target branches 设置区，Add target 下拉按钮被红框标出](/assets/images/20260315_github_branch_protection_rule/img-03.webp)
 
 4. 常用的选项有：
 
 - **Require a pull request before merging** (要求合并前必须有 PR)
 
-![](/assets/images/20260315_github_branch_protection_rule/img-04.webp)
+![已勾选 Require a pull request before merging，Required approvals 设为 0](/assets/images/20260315_github_branch_protection_rule/img-04.webp)
 
 - **Require status checks to pass**（要求状态检查通过）
 
-![](/assets/images/20260315_github_branch_protection_rule/img-05.webp)
+![已勾选 Require status checks to pass，下方提示 No checks have been added](/assets/images/20260315_github_branch_protection_rule/img-05.webp)
 
 - **Include administrators** (对管理员也生效，强烈推荐！)
 
 注意，目前最新的 **Github** 分支保护规则（**Ruleset**）中，\"Include administrators\"功能被 **白名单（bypass）** 取代了，**白名单**为空，默认对所有人生效。
 
-![](/assets/images/20260315_github_branch_protection_rule/img-06.webp)
+![Bypass list 为空，Add bypass 按钮被红框标出](/assets/images/20260315_github_branch_protection_rule/img-06.webp)
 
 - **Block force pushes**(阻止强制推送)
 
-![](/assets/images/20260315_github_branch_protection_rule/img-07.webp)
+![已勾选 Block force pushes（阻止强制推送）](/assets/images/20260315_github_branch_protection_rule/img-07.webp)
 
 - **Require deployments to succeed**（要求部署成功）
 
-![](/assets/images/20260315_github_branch_protection_rule/img-08.webp)
+![已勾选 Require deployments to succeed，未添加部署环境](/assets/images/20260315_github_branch_protection_rule/img-08.webp)
 
 5. 点击 **Create**，大功告成！🎉
 
-![](/assets/images/20260315_github_branch_protection_rule/img-09.webp)
+![Rules 规则列表页面，底部 Create 按钮被红框标出](/assets/images/20260315_github_branch_protection_rule/img-09.webp)
 
 从现在开始，所有代码变更都必须通过 PR 进行，让你的项目管理更上一层楼！🚀
 

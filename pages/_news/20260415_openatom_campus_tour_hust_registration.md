@@ -9,4 +9,4 @@ header:
   overlay_filter: 0.25
 ---
 
-![](/assets/images/20260415_openatom_campus_tour_hust_registration/img-01.webp)
+![开放原子“校源行”华科站活动海报，列出会议议程、时间地点与报名二维码](/assets/images/20260415_openatom_campus_tour_hust_registration/img-01.webp)

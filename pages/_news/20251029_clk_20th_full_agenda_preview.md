@@ -9,4 +9,4 @@ header:
   overlay_filter: 0.25
 ---
 
-![图片](/assets/images/20251029_clk_20th_full_agenda_preview/img-01.webp)
+![第二十届中国 Linux 内核开发者大会议程长图，列出主论坛及五个分论坛的日程](/assets/images/20251029_clk_20th_full_agenda_preview/img-01.webp)

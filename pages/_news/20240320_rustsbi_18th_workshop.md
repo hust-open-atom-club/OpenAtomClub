@@ -49,4 +49,4 @@ header:
 
 “开源内核修炼”
 
-![](/assets/images/20240320_rustsbi_18th_workshop/img-04.webp)
+![关注公众号“开源内核修炼”的二维码](/assets/images/20240320_rustsbi_18th_workshop/img-04.webp)

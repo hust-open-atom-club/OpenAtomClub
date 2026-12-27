@@ -11,7 +11,7 @@ header:
 
 本文汇总了华科开放原子俱乐部目前所支持和正在建设的所有数字基础设施内容。
 
-![](/assets/images/20250709_club_digital_infrastructure_overview/img-01.webp)
+![华科开放原子俱乐部数字基础设施结构图，按需公网访问动态资源、需公网访问静态资源和仅内网可访问资源分类列出各服务域名](/assets/images/20250709_club_digital_infrastructure_overview/img-01.webp)
 
 ## 华科开放原子俱乐部主页项目
 

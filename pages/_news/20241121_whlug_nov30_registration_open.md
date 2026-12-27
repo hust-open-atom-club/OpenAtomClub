@@ -53,13 +53,13 @@ deepin-袁泉
 
 （2）报名成功后，工作人员将与您联系，提供参会提示
 
-![](/assets/images/20241121_whlug_nov30_registration_open/img-01.webp)
+![WHLUG 活动报名表二维码](/assets/images/20241121_whlug_nov30_registration_open/img-01.webp)
 
 注：因本次 WHLUG 场地在校园内部，请校外参会者随身携带「身份证」 ，并于「活动当天在入校处扫码进行社会预约」进入校园。
 
 **更多详情，请见下方海报**
 
-![](/assets/images/20241121_whlug_nov30_registration_open/img-02.webp)
+![WHLUG 武汉 Linux 用户组线下沙龙邀请函海报，含活动时间地点、议程安排、交通指引与报名二维码](/assets/images/20241121_whlug_nov30_registration_open/img-02.webp)
 
 ## 主办单位
 

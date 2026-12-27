@@ -23,13 +23,13 @@ header:
 
 GitHub 不仅是托管平台，更是一套全球开发者共同使用的协作语言。
 
-![](/assets/images/20260714_after_github_exodus_part_1/img-01.webp)
+![GitHub 核心能力演进时间线，从 2008 年代码托管到 2026 年 AI 开发平台](/assets/images/20260714_after_github_exodus_part_1/img-01.webp)
 
 ## 网络效应与锁定风险
 
 GitHub 的价值不仅在于代码托管，更在于其沉淀的Issue 历史、PR 讨论、社区关系链和搜索权重。这些资产构成了极高的迁移成本，也使得\"彻底离开\"成为一个需要审慎权衡的决策。
 
-![](/assets/images/20260714_after_github_exodus_part_1/img-02.webp)
+![GitHub 平台与开发者、企业用户、开源项目的依赖关系图](/assets/images/20260714_after_github_exodus_part_1/img-02.webp)
 
 ## 第二章：微软收购后的治理平衡
 
@@ -77,7 +77,7 @@ BookStack 创始人 Dan Brown 在 2026 年 4 月的迁移公告中也指出，Gi
 
 不同项目根据自身规模、社区结构和风险承受能力，采取了差异化的迁移策略。
 
-![](/assets/images/20260714_after_github_exodus_part_1/img-03.webp)
+![降低 GitHub 依赖的四种模式示意图，从单平台依赖走向自主控制增强](/assets/images/20260714_after_github_exodus_part_1/img-03.webp)
 
 ## 四种模式详解
 

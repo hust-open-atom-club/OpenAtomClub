@@ -23,13 +23,13 @@ header:
 
 随后，华中科技大学教授付才作开源实践报告，系统总结了学校在开源课程、项目实践及评价体系方面的探索路径，并介绍了学校在开源领域取得的阶段性成果。
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-01.webp)
+![武汉市经济和信息化局总工程师谌斌在活动上致辞](/assets/images/20260429_openatom_campus_tour_hust_success/img-01.webp)
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-02.webp)
+![华中科技大学网络空间安全学院党委书记邱志强在活动上致辞](/assets/images/20260429_openatom_campus_tour_hust_success/img-02.webp)
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-03.webp)
+![嘉宾围绕“开源：强调共享与协同”主题作分享](/assets/images/20260429_openatom_campus_tour_hust_success/img-03.webp)
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-04.webp)
+![华中科技大学教授付才作开源实践报告](/assets/images/20260429_openatom_campus_tour_hust_success/img-04.webp)
 
 \<\<\< 左右滑动见更多 \>\>\>
 
@@ -39,11 +39,11 @@ header:
 
 活动现场举行“求是开源先锋”颁奖仪式，对在开源项目中持续贡献的优秀学生进行表彰。
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-05.webp)
+![华中科技大学“求是开源先锋”一等奖颁奖现场](/assets/images/20260429_openatom_campus_tour_hust_success/img-05.webp)
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-06.webp)
+![“求是开源先锋”二等奖获奖学生与颁奖嘉宾合影](/assets/images/20260429_openatom_campus_tour_hust_success/img-06.webp)
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-07.webp)
+![“求是开源先锋”获奖学生与颁奖嘉宾合影](/assets/images/20260429_openatom_campus_tour_hust_success/img-07.webp)
 
 \<\<\< 左右滑动见更多 \>\>\>
 
@@ -53,13 +53,13 @@ header:
 
 开放原子开源基金会联合开源社区及武汉市开源创新联盟共同发布“开源贡献实习计划”，构建“学习 - 实践 - 贡献 - 评价 - 就业”的人才培养闭环。
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-08.webp)
+![开放原子“开源贡献实习计划”首批合作高校与项目发布现场](/assets/images/20260429_openatom_campus_tour_hust_success/img-08.webp)
 
 ### 3\. 社团成为关键抓手：从“活动”走向“生态”
 
 在“开源社团骨干礼赠仪式”上，基金会向华中科技大学开源社团骨干代表捐赠了键鼠套装、智能手环、双肩背包及定制服装等装备。
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-09.webp)
+![开源社团骨干礼赠仪式上获赠装备的学生合影](/assets/images/20260429_openatom_campus_tour_hust_success/img-09.webp)
 
 这一举措不仅体现了支持力度，也传递出清晰导向：社团是校园开源生态的“发动机”；社团骨干是推动开源落地的关键力量。
 
@@ -74,15 +74,15 @@ header:
 
 这些来自一线的声音共同指向一个趋势：开源正逐步成为技术创新与产业落地的重要基础设施。
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-10.webp)
+![嘉宾在活动上作主题分享](/assets/images/20260429_openatom_campus_tour_hust_success/img-10.webp)
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-11.webp)
+![嘉宾围绕“游戏和 AI 的双向奔赴”主题作分享](/assets/images/20260429_openatom_campus_tour_hust_success/img-11.webp)
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-12.webp)
+![嘉宾在开源主题演讲环节发言](/assets/images/20260429_openatom_campus_tour_hust_success/img-12.webp)
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-13.webp)
+![嘉宾围绕 OpenClaw 生态安全主题作分享](/assets/images/20260429_openatom_campus_tour_hust_success/img-13.webp)
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-14.webp)
+![湖北大学计算机学院教授游兰作“贡献导向的开源人才评价及创新实践”报告](/assets/images/20260429_openatom_campus_tour_hust_success/img-14.webp)
 
 \<\<\< 左右滑动见更多 \>\>\>
 
@@ -96,11 +96,11 @@ header:
 
 这些实践案例让开源成长路径更加可见：从参与，到持续贡献，再到逐步影响社区。
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-15.webp)
+![青年开发者在活动上作主题分享](/assets/images/20260429_openatom_campus_tour_hust_success/img-15.webp)
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-16.webp)
+![青年开发者代表在活动上发言](/assets/images/20260429_openatom_campus_tour_hust_success/img-16.webp)
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-17.webp)
+![湖北大学计算机学院阳亮作 DeepinReader 主题分享](/assets/images/20260429_openatom_campus_tour_hust_success/img-17.webp)
 
 \<\<\< 左右滑动见更多 \>\>\>
 
@@ -113,9 +113,9 @@ header:
 
 学生在真实项目中完成代码提交、协作开发与成果验证，逐步建立参与开源的能力与信心，并开始尝试进行实际贡献。
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-18.webp)
+![开源实践课堂上学生在电脑前交流协作](/assets/images/20260429_openatom_campus_tour_hust_success/img-18.webp)
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-19.webp)
+![实践课堂现场，学生用笔记本电脑跟随讲师动手练习](/assets/images/20260429_openatom_campus_tour_hust_success/img-19.webp)
 
 \<\<\< 左右滑动见更多 \>\>\>
 
@@ -129,13 +129,13 @@ header:
 
 各方逐步形成共识：开源人才培养需要依托“高校 + 社区 + 企业”的协同体系持续推进。
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-20.webp)
+![闭门研讨会现场，高校代表与社区专家围坐交流](/assets/images/20260429_openatom_campus_tour_hust_success/img-20.webp)
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-21.webp)
+![闭门研讨会上与会代表围绕开源人才培养发言讨论](/assets/images/20260429_openatom_campus_tour_hust_success/img-21.webp)
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-22.webp)
+![闭门研讨会上高校代表发言](/assets/images/20260429_openatom_campus_tour_hust_success/img-22.webp)
 
-![](/assets/images/20260429_openatom_campus_tour_hust_success/img-23.webp)
+![闭门研讨会上高校代表发言交流](/assets/images/20260429_openatom_campus_tour_hust_success/img-23.webp)
 
 \<\<\< 左右滑动见更多 \>\>\>
 

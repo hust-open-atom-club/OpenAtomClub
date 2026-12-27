@@ -17,12 +17,12 @@ Rust China Tour 是由华为、蚂蚁集团携手 RustCC、OpenBuild 、小红�
 
 ## 本次Meetup具体流程
 
-![](/assets/images/20241113_rust_china_tour_wuhan/img-01.webp)
+![Rust China Tour 武汉站 Meetup 活动海报，含议程、嘉宾议题与报名二维码](/assets/images/20241113_rust_china_tour_wuhan/img-01.webp)
 
 ## 参会提醒
 
 现场参会请扫描海报上的“现场参会报名”二维码。按照以下地图指引前往会场入口。现场凭电子票二维码扫码入场。
 
-![](/assets/images/20241113_rust_china_tour_wuhan/img-02.webp)
+![会场入口位置地图，红色箭头标注“会场由此进入”](/assets/images/20241113_rust_china_tour_wuhan/img-02.webp)
 
 不论你是Rust新手还是资深开发者，都欢迎大家积极参与本次活动。在这里，你将有机会与国内顶尖的Rust研究者、实践者面对面交流，并赢取精美的Rust周边礼品。心动不如行动，赶紧扫码报名吧！

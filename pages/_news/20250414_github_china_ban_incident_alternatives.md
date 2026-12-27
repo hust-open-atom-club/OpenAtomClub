@@ -11,11 +11,11 @@ header:
 
 相信许多朋友昨天都发现了，在使用国内IP访问GitHub官网时，页面显示“Access to this site has been restricted.”。确切来说，GitHub平台对于当前已经处于登录状态的用户来说仍然可以访问，如果尚未登录则在访问时提示 IP 对该站点的访问已被限制。
 
-![](/assets/images/20250414_github_china_ban_incident_alternatives/img-01.webp)
+![GitHub 页面提示“Access to this site has been restricted.”](/assets/images/20250414_github_china_ban_incident_alternatives/img-01.webp)
 
 网上也有许多帖子和文章就此事展开了激烈的讨论，疑似是GitHub平台对中国IP地址进行了访问屏蔽。此外，也有网友对平台进行了测试，测试显示只要归属地为中国大陆的 IP 地址都被禁止访问。推测数据库来源可能是 GeoIP 地址库，因此部分非中国 IP 地址例如新加坡 IP 可能因为数据库显示问题也遭到屏蔽。
 
-![](/assets/images/20250414_github_china_ban_incident_alternatives/img-02.webp)
+![GitHub 事件报告页面，说明中国地区未登录用户访问已恢复](/assets/images/20250414_github_china_ban_incident_alternatives/img-02.webp)
 
 但好在随着GitHub官方积极处理，从昨晚开始相关情况已经得到了缓解，官方也更新了相应的GitHub事件状态。根据官方回应，此次“中国地区未登录用户临时封禁访问”事件是由于平台配置变更产生的意外影响。至于为什么发生在这样一个敏感的时间点，又为什么只影响到中国地区的用户使用，我们就不得而知了。
 

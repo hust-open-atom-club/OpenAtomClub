@@ -22,7 +22,7 @@ header:
 
 王振辰与来自全国各地的开发者、企业代表及开源爱好者进行了深入对话，分享了俱乐部在开源治理、技术开发与社区运营方面的经验。许多参会者对俱乐部的项目表现出浓厚兴趣，并表达了合作意向。这次市集互动不仅提升了俱乐部的知名度，还收集了宝贵反馈，为未来项目优化提供了方向。
 
-![](/assets/images/20251113_oscar_2025_club_highlights/img-01.webp)
+![俱乐部代表王振辰在开源市集展位展示项目资料](/assets/images/20251113_oscar_2025_club_highlights/img-01.webp)
 
 *王振辰在开源市集展位，展示俱乐部项目资料、宣传俱乐部活动*
 
@@ -34,11 +34,11 @@ header:
 
 **RustSBI**是一个基于 Rust 语言开发的**安全引导程序**，专为 RISC-V 架构设计，致力于为操作系统启动过程提供高效、可靠的安全基础。项目由社区核心成员主导开发，自推出以来，已在多个开源硬件和操作系统生态中广泛应用，显著提升了 RISC-V 平台的启动安全性与性能，受到国内外开发者的广泛好评。
 
-![](/assets/images/20251113_oscar_2025_club_highlights/img-02.webp)
+![RustSBI 安全引导程序获颁“OSCAR 开源 + 项目及社区”奖牌](/assets/images/20251113_oscar_2025_club_highlights/img-02.webp)
 
 *RustSBI 项目荣获“OSCAR 开源 + 项目及社区”奖项证书*
 
-![](/assets/images/20251113_oscar_2025_club_highlights/img-03.webp)
+![RustSBI 项目核心贡献者蒋周奇在颁奖现场手持奖牌](/assets/images/20251113_oscar_2025_club_highlights/img-03.webp)
 
 *项目核心贡献者**蒋周奇**在颁奖现场接受荣誉，展现社区团队风采*
 

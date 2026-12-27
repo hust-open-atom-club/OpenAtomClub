@@ -25,11 +25,11 @@ DragonOS是使用Rust语言自研内核的，具有Linux二进制兼容性的操
 
 ## 嘉宾简介
 
-![](/assets/images/20241019_online_talk_maintainers_revealed_02/img-01.webp)
+![DragonOS 社区发起者龙进的头像照片](/assets/images/20241019_online_talk_maintainers_revealed_02/img-01.webp)
 
 龙进，毕业于华南理工大学软件学院，DragonOS开源社区发起者、PMC成员。现就职于国内某TOP3云厂商。对操作系统内核、云原生具有长期的兴趣与研究。
 
-![](/assets/images/20241019_online_talk_maintainers_revealed_02/img-02.webp)
+![戴吕琛在 DragonOS 社区宣传海报前留影](/assets/images/20241019_online_talk_maintainers_revealed_02/img-02.webp)
 
 戴吕琛，华南理工大学软件工程学生，DragonOS社区PMC，目前负责网络模块开发，同时也是社区在华工校内负责人。是C++爱好者，Rust享受者，对AI嵌入式前后端分布式操作系统开发都有所涉猎。爱打篮球，爱看闲书，爱FPS。同时也是学院志愿电脑维修组织负责人，帮助同学们维修电脑。全网统一昵称Samuka007。
 
@@ -49,7 +49,7 @@ DragonOS是使用Rust语言自研内核的，具有Linux二进制兼容性的操
 
 ## 会议二维码
 
-![](/assets/images/20241019_online_talk_maintainers_revealed_02/img-03.webp)
+![腾讯会议入会信息截图，显示 10 月 20 日 19:00—20:30 及入会二维码](/assets/images/20241019_online_talk_maintainers_revealed_02/img-03.webp)
 
 欢迎大家积极参与，多多转发，敬请关注后续精彩活动！
 

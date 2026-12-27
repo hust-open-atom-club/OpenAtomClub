@@ -29,7 +29,7 @@ LUG 热情不减，精彩持续上演！2025 年首场 WHLUG 即将火热开启�
 
 （2）报名成功后，工作人员将与您联系，提供参会提示
 
-![](/assets/images/20250220_whlug_2025_registration_open/img-01.webp)
+![WHLUG 2025 年首场技术交流活动海报，含活动时间地点、分享主题与报名二维码](/assets/images/20250220_whlug_2025_registration_open/img-01.webp)
 
 注：因本次 WHLUG 场地在校园内部，请校外参会者随身携带「身份证」 ，并于「活动当天」在入校处扫码进行「社会预约」进入校园。
 

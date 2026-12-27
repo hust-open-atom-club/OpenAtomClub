@@ -42,7 +42,7 @@ header:
 
 #腾讯会议：792-387-108
 
-![](/assets/images/20241226_online_talk_maintainers_revealed_06/img-01.webp)
+![腾讯会议入会二维码：华科线上宣讲第六期，会议号 792 387 108，12 月 27 日 20:00-21:00](/assets/images/20241226_online_talk_maintainers_revealed_06/img-01.webp)
 
 欢迎大家积极参与，多多转发，敬请关注后续精彩活动！
 

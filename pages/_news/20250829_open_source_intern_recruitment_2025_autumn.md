@@ -19,7 +19,7 @@ header:
 
 **“武汉开源创新中心（开源安全）”** —— 聚焦开源生态建设与技术落地，现面向高校相关学院招募开源实习生，诚邀对开源技术、软件开发有热情的你，共同投身开源事业，助力技术创新与行业发展！
 
-![](/assets/images/20250829_open_source_intern_recruitment_2025_autumn/img-02.webp)
+![武汉市开源创新中心授牌仪式现场，嘉宾在台上手持牌匾合影](/assets/images/20250829_open_source_intern_recruitment_2025_autumn/img-02.webp)
 
 **武汉开源创新中心项目**
 

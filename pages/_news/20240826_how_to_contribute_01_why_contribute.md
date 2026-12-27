@@ -9,7 +9,7 @@ header:
   overlay_filter: 0.25
 ---
 
-![](/assets/images/20240826_how_to_contribute_01_why_contribute/img-01.webp)
+![身穿印花衬衫的短发人物自拍](/assets/images/20240826_how_to_contribute_01_why_contribute/img-01.webp)
 
 在 \[自由代码\] 下工作，让我学习到了职业生涯中非常重要的技能，无论是大学还是实际的工作，我认为从开源项目中得到的收获的远大于我的贡献！
 

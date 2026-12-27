@@ -17,41 +17,41 @@ header:
 
 **华中科技大学网络空间安全学院党委副书记高飞**
 
-![](/assets/images/20250519_openatom_campus_tour_hust_club_founding_review/img-01.webp)
+![开放原子校源行活动现场，报告厅内听众面向大屏幕就座](/assets/images/20250519_openatom_campus_tour_hust_club_founding_review/img-01.webp)
 
 **开放原子开源基金会理事长助理刘京娟**
 
 刘京娟在致辞中表示，高校作为开源人才培养的主阵地，在高校推广开源教育，传播开源文化和精神，建立产学研融合的开源创新人才培养体系，对培养适应未来产业所需的信息技术人才、实现开源事业可持续发展具有重要意义。作为我国首家开源基金会，开放原子开源基金会承担着普及开源文化、培养开源人才的使命。华中科技大学作为首批响应“开放原子校源行”公益项目的高校，拥有悠久的历史底蕴、优秀的师资力量和富有开放创新精神的学生群体，希望开放原子开源社团（华中科技大学）持续地在校园内推广开源文化、普及开源知识、攻克技术难题、培养开源人才、提升开源创新水平，助力开源生态繁荣发展。
 
-![](/assets/images/20250519_openatom_campus_tour_hust_club_founding_review/img-02.webp)
+![与会嘉宾在讲台前手持话筒发言](/assets/images/20250519_openatom_campus_tour_hust_club_founding_review/img-02.webp)
 
 **华中科技大学副院长陈凯**
 
 陈凯在致辞中表示，华中科技大学网络空间安全学院高度重视与开放原子开源基金会的合作，希望能够发挥双方优势，积极响应国家开源战略，秉执培养开源人才的教育使命，为建设我国开源创新体系做出贡献。
 
-![](/assets/images/20250519_openatom_campus_tour_hust_club_founding_review/img-03.webp)
+![刘京娟向慕冬亮授予“开放原子开源社团”牌匾](/assets/images/20250519_openatom_campus_tour_hust_club_founding_review/img-03.webp)
 
 活动现场，开放原子开源基金会理事长助理刘京娟向开放原子开源社团（华中科技大学）指导教师慕冬亮授牌。
 
-![](/assets/images/20250519_openatom_campus_tour_hust_club_founding_review/img-04.webp)
+![演讲者在台上介绍社团简介，屏幕展示社团组织架构](/assets/images/20250519_openatom_campus_tour_hust_club_founding_review/img-04.webp)
 
 **开放原子开源社团（华中科技大学）指导教师、华中科技大学副教授慕冬亮**
 
 慕冬亮从发展理念、建设模式、社团实践和开源贡献等方面进行了分享和总结。
 
-![](/assets/images/20250519_openatom_campus_tour_hust_club_founding_review/img-05.webp)
+![演讲者结合幻灯片介绍 Deepin 桌面环境 DDE](/assets/images/20250519_openatom_campus_tour_hust_club_founding_review/img-05.webp)
 
 **统信软件终端OS与开源社区负责人王耀华**
 
 统信软件终端OS与开源社区负责人王耀华分享了《Deepin技术演进之路及开发者生态建设探索》，介绍了Linux发行版Deepin的开源技术演进路线和参与Deepin社区的经验，为对Linux和开源技术感兴趣的同学提供实践参考和启示。
 
-![](/assets/images/20250519_openatom_campus_tour_hust_club_founding_review/img-06.webp)
+![演讲者结合幻灯片讲解 SolarWinds Orion 攻击事件案例](/assets/images/20250519_openatom_campus_tour_hust_club_founding_review/img-06.webp)
 
 openEuler安全委员会专家、华为基础软件安全技术专家谈静国
 
 谈静国带来了《openEuler供应链安全实践》主题演讲，分析了业界开源供应链投毒典型案例及其产生的危害，并分享了openEuler社区在开源漏洞治理方面的实践经验。
 
-![](/assets/images/20250519_openatom_campus_tour_hust_club_founding_review/img-07.webp)
+![演讲者结合幻灯片讲解 OpenCloudOS 的版本演进路线](/assets/images/20250519_openatom_campus_tour_hust_club_founding_review/img-07.webp)
 
 **OpenCloudOS社区开源贡献者关俊纯**
 

@@ -63,19 +63,19 @@ header:
 
 ## 03 | 一个正在生长的开源共同体
 
-![](/assets/images/20260402_os2atc_2026_club_takeaways/img-03.webp)
+![OS2ATC 2026“演讲嘉宾”奖牌，授予蒋周奇](/assets/images/20260402_os2atc_2026_club_takeaways/img-03.webp)
 
-![](/assets/images/20260402_os2atc_2026_club_takeaways/img-04.webp)
+![OS2ATC 2026“生态拓展贡献奖”奖牌，授予刘超](/assets/images/20260402_os2atc_2026_club_takeaways/img-04.webp)
 
-![](/assets/images/20260402_os2atc_2026_club_takeaways/img-05.webp)
+![OS2ATC 2026“开源新星奖”奖牌，授予邵志航](/assets/images/20260402_os2atc_2026_club_takeaways/img-05.webp)
 
-![](/assets/images/20260402_os2atc_2026_club_takeaways/img-06.webp)
+![OS2ATC 2026“开源新星奖”奖牌，授予董庆](/assets/images/20260402_os2atc_2026_club_takeaways/img-06.webp)
 
-![](/assets/images/20260402_os2atc_2026_club_takeaways/img-07.webp)
+![OS2ATC 2026“高校基地建设奖”奖牌，授予王振辰](/assets/images/20260402_os2atc_2026_club_takeaways/img-07.webp)
 
-![](/assets/images/20260402_os2atc_2026_club_takeaways/img-08.webp)
+![OS2ATC 2026“新人导师领航奖”奖牌，授予徐堃元](/assets/images/20260402_os2atc_2026_club_takeaways/img-08.webp)
 
-![](/assets/images/20260402_os2atc_2026_club_takeaways/img-09.webp)
+![OS2ATC 2026“演讲嘉宾”奖牌，授予刘超](/assets/images/20260402_os2atc_2026_club_takeaways/img-09.webp)
 
 \<\<\< 左右滑动见更多 \>\>\>
 

@@ -33,7 +33,7 @@ header:
 
 报名链接：[https://ixy0caf7465.feishu.cn/wiki/Lxdwwh59liUWkikEir9cWD0vnDf](https://ixy0caf7465.feishu.cn/wiki/Lxdwwh59liUWkikEir9cWD0vnDf)
 
-![](/assets/images/20231205_rustsbi_15th_workshop/img-02.webp)
+![开源工坊伙伴们微信群二维码](/assets/images/20231205_rustsbi_15th_workshop/img-02.webp)
 
 ![](/assets/images/20231205_rustsbi_15th_workshop/img-03.webp)
 
@@ -47,4 +47,4 @@ header:
 
 ![](/assets/images/20231205_rustsbi_15th_workshop/img-05.webp)
 
-![](/assets/images/20231205_rustsbi_15th_workshop/img-06.webp)
+![关注“开源内核修炼”公众号的二维码](/assets/images/20231205_rustsbi_15th_workshop/img-06.webp)

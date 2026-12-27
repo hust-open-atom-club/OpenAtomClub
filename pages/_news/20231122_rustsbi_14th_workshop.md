@@ -39,4 +39,4 @@ header:
 
 ![](/assets/images/20231122_rustsbi_14th_workshop/img-02.webp)
 
-![](/assets/images/20231122_rustsbi_14th_workshop/img-03.webp)
+![“开源内核修炼”公众号二维码](/assets/images/20231122_rustsbi_14th_workshop/img-03.webp)

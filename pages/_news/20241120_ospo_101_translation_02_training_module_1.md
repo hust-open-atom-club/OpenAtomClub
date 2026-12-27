@@ -224,7 +224,7 @@ Christine Peterson 和其他支持“开源”的人试图在这里澄清“自�
 
 一个社区组织结构的示例：
 
-![](/assets/images/20241120_ospo_101_translation_02_training_module_1/img-01.webp)
+![开源社区组织结构示意图，开发者向上经由各级维护者汇聚至维护者](/assets/images/20241120_ospo_101_translation_02_training_module_1/img-01.webp)
 
 这种模型与其他开发模型有何不同？
 

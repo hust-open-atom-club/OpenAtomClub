@@ -9,7 +9,7 @@ header:
   overlay_filter: 0.25
 ---
 
-![](/assets/images/20241017_linux_kernel_developer_gathering_oct26/img-01.webp)
+![第十九届中国Linux内核开发者大会海报，标注2024年10月26日武汉及大会议程](/assets/images/20241017_linux_kernel_developer_gathering_oct26/img-01.webp)
 
 更多大会详细信息，可点击官网查看（复制链接浏览器打开或点击阅读原文）：
 

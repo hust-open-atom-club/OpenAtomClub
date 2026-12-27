@@ -11,15 +11,15 @@ header:
 
 2024年8月18日至8月22日，**全国大学生系统能力竞赛操作系统赛全国总决赛**于浙江杭州举行，共有来自全国各地高校的209支队伍挺入决赛阶段。我们华科开放原子开源俱乐部任潇、张飞扬、王振辰、张文达、毛灿、林观韬等同学参与的三支赛队奋勇争先，其中 **HUSTer** 和 **RRAM** 两队获**国家一等奖**（所在赛道全国国家一等奖仅7队）、**KernelAdventures** 队获**国家三等奖**；网络空间安全学院李志老师获优秀指导教师奖。  
 
-![](/assets/images/20240824_good_news_csc_os_contest_2024/img-01.webp)
+![颁奖典礼现场，HUSTer 队成员代表手持获奖证书合影](/assets/images/20240824_good_news_csc_os_contest_2024/img-01.webp)
 
 **HUSTer** 队，成员代表：王振辰同学（左二）
 
-![](/assets/images/20240824_good_news_csc_os_contest_2024/img-02.webp)
+![颁奖典礼现场，RRAM 队成员代表手持获奖证书合影](/assets/images/20240824_good_news_csc_os_contest_2024/img-02.webp)
 
 **RRAM** 队，成员代表：张飞扬（左三），任潇（左四）
 
-![](/assets/images/20240824_good_news_csc_os_contest_2024/img-03.webp)
+![颁奖典礼现场，KernelAdventures 队成员代表手持获奖证书合影](/assets/images/20240824_good_news_csc_os_contest_2024/img-03.webp)
 
 **KernelAdventures** 队，成员代表：林观韬（右三），毛灿（右二）  
 

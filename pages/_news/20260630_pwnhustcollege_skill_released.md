@@ -50,7 +50,7 @@ SSH 登录平台，一键执行侦察脚本 `recon.sh`——自动收集文件�
 
 🏗️ 项目结构
 
-![](/assets/images/20260630_pwnhustcollege_skill_released/img-01.webp)
+![pwnhustcollege_skill 仓库目录结构](/assets/images/20260630_pwnhustcollege_skill_released/img-01.webp)
 
 ## 💡 为什么这件事有价值
 
@@ -78,17 +78,17 @@ AI 不是替你学，而是帮你省——省下来的时间，留给理解 ret2
 
 这是我们要挑战的关卡——一个典型的教学关卡，需要根据关卡提示获取 flag。
 
-![](/assets/images/20260630_pwnhustcollege_skill_released/img-02.webp)
+![教学关卡页面及 vm -h 帮助信息](/assets/images/20260630_pwnhustcollege_skill_released/img-02.webp)
 
 Codex 自动化运行过程
 
 加载 Skill 后，只需告知关卡信息，Codex 便会自动接管全流程。首先是连接与侦察阶段——SSH 登录后自动执行 recon.sh，收集二进制保护信息和关键函数：
 
-![](/assets/images/20260630_pwnhustcollege_skill_released/img-03.webp)
+![Codex 加载 skill 后确认授权并读取题目描述](/assets/images/20260630_pwnhustcollege_skill_released/img-03.webp)
 
 随后进入漏洞分析与利用阶段——AI 识别漏洞类型、生成并执行 pwntools 脚本，最终在终端输出捕获的 flag：
 
-![](/assets/images/20260630_pwnhustcollege_skill_released/img-04.webp)
+![Codex 通过 VM 执行命令后输出 flag](/assets/images/20260630_pwnhustcollege_skill_released/img-04.webp)
 
 可以看到，从登录到拿到 flag，整个过程中你只需要在关键决策点确认漏洞类型，其余繁琐的工具操作全部由 AI 完成。
 

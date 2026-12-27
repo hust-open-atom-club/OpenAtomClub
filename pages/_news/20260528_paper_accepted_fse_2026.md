@@ -15,7 +15,7 @@ ACM International Conference on the Foundations of Software Engineering（FSE）
 
 近日，由华中科技大学网络空间安全学院联合加拿大滑铁卢大学、美国西北大学、中关村实验室等单位合作完成的学术论文《pPatch: Automated Vulnerability Unpatching》被 FSE 2026 Research Papers 正式录用。论文由华科大开源俱乐部指导老师慕冬亮老师指导，俱乐部景天一同学、丁鹏宇同学为共同第一作者，胡崟昊同学亦为论文作者。
 
-![](/assets/images/20260528_paper_accepted_fse_2026/img-01.webp)
+![论文《pPatch: Automated Vulnerability Unpatching》标题与作者信息](/assets/images/20260528_paper_accepted_fse_2026/img-01.webp)
 
 **论文简介**
 
@@ -33,7 +33,7 @@ pPatch 关注的正是这个问题：能不能把历史上真实出现过、后�
 
 更麻烦的是，已有的 backporting 工具并不能直接拿来做这件事。Backporting 的目标是把新版本里的修复迁移到旧版本，让旧版本更安全；而 pPatch 要做的方向刚好相反：在新版本里恢复历史漏洞，同时尽量不破坏其他功能。目标不同，工具的判断逻辑也就不同。
 
-![](/assets/images/20260528_paper_accepted_fse_2026/img-02.webp)
+![pPatch 总体工作流，包括补丁回退和基准生成两个阶段](/assets/images/20260528_paper_accepted_fse_2026/img-02.webp)
 
 △ 图一 pPatch 总体工作流。pPatch 分为补丁回退和基准生成两个阶段：前者通过检索 Git 历史中的冲突 hunk 解决上下文不匹配，并结合编译反馈修复语义错误；后者通过可达性分析、PoC 测试、定制化 fuzzing 以及 LTP/KLAUS 测试验证漏洞是否被重新触发，最终生成可用于安全工具评测的漏洞基准。其中，H1′ 和 H1″ 分别用于修复 H1 的上下文冲突和编译错误。
 
@@ -53,7 +53,7 @@ pPatch 的设计思路比较克制：它并不追求“大改代码”，而是�
 
 论文首先基于 Syzbot 报告筛选出 614 个历史 Linux 内核漏洞，并在 Linux v6.6.70 和 v6.12.16 两个长期支持版本上进行实验。如图二所示，在 Reverse、Compile、LTPTest和 Manual 四个阶段，pPatch在两个内核版本上的结果均明显高于gnuPatch、gnuPatch-F3、TSBPORT和 FixMorph。以最终人工确认结果为例，pPatch 在 v6.6.70 上成功生成 371 个 unpatch，在 v6.12.16 上成功生成 353 个；相比最激进的 gnuPatch-F3 配置，分别多出约 16.6 和 16.9 个百分点。这个结果说明，pPatch 的优势并不只是“能把补丁反向应用上”，更体现在经过编译、LTP 测试和人工检查后，仍能稳定保留较高的有效结果。
 
-![](/assets/images/20260528_paper_accepted_fse_2026/img-03.webp)
+![pPatch 与基线工具在两个 Linux 内核版本上的各阶段结果对比表](/assets/images/20260528_paper_accepted_fse_2026/img-03.webp)
 
 △图二 pPatch与基线工具在Linux内核unpatching任务上的效果对比
 

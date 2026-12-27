@@ -45,7 +45,7 @@ header:
 - **HCTT SIG**：技术翻译天团，将 Linux 相关技术资讯翻译成中文，造福国内开发者。
 - **OpenHarmony SIG**：学习与推动 OpenHarmony 开源操作系统的发展。
 
-![](/assets/images/20260830_club_recruitment_2026_autumn/img-01.webp)
+![俱乐部组织架构图，展示综合事务部、技术部、财务部及技术部下设的多个 SIG](/assets/images/20260830_club_recruitment_2026_autumn/img-01.webp)
 
 ---
 
@@ -55,53 +55,53 @@ header:
 
 \- **RustSBI**:使用 Rust 编写的完整的安全引导程序实现，适用于为固件、虚拟化软件和模拟器实现 RISC-V SBI 接口，被 DragonOS、oreboot 和 rustyvisor 等项目选用，入选“青年开源专项基金种子计划”第一批重点项目。
 
-![](/assets/images/20260830_club_recruitment_2026_autumn/img-02.webp)
+![RustSBI 官网首页，介绍 RustSBI 的用途及固件、虚拟化、安全性等能力](/assets/images/20260830_club_recruitment_2026_autumn/img-02.webp)
 
 \- **atomgit-cli**：参考 Github CLI 功能构建的 AtomGit 命令行工具，目前已将 AtomGit 核心功能（如仓库管理、Issues 跟踪、Pull Request 审查、GitHub Actions等）引入终端，让开发者可以在一个连贯的工作流中高效完成所有协作与开发任务。
 
-![](/assets/images/20260830_club_recruitment_2026_autumn/img-03.webp)
+![AtomGit CLI（ag）仓库 README，列出仓库、协作者、Webhook、分支与 Pull Request 等功能](/assets/images/20260830_club_recruitment_2026_autumn/img-03.webp)
 
 \- **Oh-DSH**：一套 DSH Runtime，将 DeepSeek Harness、Node.js、本地开发工具和内置插件打包为可安装的 Desktop、Web 与 TUI 发行版，拥有多种可独立安装的交互方式，目前已进入 Deepseek Harness 官方社区展示。
 
-![](/assets/images/20260830_club_recruitment_2026_autumn/img-04.webp)
+![Oh-DSH Desktop 启动界面，显示新建会话与工作区选择入口](/assets/images/20260830_club_recruitment_2026_autumn/img-04.webp)
 
-![](/assets/images/20260830_club_recruitment_2026_autumn/img-05.webp)
+![oh-dsh 的 GitHub 仓库主页，简介为支持 Desktop、Web 与 TUI 的开发体验](/assets/images/20260830_club_recruitment_2026_autumn/img-05.webp)
 
 \- **HUST Mirrors**：华中科技大学开源镜像站由华中科技大学网络空间安全学院和网络与信息化办公室提供支持，俱乐部负责日常运营。我们收录了主流开源软件源、安装镜像、完整帮助文档和CLI工具支持，目前收录有67个开源软件、发行版软件包等常用仓库，平均月流量超230TB，月均访问量6800万次。
 
-![](/assets/images/20260830_club_recruitment_2026_autumn/img-06.webp)
+![华中科技大学开源镜像站首页，含搜索框与 hustmirror-cli 命令行示例](/assets/images/20260830_club_recruitment_2026_autumn/img-06.webp)
 
 \- **pwn.hust.college**：教育实践平台，安全小白的练兵场（仅限华科校园网访问）。该平台入选 CCF ODTC 开源课程赛道获奖名单。
 
-![](/assets/images/20260830_club_recruitment_2026_autumn/img-07.webp)
+![pwn.hust.college 首页，介绍这一基于神奇宝贝设计的软件安全实践教育平台](/assets/images/20260830_club_recruitment_2026_autumn/img-07.webp)
 
 \- **Robustone**：使用 Rust 重写的 Capstone 反汇编引擎，目前项目已实现与原版 cstool 命令行工具高度兼容的接口和输出格式，开发者可以无缝切换使用。
 
-![](/assets/images/20260830_club_recruitment_2026_autumn/img-08.webp)
+![Robustone 项目页面，副标题为“Rust 重写的 Capstone 反汇编引擎”](/assets/images/20260830_club_recruitment_2026_autumn/img-08.webp)
 
 \- **HCTT**：华科开放原子开源俱乐部的翻译团队，负责从国外优秀媒体翻译 Linux（特别是 Linux 内核）相关的技术、资讯、杂文等内容。其中，Linux-insides-zh 项目《Linux 内核揭秘》已在 Github 平台获得7.7k+ stars。
 
-![](/assets/images/20260830_club_recruitment_2026_autumn/img-09.webp)
+![HCTT 网站“关于”页面，含团队介绍与加入流程](/assets/images/20260830_club_recruitment_2026_autumn/img-09.webp)
 
 ### 我们获得过哪些荣誉
 
 \- **CCF ODTC开源奖励计划：**俱乐部在三个赛道均获得多个奖项。
 
-![](/assets/images/20260830_club_recruitment_2026_autumn/img-10.webp)
+![CCF 开源激励计划“开源课程颁奖”现场，获奖代表在台上合影](/assets/images/20260830_club_recruitment_2026_autumn/img-10.webp)
 
 \- **OSCAR开源产业大会：**俱乐部RustSBI斩获“OSCAR 开源 + 项目及社区”奖项。
 
-![](/assets/images/20260830_club_recruitment_2026_autumn/img-11.webp)
+![写有“OSCAR 开源 + 项目及社区”和“RustSBI 安全引导程序”的奖牌](/assets/images/20260830_club_recruitment_2026_autumn/img-11.webp)
 
 \- **CCF 开源创新大赛：**俱乐部成员周屿涵同学在第八届“CCF 开源创新大赛”的“开源 GPU 创新生态赛常规赛”中夺得桂冠。
 
-![](/assets/images/20260830_club_recruitment_2026_autumn/img-12.webp)
+![CCF 开源创新大赛颁奖现场，获奖选手在台上领取证书](/assets/images/20260830_club_recruitment_2026_autumn/img-12.webp)
 
 \- **OpenHarmony 社区贡献奖项：**俱乐部指导老师慕冬亮老师凭借在开源鸿蒙社区安全治理工作中的卓越贡献，荣获 “漏洞修复突出贡献个人” 表彰！
 
 （下图左三为慕冬亮老师）
 
-![](/assets/images/20260830_club_recruitment_2026_autumn/img-13.webp)
+![OpenHarmony 社区漏洞修复突出贡献个人颁奖合影，左三为慕冬亮老师](/assets/images/20260830_club_recruitment_2026_autumn/img-13.webp)
 
 \- **多篇开源相关顶会论文：**
 
@@ -117,19 +117,19 @@ header:
 
 - **开源工坊系列**：RustSBI 开源工坊、模糊测试工坊、HCTT 开源工坊，手把手带你做项目。
 
-![](/assets/images/20260830_club_recruitment_2026_autumn/img-14.webp)
+![RustSBI 开源工坊海报，11 月 9 日在明德楼 C208 举行，附报名与加群二维码](/assets/images/20260830_club_recruitment_2026_autumn/img-14.webp)
 
 - **开源操作系统训练营**：与清华大学联合发起，硬核拔高。
 
-![](/assets/images/20260830_club_recruitment_2026_autumn/img-15.webp)
+![开源操作系统训练营海报，清华大学与华中科技大学联合举办，标注报名与课程时间](/assets/images/20260830_club_recruitment_2026_autumn/img-15.webp)
 
 - **WHLUG线下沙龙**：与deepin社区联合举办，打破校园围墙，结识业界大佬。
 
-![](/assets/images/20260830_club_recruitment_2026_autumn/img-16.webp)
+![开放原子校源行 Meetup 华中科技大学活动现场合影](/assets/images/20260830_club_recruitment_2026_autumn/img-16.webp)
 
 - **顶级大会现场**：带你参加 Linux 内核开发者大会、CCF 中国开源大会，开阔眼界。
 
-![](/assets/images/20260830_club_recruitment_2026_autumn/img-17.webp)
+![开源大会现场的参会成员户外合影](/assets/images/20260830_club_recruitment_2026_autumn/img-17.webp)
 
 ---
 
@@ -163,7 +163,7 @@ header:
 
 **报名方式** 扫描下方二维码，加入招新咨询群👇
 
-![](/assets/images/20260830_club_recruitment_2026_autumn/img-18.webp)
+![华科开放原子开源俱乐部招新咨询 QQ 群二维码，群号 554359007](/assets/images/20260830_club_recruitment_2026_autumn/img-18.webp)
 
 **俱乐部邮箱：**opensource@openatom.club
 
@@ -181,4 +181,4 @@ header:
 
 **关注我们：**
 
-![](/assets/images/20260830_club_recruitment_2026_autumn/img-19.webp)
+![俱乐部微信公众号、bilibili 与小红书账号二维码](/assets/images/20260830_club_recruitment_2026_autumn/img-19.webp)

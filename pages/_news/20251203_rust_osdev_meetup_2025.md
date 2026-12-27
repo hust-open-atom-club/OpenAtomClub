@@ -13,4 +13,4 @@ CCF 泛在操作系统开放社区、开放原子旋武开源社区联合主办�
 
 俱乐部骨干成员蒋周奇将在会议中作《迈向天地一体的 RustSBI 安全固件生态》的专题演讲分享，敬请各位关注！
 
-![图片](/assets/images/20251203_rust_osdev_meetup_2025/img-01.webp)
+![2025 Rust OSDev Meetup 活动海报，列出 12 月 14 日议程与蒋周奇等讲者](/assets/images/20251203_rust_osdev_meetup_2025/img-01.webp)

@@ -36,7 +36,7 @@ header:
 
 当你在GitHub上创建新项目时，你可以选择许可证。包括开源许可证将使你的GitHub项目成为开源项目。
 
-![](/assets/images/20241128_starting_open_source_project_03_launch_your_own/img-01.webp)
+![GitHub 创建仓库页面中选择开源许可证的下拉选项](/assets/images/20241128_starting_open_source_project_03_launch_your_own/img-01.webp)
 
 如果您在管理开放源码项目的法律方面有其他问题或疑虑，我们已经[在这里](https://opensource.guide/zh-hans/legal/)介绍了。
 
@@ -53,7 +53,7 @@ header:
 
 您可以使用自己的 README 回答其他问题，例如处理贡献，项目的目标以及许可证和归属信息。如果您不想接受他人的贡献，或者您的项目尚未准备好作为产品提供使用，请将这些信息写下来。
 
-![](/assets/images/20241128_starting_open_source_project_03_launch_your_own/img-02.webp)
+![@tracymakes 的头像](/assets/images/20241128_starting_open_source_project_03_launch_your_own/img-02.webp)
 
 更好的文档意味着更多的用户，更少的求助和更多的贡献者，等等。要记住你的读者不是你自己。来到项目中的每个人可能有着截然不同的经历。
 
@@ -88,11 +88,11 @@ header:
 
 在你的 README 中链接你的 CONTRIBUTING，这样更多人就能看到他。如果你[在你的项目中放入了 CONTRIBUTING 文件](https://help.github.com/articles/setting-guidelines-for-repository-contributors/)，当一个贡献者创建 issue 或者开启一个 pull request 时，GitHub 会自动链接你的文件。
 
-![](/assets/images/20241128_starting_open_source_project_03_launch_your_own/img-03.webp)
+![GitHub 新建 issue 页面提示先阅读贡献指南](/assets/images/20241128_starting_open_source_project_03_launch_your_own/img-03.webp)
 
 ### 建立行为规范
 
-![](/assets/images/20241128_starting_open_source_project_03_launch_your_own/img-04.webp)
+![@mlynch 的头像](/assets/images/20241128_starting_open_source_project_03_launch_your_own/img-04.webp)
 
 更好的文档意味着更多的用户，更少的求助和更多的贡献者，等等。要记住你的读者不是你自己。来到项目中的每个人可能有着截然不同的经历。
 

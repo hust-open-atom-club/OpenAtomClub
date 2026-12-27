@@ -62,8 +62,8 @@ header:
 
 扫码报名，一起探索AI的无限可能！
 
-![](/assets/images/20241213_infinitensor_ai_systems_camp_2024_winter/img-01.webp)
+![2024 冬季 InfiniTensor 人工智能系统训练营报名二维码](/assets/images/20241213_infinitensor_ai_systems_camp_2024_winter/img-01.webp)
 
 报名链接：[https://opencamp.cn/InfiniTensor/camp/2024winter/register?code=bdppi1MRGRdCx](https://opencamp.cn/InfiniTensor/camp/2024winter/register?code=bdppi1MRGRdCx)
 
-![](/assets/images/20241213_infinitensor_ai_systems_camp_2024_winter/img-02.webp)
+![2024 冬季 InfiniTensor 人工智能系统训练营课程海报，底部含报名二维码](/assets/images/20241213_infinitensor_ai_systems_camp_2024_winter/img-02.webp)

@@ -49,7 +49,7 @@ Next Linyaps Tesing Toolchains 是在如意玲珑项目发展初期为了能够�
 
 对 deepin 系统的根文件系统架构进行详尽阐述，并展示如何为不同硬件平台定制镜像文件。 分享在树莓派等开发板上成功移植 deepin 系统的经验与技巧。展示一个基于 deepin 23 系统的树莓派小车项目，以直观的方式揭示 deepin 系统在嵌入式领域的应用潜力。期望通过本次演讲，能够为各位在 deepin 系统的应用与开发方面提供有价值的见解和启示。
 
-![](/assets/images/20250224_whlug_2025_registration_countdown/img-01.webp)
+![WHLUG 2025 开年首场技术交流活动海报](/assets/images/20250224_whlug_2025_registration_countdown/img-01.webp)
 
 ## 活动信息
 
@@ -65,7 +65,7 @@ Next Linyaps Tesing Toolchains 是在如意玲珑项目发展初期为了能够�
 
 （2）报名成功后，工作人员将与您联系，提供参会提示
 
-![](/assets/images/20250224_whlug_2025_registration_countdown/img-02.webp)
+![WHLUG 活动报名二维码](/assets/images/20250224_whlug_2025_registration_countdown/img-02.webp)
 
 注：因本次 WHLUG 场地在校园内部，请校外参会者随身携带「身份证」 ，并于「活动当天」在入校处扫码进行「社会预约」进入校园。
 

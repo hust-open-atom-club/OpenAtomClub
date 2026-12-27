@@ -11,7 +11,7 @@ header:
 
 开源作为一种开放共享的新型生产模式，已成为数字经济创新、开放、共享和可持续发展的核心驱动力。值此开源创新蓬勃发展的关键时期，**2025 OSCAR** 开源产业大会将于 10 月 28 日在北京举行。本次大会由中国通信标准化协会主办、中国信息通信研究院承办，旨在汇聚产业智慧，共建开源生态，推动我国开源产业健康可持续发展。
 
-![](/assets/images/20250922_oscar_2025_invitation_highlights/img-01.webp)
+![2025 OSCAR 开源产业大会宣传海报，标注 10 月 28 日在北京举行](/assets/images/20250922_oscar_2025_invitation_highlights/img-01.webp)
 
 ## 会议概况
 
@@ -21,7 +21,7 @@ header:
 - **地点：**北京·中关村国家自主创新示范区展示交易中心-会议中心
 - 扫描下方二维码或点击文末【阅读原文】立即报名
 
-    ![](/assets/images/20250922_oscar_2025_invitation_highlights/img-02.webp)
+    ![2025 OSCAR 开源产业大会报名二维码](/assets/images/20250922_oscar_2025_invitation_highlights/img-02.webp)
 
 ## 邀您参与
 
@@ -63,6 +63,6 @@ header:
 
 今年的 OSCAR 开源市集，Costrict.ai、智源研究院、华科开放原子开源俱乐部、开源社、deepin（深度）社区等开源社区伙伴，将带着最新技术成果与成功实践经验集中亮相。现场设有互动体验与深度交流环节，与会者可近距离了解最新技术动态、参与项目演示、与社区核心贡献者面对面沟通，全方位感受开源文化与协作创新的活力。
 
-![](/assets/images/20250922_oscar_2025_invitation_highlights/img-03.webp)
+![2025 OSCAR 开源产业大会议程长图，含主论坛与三个分论坛安排](/assets/images/20250922_oscar_2025_invitation_highlights/img-03.webp)
 
-![](/assets/images/20250922_oscar_2025_invitation_highlights/img-04.webp)
+![2025 OSCAR 开源产业大会合作伙伴与开源市集参与方名单](/assets/images/20250922_oscar_2025_invitation_highlights/img-04.webp)

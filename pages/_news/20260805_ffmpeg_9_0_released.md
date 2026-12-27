@@ -19,7 +19,7 @@ header:
 
 2025 年 8 月 4 日，全球知名的开源多媒体框架 **FFmpeg** 正式发布了 **9.0 版本**。
 
-![](/assets/images/20260805_ffmpeg_9_0_released/img-01.webp)
+![FFmpeg 9.0“Lei”发布说明页面，列出各组件库版本](/assets/images/20260805_ffmpeg_9_0_released/img-01.webp)
 
 每一次 FFmpeg 大版本升级，都是音视频领域的一件大事。但这一次，除了令人兴奋的技术更新，还有一个特别之处让无数中国开发者动容——
 
@@ -33,7 +33,7 @@ header:
 
 如果你是一名音视频开发者，这个名字大概率不会让你陌生。
 
-![](/assets/images/20260805_ffmpeg_9_0_released/img-02.webp)
+![雷霄骅个人主页 About me 介绍，包含其学历、联系方式与照片](/assets/images/20260805_ffmpeg_9_0_released/img-02.webp)
 
 雷霄骅是中国传媒大学数字电视技术方向的博士生，2013 年到 2016 年间，他在个人博客中发表了大量关于 FFmpeg 的技术文章——从源码分析、API 详解，到编解码器原理、流媒体协议，几乎覆盖了音视频开发的方方面面。
 
@@ -41,15 +41,15 @@ header:
 
 #### 最简单的基于 FFmpeg 的视频编码器
 
-![](/assets/images/20260805_ffmpeg_9_0_released/img-03.webp)
+![“最简单的基于 FFmpeg 的视频编码器”项目说明文档截图](/assets/images/20260805_ffmpeg_9_0_released/img-03.webp)
 
 #### 最简单的基于 FFmpeg 的音频编码器
 
-![](/assets/images/20260805_ffmpeg_9_0_released/img-04.webp)
+![“最简单的基于 FFmpeg 的音频编码器”代码资源页面与文件列表](/assets/images/20260805_ffmpeg_9_0_released/img-04.webp)
 
 #### 最简单的基于 FFmpeg 的推流器
 
-![](/assets/images/20260805_ffmpeg_9_0_released/img-05.webp)
+![“最简单的基于 FFmpeg 的推流器（推送 RTMP）”示例代码开头注释](/assets/images/20260805_ffmpeg_9_0_released/img-05.webp)
 
 每一篇文章都配有完整的、可直接编译运行的 C/C++ 示例代码。他把 FFmpeg 的 API 调用流程拆解到最简，让初学者能够通过几行代码跑通一个完整流程，然后在此基础上逐步深入。
 
@@ -91,7 +91,7 @@ Vulkan 是新一代低开销、跨平台的图形与计算 API，相比传统的
 
 中国开发者刘歧（Steven Liu）曾在 FFmpeg 社区邮件列表中提议，用「Lei」作为版本代号，以此纪念雷霄骅对 FFmpeg 和中国音视频开发者社区的深远影响。
 
-![](/assets/images/20260805_ffmpeg_9_0_released/img-06.webp)
+![FFmpeg-devel 邮件列表中建议以“Lei”命名版本的讨论](/assets/images/20260805_ffmpeg_9_0_released/img-06.webp)
 
 这个提议，如今有了答案。
 

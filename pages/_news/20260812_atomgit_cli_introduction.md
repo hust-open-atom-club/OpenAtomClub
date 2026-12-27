@@ -180,11 +180,11 @@ AI 会在几分钟内把建议精准落到代码行，帮我们发现不少潜�
 
 你看，下图就是参与这次活动的项目列表，我们俱乐部的 `atomgit-cli` 刚好就在其中，并被标注为“推荐仓库”！
 
-![](/assets/images/20260812_atomgit_cli_introduction/img-01.webp)
+![活动项目列表，atomgit-cli 被标注为推荐仓库](/assets/images/20260812_atomgit_cli_introduction/img-01.webp)
 
 而活动的奖励就是下面这份 **AtomCode CodingPlan**，包含了 **deepseek-v4-flash、Qwen3、GLM 5.2** 等热门大模型的调用额度。
 
-![](/assets/images/20260812_atomgit_cli_introduction/img-02.webp)
+![AtomCode CodingPlan 各方案及支持模型](/assets/images/20260812_atomgit_cli_introduction/img-02.webp)
 
 来贡献一两个 PR，把工具完善的同时顺便把 AI 额度也领了，一举两得，应该挺香的！ 🚀
 

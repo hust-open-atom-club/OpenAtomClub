@@ -20,7 +20,7 @@ OS Mem Size: 16G
 
 由于笔者所用的设备是虚拟机，因此需要额外开启虚拟化以启用KVM：
 
-![](/assets/images/20251123_openharmony_edu_qemu_tutorial/img-01.webp)
+![VMware 虚拟机设置中勾选“虚拟化 Intel VT-x/EPT 或 AMD-V/RVI”](/assets/images/20251123_openharmony_edu_qemu_tutorial/img-01.webp)
 
 ## OS Env
 
@@ -197,7 +197,7 @@ bzImage  chip_prod.img  eng_system.img  ramdisk.img  sys_prod.img  system.img  u
 (ohos-edu)$ ./vendor/edu/x86_64_virt/qemu_run.sh
 ```
 
-![](/assets/images/20251123_openharmony_edu_qemu_tutorial/img-02.webp)
+![QEMU 窗口中 OpenHarmony 启动日志与启动画面](/assets/images/20251123_openharmony_edu_qemu_tutorial/img-02.webp)
 
 ## Fix
 
@@ -224,4 +224,4 @@ board: x86_64_virt
 Enter to start qemu[y/n]:
 ```
 
-![](/assets/images/20251123_openharmony_edu_qemu_tutorial/img-03.webp)
+![QEMU 中 OpenHarmony 已进入锁屏界面](/assets/images/20251123_openharmony_edu_qemu_tutorial/img-03.webp)

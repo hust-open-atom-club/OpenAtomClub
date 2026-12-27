@@ -11,13 +11,13 @@ header:
 
 4月18日，由开放原子开源基金会、清华大学计算机科学与技术系、清华大学软件学院主办的开放原子“校源行”（清华站）在清华大学成功举办。工业和信息化部、清华大学领导，教育部高等教育司、中国科协青少年科技中心，以及院士专家、地方工信部门、高校、头部科技企业代表等500余人共话开源生态，推进开源教育。**会上正式发布“开放原子校源行2.0”，首次发布“以贡献为导向的开源人才评价机制”,并正式成立试点小组。**
 
-![](/assets/images/20250422_openatom_campus_tour_tsinghua_talent_evaluation/img-01.webp)
+![大会现场全景与主席台](/assets/images/20250422_openatom_campus_tour_tsinghua_talent_evaluation/img-01.webp)
 
 会上，清华大学等25所高校和科研院所正式宣布组建首批试点工作组，华中科技大学也位列其中。工作组将围绕**课程设计、项目实践、企业协同**等方向进行探索，形成一批实践范例，并计划逐步将机制成果纳入奖学金评定、推免升学、项目立项等校内评价环节中。
 
-![](/assets/images/20250422_openatom_campus_tour_tsinghua_talent_evaluation/img-02.webp)
+![舞台上试点工作组的授牌合影，背景列出成员单位](/assets/images/20250422_openatom_campus_tour_tsinghua_talent_evaluation/img-02.webp)
 
-![](/assets/images/20250422_openatom_campus_tour_tsinghua_talent_evaluation/img-03.webp)
+![华中科技大学“以贡献为导向的开源人才评价机制”试点单位牌匾](/assets/images/20250422_openatom_campus_tour_tsinghua_talent_evaluation/img-03.webp)
 
 华中科技大学自**2023年6月18日**举办开源社团授牌仪式活动以来，也致力于将开源贡献纳入各项评价指标。以网络空间安全学院为例：
 

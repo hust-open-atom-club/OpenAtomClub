@@ -111,13 +111,13 @@ Way to AGI社区贡献者
 
 **扫码或点击“阅读原文”即可报名**
 
-![](/assets/images/20250609_ai_x_campus_tour_agent_event/img-10.webp)
+![活动报名二维码](/assets/images/20250609_ai_x_campus_tour_agent_event/img-10.webp)
 
 **扫码进群**
 
-![](/assets/images/20250609_ai_x_campus_tour_agent_event/img-11.webp)
+![活动微信群二维码](/assets/images/20250609_ai_x_campus_tour_agent_event/img-11.webp)
 
-![](/assets/images/20250609_ai_x_campus_tour_agent_event/img-12.webp)
+![AI+X高校行 Agent 主题活动海报](/assets/images/20250609_ai_x_campus_tour_agent_event/img-12.webp)
 
 ![](/assets/images/20250609_ai_x_campus_tour_agent_event/img-09.webp)
 
@@ -129,10 +129,10 @@ Way to AGI社区贡献者
 
 **AI能力认证证书**
 
-![](/assets/images/20250609_ai_x_campus_tour_agent_event/img-13.webp)
+![AI Agent能力认证证书样式](/assets/images/20250609_ai_x_campus_tour_agent_event/img-13.webp)
 
 **精美文创礼物**
 
-![](/assets/images/20250609_ai_x_campus_tour_agent_event/img-14.webp)
+![活动文创礼品与周边展示](/assets/images/20250609_ai_x_campus_tour_agent_event/img-14.webp)
 
 ![](/assets/images/20250609_ai_x_campus_tour_agent_event/img-09.webp)

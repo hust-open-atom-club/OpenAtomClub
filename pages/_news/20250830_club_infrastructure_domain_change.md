@@ -11,4 +11,4 @@ header:
 
 经过俱乐部统一决定，修改部分俱乐部数字基础设施域名。变更后所有数字基础设施的可用域名汇总如下：
 
-![](/assets/images/20250830_club_infrastructure_domain_change/img-01.webp)
+![俱乐部数字基础设施域名分类图，按访问方式与资源类型列出各域名](/assets/images/20250830_club_infrastructure_domain_change/img-01.webp)

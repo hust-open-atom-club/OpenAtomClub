@@ -13,11 +13,11 @@ header:
 
 **事件时间线**
 
-![](/assets/images/20240401_xz_backdoor_supply_chain_attack_analysis/img-01.webp)
+![xz 后门事件时间线图：2021 年至 2024 年 3 月 Jia Tan 相关提交与账号活动](/assets/images/20240401_xz_backdoor_supply_chain_attack_analysis/img-01.webp)
 
 •**2021 年**：11 月，JiaT75（Jia Tan）创建了 GitHub 账户，并在 libarchive 项目中提交了一个看似无害但实际可疑的补丁：前后打印的错误信息几乎完全相同，但对 safe\_fprintf 的调用被替换为对不安全的 fprintf 的调用。
 
-![](/assets/images/20240401_xz_backdoor_supply_chain_attack_analysis/img-02.webp)
+![GitHub 上 JiaT75 在 libarchive 提交的补丁 diff，将 safe_fprintf 调用改为 fprintf](/assets/images/20240401_xz_backdoor_supply_chain_attack_analysis/img-02.webp)
 
 •**2022 年**：4月，Jia Tan 通过邮件列表提交了一个补丁，随后一个新角色Jigar Kumar 出现，要求合并这个补丁。不久之后，Jigar Kumar 又开始向 Lasse Collin 施压，要求他再为 xz 增加一名 maintainer，此后便销声匿迹。三天后，JiaT75 向 xz 提交了第一个 commit 并逐渐变得活跃。迄今为止，JiaT75 是第二活跃的 contributor。
 
@@ -46,7 +46,7 @@ header:
 
 1\. 使用 Github release 中的源码包中的configure命令时，恶意的 m4 脚本build-to-host.m4会在源码目录中使用**混淆的正则表达式**grep -aErls "#{4}\[\[:alnum:\]\]{5}#{4}$" $srcdir/ 2\>/dev/null匹配tests中的文件bad-3-corrupt\_lzma2.xz，进行简单的字节替换后该文件便可被修复为一个可以解压的文件，随后脚本解压并执行其中的恶意脚本。**可见包括后门的恶意文件的文件名并非明文出现在构建脚本中。**
 
-![](/assets/images/20240401_xz_backdoor_supply_chain_attack_analysis/img-03.webp)
+![build-to-host.m4 脚本中隐藏文件名的代码片段，红线处为混淆的正则表达式](/assets/images/20240401_xz_backdoor_supply_chain_attack_analysis/img-03.webp)
 
 文件名隐藏与恶意脚本执行
 
@@ -54,7 +54,7 @@ header:
 
 3\. inject.sh 脚本检查当前编译环境，仅当满足当前系统**使用** **glibc**、正在构建 **deb** **或 rpm**包等一系列条件时，将从good-large-compressed.lzma中再提取一个恶意的二进制 payload liblzma\_la-crc64-fast.o，并将该文件链接到生成的 liblzma 中，完成注入。
 
-![](/assets/images/20240401_xz_backdoor_supply_chain_attack_analysis/img-04.webp)
+![从 good-large-compressed.lzma 中解压出 liblzma_la-crc64-fast.o 恶意 payload 的脚本片段](/assets/images/20240401_xz_backdoor_supply_chain_attack_analysis/img-04.webp)
 
 解压解密good-large-compressed.lzma中的恶意 payload
 

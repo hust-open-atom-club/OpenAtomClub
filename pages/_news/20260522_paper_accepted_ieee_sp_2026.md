@@ -13,7 +13,7 @@ header:
 
 本期介绍华中科技大学网络空间安全学院联合美国宾夕法尼亚州立大学、佐治亚大学团队的 IEEE S&P 2026论文《Stop Starving or Stuffing Me: Boosting Firmware Fuzzing Efficiency with On-demand Input Delivery》论文由华科大开源俱乐部指导老师**周威老师**指导，俱乐部**申珊靛**同学为第一作者，**赵柯名**同学为学生第二作者。
 
-![](/assets/images/20260522_paper_accepted_ieee_sp_2026/img-01.webp)
+![论文《Stop Starving or Stuffing Me》标题与作者信息](/assets/images/20260522_paper_accepted_ieee_sp_2026/img-01.webp)
 
 **固件模糊测试中被忽略的输入问题**
 
@@ -30,7 +30,7 @@ header:
 - 方案 2：分三次输入 500、300、200 字节，覆盖率有所提高，但仍有输入点未命中。
 - 方案 3：三次输入 100、500、400 字节，覆盖所有输入点，代码覆盖率和漏洞触发概率均提升。
 
-![](/assets/images/20260522_paper_accepted_ieee_sp_2026/img-02.webp)
+![三种输入时机与长度方案在不同时刻的数据量及覆盖率对比](/assets/images/20260522_paper_accepted_ieee_sp_2026/img-02.webp)
 
 可见，输入时机和长度直接影响模糊测试效果。若采用简单的周期性或随机输入方案，很可能无法发挥模糊测试的最大效益。
 
@@ -50,13 +50,13 @@ header:
 
 作者对现有的SOTA工具进行了调研，发现其均无法全部解决这些问题：
 
-![](/assets/images/20260522_paper_accepted_ieee_sp_2026/img-03.webp)
+![现有模糊测试工具的输入时机、长度及问题对比表](/assets/images/20260522_paper_accepted_ieee_sp_2026/img-03.webp)
 
 ## FIDO：按需输入框架设计
 
 为实现高效的固件模糊测试，团队设计了 **FIDO**（Fuzzing Input Delivery Optimizer），如下图所示，作为模糊测试前后端的增强扩展，通过感知固件“输入使用意图”实现按需输入（On-demand Input Delivery）。
 
-![](/assets/images/20260522_paper_accepted_ieee_sp_2026/img-04.webp)
+![FIDO 总体架构及 S1—S3 组件与输入分发流程](/assets/images/20260522_paper_accepted_ieee_sp_2026/img-04.webp)
 
 核心组件主要包括：
 
@@ -70,13 +70,13 @@ header:
 
 从而，固件中不同的输入处理流对应不同的关联CRP操作的子控制与数据流图。FIDO根据CRP操作之间的控制和数据依赖关系，如下图所示，快速定位固件中所有输入通道的可用性检查点作为**理想输入时机点（DP）**。
 
-![](/assets/images/20260522_paper_accepted_ieee_sp_2026/img-05.webp)
+![CRP 操作间的控制与数据依赖，可用性检查被标为理想输入时机点](/assets/images/20260522_paper_accepted_ieee_sp_2026/img-05.webp)
 
 ### S2 长度推断
 
 FIDO 通过动态不断增长输入长度，持续监控固件执行情况来确定输入长度的上下限，如下图所示。
 
-![](/assets/images/20260522_paper_accepted_ieee_sp_2026/img-06.webp)
+![输入长度上下限推断过程：下限 8、上限 127](/assets/images/20260522_paper_accepted_ieee_sp_2026/img-06.webp)
 
 1. 输入下限：当输入长度可确保触发输入处理逻辑（P），而非停留在可用性检查（C）。
 2. 输入上限：当固件从buffer读取数据长度（RB）首次小于外设读取输入长度（RP）。
@@ -85,7 +85,7 @@ FIDO 通过动态不断增长输入长度，持续监控固件执行情况来确
 
 FIDO 根据多流输入的数量和频率，预留每个通道基础数据长度，再动态分配剩余数据，确保每个输入通道在执行时都有可用数据，否则可能如下图（左）所示，导致部分输入流（DP）无法分配到数据。
 
-![](/assets/images/20260522_paper_accepted_ieee_sp_2026/img-07.webp)
+![数据调度前后各 DP 节点分配的数据量对比](/assets/images/20260522_paper_accepted_ieee_sp_2026/img-07.webp)
 
 ## 实验评估
 
@@ -93,10 +93,10 @@ FIDO 根据多流输入的数量和频率，预留每个通道基础数据长度
 
 - 覆盖率提升：相比原生模糊测试，FIDO 对 Fuzzware 提升 +115%，MULTIFUZZ +54%，Semu +19%。部分模糊测试覆盖率对比图如下：
 
-    ![](/assets/images/20260522_paper_accepted_ieee_sp_2026/img-08.webp)
+    ![FIDO 与基线工具在多个固件上的基本块覆盖率曲线](/assets/images/20260522_paper_accepted_ieee_sp_2026/img-08.webp)
 - 漏洞挖掘能力提升：通过更精确的输入时机和长度分配，发现 Zephyr、Mbed OS 等物联网设备固件广泛使用的开源系统中的 5 个漏洞，同时大幅缩短漏洞触发时间，提高漏洞触发频率。
 
-    ![](/assets/images/20260522_paper_accepted_ieee_sp_2026/img-09.webp)
+    ![FIDO 相比各模糊测试器的崩溃数量、发现速度及漏洞数对比](/assets/images/20260522_paper_accepted_ieee_sp_2026/img-09.webp)
 - 消融实验验证：验证了 S1、S2、S3 三个模块的有效性。
 
 实验结果表明，FIDO 能显著提升固件模糊测试效率，具有明确实用价值。

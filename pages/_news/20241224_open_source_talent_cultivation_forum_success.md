@@ -15,7 +15,7 @@ header:
 
 **领导发言**
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-01.webp)
+![领导发言环节，嘉宾在讲台前致辞](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-01.webp)
 
 **陈凯**  
 
@@ -27,7 +27,7 @@ header:
 
 **校源行助力高校人才培养**
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-02.webp)
+![主题演讲一，嘉宾在讲台前讲解校源行助力高校人才培养](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-02.webp)
 
 **王岩广**
 
@@ -39,7 +39,7 @@ header:
 
 **开源之夏与校源行合作的经验总结**
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-03.webp)
+![主题演讲二，嘉宾手持话筒介绍开源之夏与校源行合作经验](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-03.webp)
 
 **屈晟**
 
@@ -51,7 +51,7 @@ header:
 
 **面向国家高端紧缺工业软件人才开源培养模式探索**
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-04.webp)
+![主题演讲三，嘉宾结合PPT讲解面向国家高端紧缺工业软件人才的开源培养模式](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-04.webp)
 
 **唐滨**
 
@@ -63,23 +63,23 @@ header:
 
 基金会嘉宾向“校源行”特别贡献单位代表颁发证书
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-05.webp)
+![“校源行”特别贡献单位代表在台上领取证书](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-05.webp)
 
 基金会嘉宾向“校源行”社团代表颁发证书
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-06.webp)
+![“校源行”先锋社团代表在台上领取证书](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-06.webp)
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-07.webp)
+![“校源行”先锋社团获奖代表在台上合影](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-07.webp)
 
 其中，华科开放原子开源俱乐部荣获“校源行”先锋社团。
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-08.webp)
+![“校源行”活跃社团获奖代表在台上合影](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-08.webp)
 
 **主题演讲四：**
 
 **破除学科教育壁垒，培育复合型开源人才**
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-09.webp)
+![主题演讲四，嘉宾在讲台前分享破除学科教育壁垒、培育复合型开源人才的思考](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-09.webp)
 
 **徐美玲**
 
@@ -91,7 +91,7 @@ header:
 
 **以开源的方式写作一本最棒的OpenHarmony教材**
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-10.webp)
+![主题演讲五，嘉宾结合PPT介绍以开源方式编写OpenHarmony教材](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-10.webp)
 
 **李传钊**
 
@@ -103,7 +103,7 @@ header:
 
 **以开源的方式写作一本最棒的OpenHarmony教材**
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-11.webp)
+![主题演讲六，学生嘉宾在讲台前分享开源与个人成长经验](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-11.webp)
 
 **陈岱杭**
 
@@ -115,13 +115,13 @@ header:
 
 基金会嘉宾向校源行合作伙伴代表颁发证书
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-12.webp)
+![“校源行”优质开源课程合作单位代表在台上领取证书](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-12.webp)
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-13.webp)
+![“校源行”年度开源活动合作单位代表合影](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-13.webp)
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-14.webp)
+![“校源行”年度师资培训合作单位代表合影](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-14.webp)
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-15.webp)
+![“开源教育和社区人才生态”年度个人获奖者合影](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-15.webp)
 
 **高校开发者培养研讨会**
 
@@ -129,40 +129,40 @@ header:
 
 **01**
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-16.webp)
+![分组讨论现场，参会者围坐在圆桌旁](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-16.webp)
 
 **02**
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-17.webp)
+![分组讨论现场，参会者围绕笔记本电脑交流](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-17.webp)
 
 **03**
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-18.webp)
+![分组讨论现场，参会者在“圆桌议题四”桌签旁交谈](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-18.webp)
 
 **04**
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-19.webp)
+![分组讨论现场，参会者在“圆桌议题一”桌签旁发言](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-19.webp)
 
 讨论现场
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-20.webp)
+![讨论现场，工作人员在议题大屏前持话筒发言](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-20.webp)
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-21.webp)
+![讨论现场，主持人在“圆桌议题”大屏前发言](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-21.webp)
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-22.webp)
+![讨论现场，参会者手持话筒发言](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-22.webp)
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-23.webp)
+![讨论环节，嘉宾手持话筒发言](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-23.webp)
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-24.webp)
+![讨论现场，参会者持话筒提问](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-24.webp)
 
 **结语**
 
 高校开发者是开源开发者的重要组成部分，是开源人才的后备军。本次高校开源开发者培养论坛汇聚了社区、高校的专家和学者，共同为开源教育和人才培养提供了宝贵的见解和方案。通过这些深入的讨论和分享，我们相信将为我国开源技术与生态的健康发展注入新的活力。
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-25.webp)
+![高校开源开发者培养分论坛全体与会人员合影](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-25.webp)
 
 论坛合影留念
 
-![](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-26.webp)
+![华科开放原子开源俱乐部成员合影](/assets/images/20241224_open_source_talent_cultivation_forum_success/img-26.webp)
 
 华科小伙伴合影

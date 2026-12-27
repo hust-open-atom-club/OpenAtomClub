@@ -26,7 +26,7 @@ header:
 
 **嘉 宾 简 介**
 
-![](/assets/images/20240702_linux_kernel_maintainers_revealed/img-01.webp)
+![陈华才坐在办公室桌前的照片](/assets/images/20240702_linux_kernel_maintainers_revealed/img-01.webp)
 
 ### **陈华才**
 
@@ -34,7 +34,7 @@ header:
 
 陈华才，博士，高级工程师，毕业于华中科技大学。曾在 Intel 开源技术中心实习，从事 Xen 虚拟机监控器和 Linux 内核的开发工作。毕业后进入中科院计算所博士后流动站，同时被派往江苏梦兰集团企业博士后工作站从事研究工作，期间获“江苏省科技创新团队”称号。历任江苏航天龙梦信息技术有限公司副总工程师，龙芯中科技术股份有限公司社区内核组组长。负责龙芯处理器的社区版 Linux 内核开发，是 Linux 内核中 MIPS/龙芯 3 号、KVM/MIPS 以及龙芯新架构（LoongArch）的 Maintainer，著有《用“芯”探核——基于龙芯的 Linux 内核探索解析》一书。
 
-![](/assets/images/20240702_linux_kernel_maintainers_revealed/img-02.webp)
+![司延腾在水边栏杆旁的留影](/assets/images/20240702_linux_kernel_maintainers_revealed/img-02.webp)
 
 **司延腾**  
 
@@ -42,7 +42,7 @@ header:
 
 司延腾，Linux 内核工程师 & Linux 内核社区中文文档 Maintainer。现就职于龙芯中科系统部内核团队，从事龙芯系列处理器的内核开发，曾深度参与 LoongArch 内核进上游项目，期间为社区翻译了公司大量技术性材料（汉译英），如指令集手册等；提交了 Loongson\_HDA 驱动代码，相关补丁集已经进入主线；同时负责上游内核对公司产品内核的 backport。平时喜欢钻研内核新特性，乐于阅读内核文档，在阅读的过程中，热衷于以补丁的方式翻译内核文档（英译汉），目前已翻译的大量文档补丁基本上已经被合入主线内核仓库。
 
-![](/assets/images/20240702_linux_kernel_maintainers_revealed/img-03.webp)
+![程志浩在湖边的留影](/assets/images/20240702_linux_kernel_maintainers_revealed/img-03.webp)
 
 **程志浩**  
 
@@ -58,7 +58,7 @@ header:
 
 或扫描下方二维码入会
 
-![](/assets/images/20240702_linux_kernel_maintainers_revealed/img-04.webp)
+![腾讯会议入会二维码](/assets/images/20240702_linux_kernel_maintainers_revealed/img-04.webp)
 
 ![](/assets/images/20240702_linux_kernel_maintainers_revealed/img-05.webp)
 
@@ -70,4 +70,4 @@ header:
 
 “开源内核修炼”
 
-![](/assets/images/20240702_linux_kernel_maintainers_revealed/img-08.webp)
+![“开源内核修炼”公众号二维码](/assets/images/20240702_linux_kernel_maintainers_revealed/img-08.webp)

@@ -34,7 +34,7 @@ header:
 
 ## 会议二维码
 
-![](/assets/images/20241122_online_talk_maintainers_revealed_05/img-01.webp)
+![腾讯会议入会二维码，会议号 598 968 556](/assets/images/20241122_online_talk_maintainers_revealed_05/img-01.webp)
 
 欢迎大家积极参与，多多转发，敬请关注后续精彩活动！
 

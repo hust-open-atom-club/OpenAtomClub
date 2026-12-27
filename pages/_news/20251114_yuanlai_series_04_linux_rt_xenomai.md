@@ -52,7 +52,7 @@ header:
 
 #腾讯会议：706-130-643
 
-![](/assets/images/20251114_yuanlai_series_04_linux_rt_xenomai/img-03.webp)
+![腾讯会议报名海报，标注会议号 706 130 643 与 11 月 16 日 15:00-17:00 的活动时间，并附入会二维码](/assets/images/20251114_yuanlai_series_04_linux_rt_xenomai/img-03.webp)
 
 欢迎大家积极参与，多多转发，敬请关注后续精彩活动！
 

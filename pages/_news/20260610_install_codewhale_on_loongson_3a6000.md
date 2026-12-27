@@ -45,7 +45,7 @@ ldd --version
 # deepin V23.1 glibc >= 2.36，满足要求
 ```
 
-![](/assets/images/20260610_install_codewhale_on_loongson_3a6000/img-01.webp)
+![终端显示 loongarch64 架构、内核版本与 glibc 版本](/assets/images/20260610_install_codewhale_on_loongson_3a6000/img-01.webp)
 
 **02 安装开发工具链**
 
@@ -79,7 +79,7 @@ rustc --version
 cargo --version
 ```
 
-![](/assets/images/20260610_install_codewhale_on_loongson_3a6000/img-02.webp)
+![终端显示 rustc 和 cargo 版本均为 1.96.0](/assets/images/20260610_install_codewhale_on_loongson_3a6000/img-02.webp)
 
 看到版本号输出，说明Rust工具链已经在龙芯上安家了。
 

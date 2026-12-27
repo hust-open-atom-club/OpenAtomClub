@@ -13,7 +13,7 @@ header:
 
 我们正式启用飞书 + 俱乐部域名 `openatom.club` 的专属邮箱啦！
 
-![](/assets/images/20251017_feishu_club_domain_email/img-01.webp)
+![飞书邮箱收件箱界面，展示俱乐部月度例会通知邮件](/assets/images/20251017_feishu_club_domain_email/img-01.webp)
 
 ## 在飞书中添加专属域名
 

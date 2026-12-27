@@ -43,10 +43,10 @@ header:
 
 提交作品可获得周边礼包
 
-![图片](/assets/images/20251030_gitcode_yuanqi_campus_tour_hust/img-01.webp)
+![GitCode活动周边礼品集合，含雨伞、服装、背包、抱枕和玩偶](/assets/images/20251030_gitcode_yuanqi_campus_tour_hust/img-01.webp)
 
-![图片](/assets/images/20251030_gitcode_yuanqi_campus_tour_hust/img-02.webp)
+![GitCode活动官方社群微信二维码](/assets/images/20251030_gitcode_yuanqi_campus_tour_hust/img-02.webp)
 
 加入官方社群，了解更多活动信息
 
-![图片](/assets/images/20251030_gitcode_yuanqi_campus_tour_hust/img-03.webp)
+![GitCode“源启高校”走进华中科技大学活动海报，含时间地点与嘉宾议程](/assets/images/20251030_gitcode_yuanqi_campus_tour_hust/img-03.webp)

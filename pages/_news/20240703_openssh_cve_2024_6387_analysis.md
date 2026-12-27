@@ -17,7 +17,7 @@ header:
 
 这个漏洞可以看做是 CVE-2006-5051 的重演，该漏洞在 8.5p1 版本被引入，产生的原因是在 [commit 752250c](https://github.com/openssh/openssh-portable/commit/752250caabda3dd24635503c4cd689b32a650794#diff-cac4c5e540bb96b16908efb139929424aa8065d1acaa0af3791e19aa775bbf42) 中错误地删除了 sigdie() 函数中的一条语句 `#ifdef DO_LOG_SAFE_IN_SIGHAND`，该函数在`SIGALRM`信号的 handler 函数中被直接调用。因此实际上该漏洞对于 \<4.4p1 版本的 OpenSSH 也有效。
 
-![](/assets/images/20240703_openssh_cve_2024_6387_analysis/img-01.webp)
+![OpenSSH 提交 diff 截图，log.c 中 sigdie() 相关代码改动](/assets/images/20240703_openssh_cve_2024_6387_analysis/img-01.webp)
 
 在 SSHd 的 main 函数中，通过 `ssh_signal` 函数注册了对于 `SIGALRM` 信号的 handler 函数 `grace_alarm_handler`。在 SSHd 中，如果客户端在 `LoginGraceTime` （较新版本默认为 120s）时间内没有完成认证，则会产生 `SIGALRM` 信号，并异步调用 `grace_alarm_handler`。
 
@@ -106,7 +106,7 @@ OpenSSH 实现了对于 SSH 协议的所有解析逻辑，在本漏洞中，需�
 - 4 bytes -- algorithm length，即算法描述的长度
 - 变长部分 -- 算法的具体内容，以 ASCII 码形式发送
 
-![](/assets/images/20240703_openssh_cve_2024_6387_analysis/img-02.webp)
+![Wireshark 抓包截图，展示 SSH 密钥交换报文中客户端与服务端交换的算法列表](/assets/images/20240703_openssh_cve_2024_6387_analysis/img-02.webp)
 
 可想而知，对于服务端与客户端而言，要想实现对这个报文的解析，必须使用一定的内存空间保存这些算法的相关描述。这一逻辑在 SSHd 中通过 `sshkey.c` 中的 `cert_parse`（line 1761）函数实现。在这个函数中循环调用 `malloc` 函数以保存报文内容。当发送的报文解析失败时，将会调用 `sshkey.c` 中的 `cert_free`（line 569）函数循环释放这些内存空间。
 
@@ -271,7 +271,7 @@ attempt_race_condition (int sock, double parsing_time, uint64_t glibc_base)
 
 注意：由于 0x320 chunk 位于 tcache，因此 `syslog` 获取 `FILE` 结构体并不会切分 remainder，这个操作是由后面分配 4KB 的读缓冲区触发的。切分 remainder 后，还会剩下一个小 remainder，`_int_malloc` 一更新这个小 remainder 的相关字段，就完成了对 `syslog` 的 `FILE` 结构体的破坏。
 
-![](/assets/images/20240703_openssh_cve_2024_6387_analysis/img-03.webp)
+![堆利用过程示意图：伪造 remainder 大小并覆盖 FILE 结构体，最终走向 FSOP](/assets/images/20240703_openssh_cve_2024_6387_analysis/img-03.webp)
 
 ## 3.4 FSOP
 

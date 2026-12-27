@@ -17,7 +17,7 @@ header:
 
 对于为开源做贡献常见的误解就是：为开源做贡献必须得提交代码。事实上，代码固然重要，但是项目中不需编码的重要部分[经常被忽视](https://github.com/blog/2195-the-shape-of-open-source)。你若做了这部分，对于项目来说可是莫大的贡献，而这根本就不需要什么撰写代码！
 
-![](/assets/images/20240827_how_to_contribute_02_what_contribution_means/img-01.webp)
+![引用者 @orta 的头像](/assets/images/20240827_how_to_contribute_02_what_contribution_means/img-01.webp)
 
 我被大家所熟知是因为为 CocoaPods 做了一些事, 其实大伙并不知道我实际并没有为 CocoaPods 本身做了什么，我大多数的工作是诸如撰写文档、品牌宣传之类的。
 
@@ -46,7 +46,7 @@ header:
 - 为项目撰写教程，[一如 pypa 的贡献者所做的](https://github.com/pypa/python-packaging-user-guide/issues/194)
 - 翻译项目的文档为本土语言
 
-![](/assets/images/20240827_how_to_contribute_02_what_contribution_means/img-02.webp)
+![引用者 @kittens 的猫咪头像](/assets/images/20240827_how_to_contribute_02_what_contribution_means/img-02.webp)
 
 说真心话， \[ 文档 \] 是非常重要的. 目前 Babel 的文档已经很棒了，这也是其杀手锏的特性之一。当然，还有一些章节需要大家的完善，即使是随便在哪儿增加一个段落都很感激。
 

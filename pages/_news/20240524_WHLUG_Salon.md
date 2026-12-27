@@ -8,7 +8,7 @@ header:
   overlay_filter: 0.25
 ---
 
-![image](/assets/images/20240524_Linuxer/0525WHLUG_poster.jpg)
+![WHLUG 武汉 Linux 用户组线下沙龙海报，标注 2024 年 5 月 25 日活动时间地点与报名、入群二维码](/assets/images/20240524_Linuxer/0525WHLUG_poster.jpg)
 
 Hi，Linuxer！
 
@@ -20,7 +20,7 @@ Hi，Linuxer！
 
 > **议程剧透**
 
-![image](/assets/images/20240524_Linuxer/0525WHLUG1.png)
+![deepin 宣传横幅，标语为“以用为本，拥抱创新”](/assets/images/20240524_Linuxer/0525WHLUG1.png)
 
 Ps. 现场超多惊喜环节，更有 deepin 精美周边等你来~
 

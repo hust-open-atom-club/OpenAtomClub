@@ -19,7 +19,7 @@ header:
 
 ##### 议题一、开源软件智能漏洞检测技术
 
-![](/assets/images/20241117_ccf_open_source_conference_2024_trusted_ecosystem_review/img-01.webp)
+![李珍老师肖像照](/assets/images/20241117_ccf_open_source_conference_2024_trusted_ecosystem_review/img-01.webp)
 
 #### 李珍
 
@@ -29,7 +29,7 @@ header:
 
 ##### 议题二、可信开源安全全景洞察
 
-![](/assets/images/20241117_ccf_open_source_conference_2024_trusted_ecosystem_review/img-02.webp)
+![郭雪老师肖像照](/assets/images/20241117_ccf_open_source_conference_2024_trusted_ecosystem_review/img-02.webp)
 
 #### 郭雪
 
@@ -39,7 +39,7 @@ header:
 
 ##### 议题三、数据驱动的软件漏洞检测
 
-![](/assets/images/20241117_ccf_open_source_conference_2024_trusted_ecosystem_review/img-03.webp)
+![张源老师肖像照](/assets/images/20241117_ccf_open_source_conference_2024_trusted_ecosystem_review/img-03.webp)
 
 #### 张源
 
@@ -49,7 +49,7 @@ header:
 
 ##### 议题四、开源软件许可证风险解码
 
-![](/assets/images/20241117_ccf_open_source_conference_2024_trusted_ecosystem_review/img-04.webp)
+![范玲玲老师肖像照](/assets/images/20241117_ccf_open_source_conference_2024_trusted_ecosystem_review/img-04.webp)
 
 #### 范玲玲
 
@@ -59,7 +59,7 @@ header:
 
 ##### 圆桌论坛: 可信开源生态构建的多维探讨与实践
 
-![](/assets/images/20241117_ccf_open_source_conference_2024_trusted_ecosystem_review/img-05.webp)
+![圆桌论坛现场，嘉宾在台上讨论](/assets/images/20241117_ccf_open_source_conference_2024_trusted_ecosystem_review/img-05.webp)
 
 在分论坛圆桌会议环节中，由华中科技大学教授付才作为圆桌会议主持人，同张源、于邦旭、龙勤、菅志刚等行业专家围绕可信开源频道就如何加强可信开源社区的管理与如何保证开源社区发展中软件的开源性等问题进行讨论，并从行业、政策、教育等方面给出了不同的见解。
 
@@ -67,4 +67,4 @@ header:
 
 在本次可信开源生态分论坛论坛上，各位嘉宾结合国内外经验，从智能漏洞检测技术、数据驱动的漏洞检测等诸多角度，一同探讨构建我国可信开源生态的策略和方案，以提供安全可靠的开源解决方案，相信这将进一步促进我国可信开源技术与生态的健康发展。
 
-![](/assets/images/20241117_ccf_open_source_conference_2024_trusted_ecosystem_review/img-06.webp)
+![分论坛嘉宾合影](/assets/images/20241117_ccf_open_source_conference_2024_trusted_ecosystem_review/img-06.webp)

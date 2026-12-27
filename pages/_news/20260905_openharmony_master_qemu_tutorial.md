@@ -27,11 +27,11 @@ OpenHarmony 主线代码持续演进。除了固定的 Release 版本外，OpenH
 
 进入OpenHarmony CI 每日构建页面：[每日构建 \| OpenHarmony CI](https://dcp.openharmony.cn/workbench/cicd/dailybuild/dailylist)，选择项目 `openharmony`、分支 `master`，可以查看当前主线的不同构建流水线。
 
-![](/assets/images/20260905_openharmony_master_qemu_tutorial/img-01.webp)
+![OpenHarmony CI 每日构建页面：项目 openharmony、分支 master 的流水线列表与构建统计](/assets/images/20260905_openharmony_master_qemu_tutorial/img-01.webp)
 
 本次下载的流水线名称为 `mini_system_tdd_test`，其测试任务名称为 `mini_system_tdd`。通过筛选得到：
 
-![](/assets/images/20260905_openharmony_master_qemu_tutorial/img-02.webp)
+![流水线名称筛选下拉框：输入 mini 后列出 mini_system 系列流水线](/assets/images/20260905_openharmony_master_qemu_tutorial/img-02.webp)
 
 #### 本次构建的版本身份
 
@@ -89,7 +89,7 @@ D:\version-Daily_Version-mini_system_tdd_test-20260828_020425-mini_system_tdd_te
 - `daily_build.log` 保存本次构建过程和成功信息；
 - `manifest_tag.xml` 保存 520 个子仓库在本次构建中的 revision。
 
-![](/assets/images/20260905_openharmony_master_qemu_tutorial/img-03.webp)
+![解压目录顶层文件：out 文件夹、daily_build.log 与 manifest_tag.xml](/assets/images/20260905_openharmony_master_qemu_tutorial/img-03.webp)
 
 #### 2\. 定位系统镜像目录
 
@@ -103,7 +103,7 @@ out
          └─ images
 ```
 
-![](/assets/images/20260905_openharmony_master_qemu_tutorial/img-04.webp)
+![images 目录中的系统镜像和启动文件：Image、ramdisk.img、system.img 等](/assets/images/20260905_openharmony_master_qemu_tutorial/img-04.webp)
 
 #### 3\. 识别镜像和启动辅助文件
 
@@ -153,7 +153,7 @@ $required | ForEach-Object {
 
 进入 QEMU 官方下载页面：[QEMU for Windows – Installers (64 bit)](https://qemu.weilnetz.de/w64/)，并下载QEMU安装程序：
 
-![](/assets/images/20260905_openharmony_master_qemu_tutorial/img-05.webp)
+![QEMU for Windows 下载页面：按年份列出安装程序与 SHA-512 校验文件](/assets/images/20260905_openharmony_master_qemu_tutorial/img-05.webp)
 
 安装时可以选择默认选项。我们这里选择把软件安装到如下目录：
 
@@ -172,13 +172,13 @@ D:\Program Files\qemu
 
 本文实验环境中的实际输出为 QEMU 11.1.0。此版本`qemu_profile.json` 一般要求 QEMU 版本不低于 5.1.0，我们可以选择最新稳定版本。
 
-![](/assets/images/20260905_openharmony_master_qemu_tutorial/img-06.webp)
+![PowerShell 执行 qemu-system-aarch64 --version，显示 QEMU 11.1.0](/assets/images/20260905_openharmony_master_qemu_tutorial/img-06.webp)
 
 ### 3\. 配置 QEMU PATH
 
 为了让 `qemu_run.cmd` 和 PowerShell 可以直接找到 QEMU，建议将安装目录加入 PATH。在 Windows 的“系统属性 → 环境变量”中，将 `D:\Program Files\qemu` 加入用户 PATH 或系统 PATH。修改环境变量后，需要重新打开 PowerShell 或命令提示符窗口。
 
-![](/assets/images/20260905_openharmony_master_qemu_tutorial/img-07.webp)
+![Windows 环境变量编辑窗口：在 PATH 列表中新增 QEMU 安装目录并选中](/assets/images/20260905_openharmony_master_qemu_tutorial/img-07.webp)
 
 ### 4\. 检查 Python 环境
 
@@ -213,7 +213,7 @@ python $launcher --profile $profile --images $images --qemu-dir $qemuDir print-c
 
 默认配置使用4 个虚拟 CPU、4096 MiB 内存，并将 AArch64 实例 `00` 的 HDC 端口转发到宿主机 `127.0.0.1:5655`，可以按需修改此配置。
 
-![](/assets/images/20260905_openharmony_master_qemu_tutorial/img-08.webp)
+![PowerShell 打印的 QEMU 启动参数：镜像路径、内存、CPU 与串口等完整命令行](/assets/images/20260905_openharmony_master_qemu_tutorial/img-08.webp)
 
 ### 3\. 创建实例 overlay
 
@@ -231,7 +231,7 @@ C:\Users\<用户名>\AppData\Local\OpenHarmony\QEMU\State\instances\arm64_linux_
 
 其中会看到 `updater.qcow2`、`system.qcow2`、`vendor.qcow2`、`sys_prod.qcow2`、`chip_prod.qcow2` 和 `userdata.qcow2`。原始 `.img` 文件仍保存在 `D:\OHOS_VM\images`。
 
-![](/assets/images/20260905_openharmony_master_qemu_tutorial/img-09.webp)
+![PowerShell 执行 create 的输出：实例 00 已创建并显示 READY](/assets/images/20260905_openharmony_master_qemu_tutorial/img-09.webp)
 
 ### 4\. 启动虚拟机
 
@@ -258,13 +258,13 @@ icacls.exe $instanceDir /grant $grant /T
 [105.298405] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
 ```
 
-![](/assets/images/20260905_openharmony_master_qemu_tutorial/img-10.webp)
+![PowerShell 中的内核刷屏日志：access_token_id ioctl cmd error 21523 与 init 服务启动失败](/assets/images/20260905_openharmony_master_qemu_tutorial/img-10.webp)
 
 这是 OpenHarmony 安全子系统 ATL（access token）的 ioctl 调用失败，`cmd:21523`（即 `0x5413`）。在该构建中，用户态 `accesstoken_service` 发出的 ioctl 命令内核 `access_tokenid` 驱动无法识别，于是 `cmd error` 并不断重试刷屏。它通常说明 master 滚动构建里用户态与内核的 access\_token 补丁版本不一致，属于真实的主线集成问题，而不是 QEMU、镜像挂载或权限配置的错误，并不影响客机正常使用。
 
 启动成功后会打开 QEMU 图形窗口，同时在当前终端显示串口和 monitor 输出。首次启动可能需要等待一段时间。
 
-![](/assets/images/20260905_openharmony_master_qemu_tutorial/img-11.webp)
+![QEMU 窗口中的 OpenHarmony 桌面：相机、备忘录、软件更新等应用图标与状态栏](/assets/images/20260905_openharmony_master_qemu_tutorial/img-11.webp)
 
 如果不需要图形窗口，也可以后台启动并使用 VNC：
 
@@ -287,7 +287,7 @@ hdc tconn 127.0.0.1:5655
 hdc -t 127.0.0.1:5655 shell
 ```
 
-![](/assets/images/20260905_openharmony_master_qemu_tutorial/img-12.webp)
+![命令提示符执行 hdc tconn 127.0.0.1:5655，提示 Target is connected](/assets/images/20260905_openharmony_master_qemu_tutorial/img-12.webp)
 
 ### 7\. 停止和重置实例
 

@@ -17,7 +17,7 @@ header:
 
 开放原子开源基金会，已成功举办了一届面向一线开发者及开源社区的**开放原子开发者大会**，并通过大会汇聚了一批头部企业和开发者生态，为开源项目提供了更广阔的展示空间，为繁荣开源生态贡献了更坚实的力量。品牌会议作为基金会的年度大型活动，共举办了**超 70场**专题论坛，汇聚了**超1800家企业**现场参会，现场**超6600余人**参会。全媒体推广覆盖用户**超6.4亿人次**，覆盖开发者**超6000万**。
 
-![](/assets/images/20241206_openatom_developer_conference_2024_invitation/img-01.webp)
+![2023 开放原子开发者大会会场与舞台](/assets/images/20241206_openatom_developer_conference_2024_invitation/img-01.webp)
 
 第一届开放原子开发者大会
 
@@ -40,13 +40,13 @@ header:
 
 请华科校内的同学、老师扫描下方二维码，进群报名，班车信息会在群内发布。
 
-![](/assets/images/20241206_openatom_developer_conference_2024_invitation/img-02.webp)
+![华科-开放原子开发者大会报名群二维码](/assets/images/20241206_openatom_developer_conference_2024_invitation/img-02.webp)
 
 ## 官方报名方式
 
 请扫描下方二维码，报名参加：
 
-![](/assets/images/20241206_openatom_developer_conference_2024_invitation/img-03.webp)
+![2024 开放原子开发者大会官方报名二维码](/assets/images/20241206_openatom_developer_conference_2024_invitation/img-03.webp)
 
 附：
 

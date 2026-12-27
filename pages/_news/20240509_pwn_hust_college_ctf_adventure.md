@@ -15,15 +15,15 @@ header:
 
 pwn.hust.college平台的理念是“**未知攻，焉知防！”**与**“实践出真知！**”。在首页，你可以看到平台的简要介绍，了解平台的构成和基本理念。
 
-![](/assets/images/20240509_pwn_hust_college_ctf_adventure/img-01.webp)
+![pwn.hust.college 首页及统一身份认证入口](/assets/images/20240509_pwn_hust_college_ctf_adventure/img-01.webp)
 
 目前 pwn.hust.college 网络空间安全学习平台已经接入了**校园网统一身份认证**，且通过 pwn.cse.hust.edu.cn 的域名正式上线校园内网。
 
 如果要完成道馆挑战，你需要进入道馆界面。你可以看到一位初级的神奇宝贝训练家想要获得神奇宝贝联盟大会的参赛资格，需要完成入门篇、初级篇、中级篇，直到高级篇的多个关卡，包括平台食用指南、Pwntools使用、缓冲区溢出、Shellcode注入等内容，最终成长成为神奇宝贝大师。
 
-![](/assets/images/20240509_pwn_hust_college_ctf_adventure/img-02.webp)
+![道馆页面的入门篇与初级篇](/assets/images/20240509_pwn_hust_college_ctf_adventure/img-02.webp)
 
-![](/assets/images/20240509_pwn_hust_college_ctf_adventure/img-03.webp)
+![道馆页面的中级篇与高级篇](/assets/images/20240509_pwn_hust_college_ctf_adventure/img-03.webp)
 
 你可以访问 pwn.hust.college 平台用户使用指南，查看平台的详细介绍，地址见文末。
 

@@ -22,13 +22,13 @@ overlay_filter: 0.25
 
 华科开放原子开源俱乐部于2023年6月18日在武汉国家网络安全人才与创新基地[正式授牌成立](https://mp.weixin.qq.com/s?__biz=Mzg4NDQ1NjkyNQ==&mid=2247506548&idx=2&sn=48c1189667db504e7b729515bd0c66d9&scene=21#wechat_redirect)。
 
-![image](/assets/images/20250908/640.jpg)
+![两人在授牌仪式上手持“开放原子开源社团”牌匾](/assets/images/20250908/640.jpg)
 
 ## 组织架构与运作模式
 
 俱乐部组织架构如下：
 
-![image](/assets/images/20250908/641.jpg)
+![华科开放原子开源俱乐部组织架构图，含宣传部、编辑部、技术部与综合办公室](/assets/images/20250908/641.jpg)
 
 目前俱乐部的日常工作主要由四个部门负责：宣传部、编辑部、技术部，以及综合办公室。下面对各部门进行简要介绍。
 
@@ -58,43 +58,43 @@ overlay_filter: 0.25
 
 华中科技大学开源镜像站
 
-![image](/assets/images/20250908/mxxm1.jpg)
+![华中科技大学开源镜像站首页，展示笔记本与手机端界面](/assets/images/20250908/mxxm1.jpg)
 
 [Mirror CLI](https://github.com/hust-open-atom-club/hustmirror-cli)
 
 一键换源的命令行工具：支持 Ubuntu，Debian，Deepin，PyPI 等多个发行版及工具
 
-![image](/assets/images/20250908/mxxm2.jpg)
+![终端运行 hustmirror-cli 部署 oh-my-zsh 镜像的输出](/assets/images/20250908/mxxm2.jpg)
 
 [RustSBI](https://github.com/hust-open-atom-club/rustsbi)
 
 针对国产RISC-V架构的安全引导程序项目
 
-![image](/assets/images/20250908/mxxm3.jpg)
+![RustSBI 项目标志，橙色螃蟹形象](/assets/images/20250908/mxxm3.jpg)
 
 [Linux内核揭密](https://github.com/hust-open-atom-club/linux-insides-zh/)
 
 分享对 Linux 内核机理的一些浅见，帮助读者理解 Linux 内核机理和其他底层内容。
 
-![image](/assets/images/20250908/mxxm4.jpg)
+![linux-insides-zh 项目封面：Tux 企鹅与“LINUX INSIDE By 0xAX”字样](/assets/images/20250908/mxxm4.jpg)
 
 [HCTT翻译团队](https://github.com/hust-open-atom-club/TranslateProject)
 
 HCTT(HUST openatom Club Translation Team) 是“华科开放原子开源俱乐部”的翻译团队
 
-![image](/assets/images/20250908/mxxm5.jpg)
+![HCTT 翻译团队标志，背景为点阵世界地图](/assets/images/20250908/mxxm5.jpg)
 
 [pwn.hust.college教育实践平台](https://github.com/hust-open-atom-club/dojo/)
 
 一个基于神奇宝贝动画设计的趣味教育平台，供学生团体学习和动手实践网络空间安全安全的核心概念。
 
-![image](/assets/images/20250908/mxxm6.jpg)
+![pwn.hust.college 平台的宝可梦主题插画](/assets/images/20250908/mxxm6.jpg)
 
 [Linux内核贡献高校排行榜](https://github.com/hust-open-atom-club/linux-edu-rank/)
 
 利用高校域名对 Linux 内核开源贡献进行排行，鼓励大家积极向 Linux 内核开展开源贡献。
 
-![image](/assets/images/20250908/mxxm7.jpg)
+![高校 Linux 内核补丁统计网页，显示各高校补丁数与代码行数](/assets/images/20250908/mxxm7.jpg)
 
 ## 特色活动
 
@@ -102,31 +102,31 @@ HCTT(HUST openatom Club Translation Team) 是“华科开放原子开源俱乐�
 
 开源工坊是现场学习和提交贡献的开源社区活动，会场邀请有经验的项目开发者，布置任务和提供指导，即使没有编程语言基础的贡献者也可以完成。活动提供任务需要的硬件设备，领取任务完成后，受邀参与的项目维护者会现场检查和合并 Pull Request。我们俱乐部目前长期举办RustSBI开源工坊、模糊测试理论与工具实践开源工坊和HCTT开源工坊活动（[开源工坊系列](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3567869663822266370#wechat_redirect)）
 
-![image](/assets/images/20250908/kygfxl1.jpg)
+![开源工坊活动现场，参与者在“开源工坊”海报前合影](/assets/images/20250908/kygfxl1.jpg)
 
-![image](/assets/images/20250908/kygfxl2.jpg)
+![开源工坊活动中参与者围坐在会议桌旁讨论](/assets/images/20250908/kygfxl2.jpg)
 
-![image](/assets/images/20250908/kygfxl3.jpg)
+![开源工坊现场，参与者在长桌旁用电脑交流编程](/assets/images/20250908/kygfxl3.jpg)
 
 ### 开源操作系统训练营系列
 
 我们俱乐部和联合清华大学共同发起了2024年秋冬季开源操作系统武汉地区的线下训练营活动，重点聚焦于操作系统内核开发，为了激发同学们对Rust编程语言和操作系统知识的学习热情，俱乐部精心策划了一系列（共八期）线上宣讲会，与线下学习活动同步举行。（[开源操作系统训练营](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3790590134685319175#wechat_redirect)）
 
-![image](/assets/images/20250908/kyczxtxlyxl1.jpg)
+![开源操作系统训练营“rustlings 分享”现场合影](/assets/images/20250908/kyczxtxlyxl1.jpg)
 
-![image](/assets/images/20250908/kyczxtxlyxl2.jpg)
+![开源操作系统训练营华科线上宣讲第五期海报，嘉宾为北京邮电大学 RROS 团队山宇轩](/assets/images/20250908/kyczxtxlyxl2.jpg)
 
-![image](/assets/images/20250908/kyczxtxlyxl3.jpg)
+![开源操作系统训练营华科线上宣讲第六期海报，嘉宾为格维开源社区主理人泽文](/assets/images/20250908/kyczxtxlyxl3.jpg)
 
 ### WHLUG线下沙龙系列
 
 俱乐部与deepin社区共同联合举办多次WHLUG线下沙龙活动，为大家提供一个分享Linux相关技术 ，分享开源、开发想法的平台。（[WHLUG沙龙](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3712982890225909767#wechat_redirect)）
 
-![image](/assets/images/20250908/whlugsl1.jpg)
+![开放原子“校源行”Meetup 活动参与者手持横幅合影](/assets/images/20250908/whlugsl1.jpg)
 
-![image](/assets/images/20250908/whlugsl2.jpg)
+![WHLUG 2025 开年首场技术交流活动海报，时间 2025 年 3 月 1 日](/assets/images/20250908/whlugsl2.jpg)
 
-![image](/assets/images/20250908/whlugsl3.jpg)
+![WHLUG 3 月 29 日活动预告海报](/assets/images/20250908/whlugsl3.jpg)
 
 ### 其他精彩活动
 
@@ -134,25 +134,25 @@ HCTT(HUST openatom Club Translation Team) 是“华科开放原子开源俱乐�
 
 俱乐部指导教师组织第十九届中国 Linux 内核开发者大会（CLK ），为大会撰写宣传推文，组织论坛活动开展。CLK 以“自由、协作、创新”为理念，以开源技术的推广和普及为使命，旨在促进 Linux 内核开发爱好者相互交流，共同进步。（[第十九届Linux内核开发者大会](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247485252&idx=1&sn=7d8023a7e47b29684c83b1231eae0664&scene=21#wechat_redirect)）
 
-![image](/assets/images/20250908/jchd1.jpg)
+![第十九届中国 Linux 内核开发者大会参会者户外合影](/assets/images/20250908/jchd1.jpg)
 
 #### ***2024 CCF中国开源大会可信开源生态分论坛***
 
 承办 CCF中国开源大会可信开源生态分论坛，组织开展关于可信开源生态建设问题的讨论，聚焦开源软件安全漏洞治理、软件供应链安全风险和开源社区治理三大挑战。（[可信开源生态分论坛承办](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247485554&idx=1&sn=8af60eeff57c786de5bf86824f2c5f9d&token=1136141739&lang=zh_CN&scene=21#wechat_redirect)）
 
-![image](/assets/images/20250908/jchd2.jpg)
+![2024 CCF 中国开源大会可信开源生态分论坛嘉宾合影](/assets/images/20250908/jchd2.jpg)
 
 #### ***2024开放原子开发者大会高校开源开发者培养分论坛***
 
 由俱乐部慕冬亮老师主持，邀请到来自社区、企业和其他高校的众多嘉宾，探讨如何引导更多大学师生成为高校开发者，分享如何通过开源项目和实践提升学生的实践能力与创新思维。（[高校开源开发者培养分论坛承办](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247486007&idx=1&sn=3b7b3ba79792e65611ba43b320f8de83&scene=21#wechat_redirect)）
 
-![image](/assets/images/20250908/jchd3.jpg)
+![2024 开放原子开发者大会高校开源开发者培养分论坛合影](/assets/images/20250908/jchd3.jpg)
 
 ### 俱乐部官方账号
 
 bilibili账号：[华科开放原子俱乐部](https://space.bilibili.com/3537107102468877?spm_id_from=333.337.0.0)
 
-![image](/assets/images/20250908/bilibiliaccount.jpg)
+![华科开放原子俱乐部 Bilibili 账号主页](/assets/images/20250908/bilibiliaccount.jpg)
 
 微信公众号：开源内核安全修炼
 

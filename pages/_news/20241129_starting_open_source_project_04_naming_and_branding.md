@@ -42,7 +42,7 @@ header:
 
 是否是官方文档或者一封普通的邮件，你的书写风格都是你项目品牌的一部分。考虑你可能会拥有粉丝，以及这是你想传达的声音。
 
-![](/assets/images/20241129_starting_open_source_project_04_naming_and_branding/img-01.webp)
+![引用者 @janl 的头像](/assets/images/20241129_starting_open_source_project_04_naming_and_branding/img-01.webp)
 
 我尝试处理每一个细节，包括：处理邮件，展示示例，友好待人，认真处理大家的issues以及试图帮助到大家。经过一段时间后，大家可能不再是只问问题，还会帮助我解决其他人的疑问以及给我喜悦，他们模仿我的风格。
 

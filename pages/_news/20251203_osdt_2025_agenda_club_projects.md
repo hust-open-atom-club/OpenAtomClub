@@ -32,7 +32,7 @@ header:
 
 报名入口： [https://meeting.tencent.com/dw/VnA8EVnUf2NZ](https://meeting.tencent.com/dw/VnA8EVnUf2NZ)
 
-![图片](/assets/images/20251203_osdt_2025_agenda_club_projects/img-01.webp)
+![OSDT2025 线上会议报名二维码](/assets/images/20251203_osdt_2025_agenda_club_projects/img-01.webp)
 
 ## B站直播地址（随缘）
 
@@ -98,4 +98,4 @@ GPU 广泛用于机器学习工作负载，通常是 SIMT 加速器，线程以�
 
 报名入口： [https://meeting.tencent.com/dw/VnA8EVnUf2NZ](https://meeting.tencent.com/dw/VnA8EVnUf2NZ)
 
-![图片](/assets/images/20251203_osdt_2025_agenda_club_projects/img-01.webp)
+![OSDT2025 线上会议报名二维码](/assets/images/20251203_osdt_2025_agenda_club_projects/img-01.webp)
