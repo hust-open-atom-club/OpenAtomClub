@@ -19,13 +19,13 @@ header:
 
 ✦
 
-![](/assets/images/20240508_hust_mirror_opens_public_access/img-01.webp)
+![华中科技大学开源镜像站首页截图](/assets/images/20240508_hust_mirror_opens_public_access/img-01.webp)
 
-![](/assets/images/20240508_hust_mirror_opens_public_access/img-02.webp)
+![镜像站系统镜像与应用软件下载页面截图](/assets/images/20240508_hust_mirror_opens_public_access/img-02.webp)
 
-![](/assets/images/20240508_hust_mirror_opens_public_access/img-03.webp)
+![镜像站命令行工具 hustmirror-cli 介绍页面截图](/assets/images/20240508_hust_mirror_opens_public_access/img-03.webp)
 
-![](/assets/images/20240508_hust_mirror_opens_public_access/img-04.webp)
+![镜像站近期新帖与镜像变更通知页面截图](/assets/images/20240508_hust_mirror_opens_public_access/img-04.webp)
 
 ✦
 

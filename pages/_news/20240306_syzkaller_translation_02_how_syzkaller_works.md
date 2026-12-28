@@ -17,7 +17,7 @@ header:
 
 Syzkaller 系统的进程结构如下图所示，其中红色标签表示对应的配置选项。
 
-![](/assets/images/20240306_syzkaller_translation_02_how_syzkaller_works/img-01.webp)
+![Syzkaller进程结构示意图，展示syz-manager、syz-fuzzer、syz-executor与虚拟机内核的关系](/assets/images/20240306_syzkaller_translation_02_how_syzkaller_works/img-01.webp)
 
 `syz-manager` 进程负责启动、监视以及重启虚拟机实例，并在每个虚拟机内部启动一个 `syz-fuzzer` 进程。`syz-manager` 还负责管理持久性语料库和崩溃时的存储数据。它运行在具有稳定内核的主机上，不受白噪声模糊测试器负载的影响。
 

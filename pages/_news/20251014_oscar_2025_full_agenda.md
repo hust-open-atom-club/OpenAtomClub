@@ -25,12 +25,12 @@ header:
 
 **🌟 点击下方二维码或文末【阅读原文】立即报名**
 
-![图片](/assets/images/20251014_oscar_2025_full_agenda/img-01.gif)
+![](/assets/images/20251014_oscar_2025_full_agenda/img-01.gif)
 
-![图片](/assets/images/20251014_oscar_2025_full_agenda/img-02.webp)
+![2025 OSCAR 开源产业大会报名二维码](/assets/images/20251014_oscar_2025_full_agenda/img-02.webp)
 
-![图片](/assets/images/20251014_oscar_2025_full_agenda/img-03.gif)
+![](/assets/images/20251014_oscar_2025_full_agenda/img-03.gif)
 
-![图片](/assets/images/20251014_oscar_2025_full_agenda/img-04.webp)
+![2025 OSCAR 开源产业大会主论坛与分论坛完整议程](/assets/images/20251014_oscar_2025_full_agenda/img-04.webp)
 
-![](/assets/images/20251014_oscar_2025_full_agenda/img-05.webp)
+![2025 OSCAR 开源产业大会合作伙伴、开源市集与合作媒体名单](/assets/images/20251014_oscar_2025_full_agenda/img-05.webp)

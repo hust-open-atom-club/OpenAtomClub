@@ -15,9 +15,9 @@ header:
 
 就在 DeepSeek 官方公众号推文 **《DeepSeek Harness 开发者预览版：一切皆插件》**末尾「内测用户制作的部分插件」那一屏截图里，密密麻麻的衍生项目合集中，有一个窗口格外眼熟——俱乐部骨干成员 **泽文（ZEVORN）**在参加 DeepSeek 官方 DSH 内测期间，亲手写出的 DSH 桌面端产品 **Oh-DSH**的界面。
 
-![](/assets/images/20260814_deepseek_harness_desktop_beta/img-01.webp)
+![DeepSeek Harness 官方推文截图，“内测用户制作的部分插件”合集中红框标出 Oh-DSH 界面](/assets/images/20260814_deepseek_harness_desktop_beta/img-01.webp)
 
-![](/assets/images/20260814_deepseek_harness_desktop_beta/img-02.webp)
+![Oh-DSH 桌面端设置界面，展示桌面皮肤选项](/assets/images/20260814_deepseek_harness_desktop_beta/img-02.webp)
 
 它最初只是内测时「觉得单纯 WebUI 不够用、想要一个客户端」的产物，如今，成长为了 DSH 生态活力的一个缩影。
 

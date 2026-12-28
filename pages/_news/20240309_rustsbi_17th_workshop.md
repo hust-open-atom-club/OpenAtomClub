@@ -59,4 +59,4 @@ header:
 
 “开源内核修炼”
 
-![](/assets/images/20240309_rustsbi_17th_workshop/img-04.webp)
+![“开源内核修炼”公众号二维码](/assets/images/20240309_rustsbi_17th_workshop/img-04.webp)

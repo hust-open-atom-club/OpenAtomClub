@@ -13,33 +13,33 @@ header:
 
 \- HCTT SIG 群组总人数已达到 **38** 人，贡献人数已达到 **30** 人，详见 HCTT 项目网站；
 
-![](/assets/images/20240825_hctt_translation_team_operations_summary/img-01.webp)
+![HCTT SIG 群组界面，显示成员数 38](/assets/images/20240825_hctt_translation_team_operations_summary/img-01.webp)
 
 \- 召开两次 HCTT 开源工坊，一次 SIG 组 Meeting 并公开到 B 站账号；
 
-![](/assets/images/20240825_hctt_translation_team_operations_summary/img-02.webp)
+![开放原子校源行“开源春耕计划”Meetup 活动现场合影](/assets/images/20240825_hctt_translation_team_operations_summary/img-02.webp)
 
 \- 创建 HCTT 网站([https://hctt.hust.openatom.club/](https://hctt.hust.openatom.club/))与公众号译文系列；
 
-![](/assets/images/20240825_hctt_translation_team_operations_summary/img-03.webp)
+![HCTT 网站文章列表页面](/assets/images/20240825_hctt_translation_team_operations_summary/img-03.webp)
 
 \- 开源仓库自 Gitee 迁移至 Github([https://github.com/hust-open-atom-club/TranslateProject](https://github.com/hust-open-atom-club/TranslateProject))，同时保持 Gitee 仓库同步。目前 Github 仓库目前有 **638** commits，已合并 **154** PRs；
 
 \- 完成开源项目 Wiki，指导项目组成员开展文章收集、翻译、校对与最终发布（**此处发布不仅指我们的网站与公众号，也包含提交到上游社区并维护中文文档**）；
 
-![](/assets/images/20240825_hctt_translation_team_operations_summary/img-04.webp)
+![TranslateProject 的 GitHub Wiki 首页](/assets/images/20240825_hctt_translation_team_operations_summary/img-04.webp)
 
 \- 收集 **183** 篇文章，翻译 **38** 篇，其中包含 **25** 篇 Syzkaller 译文，**12** 篇 **Linux** 内核译文，**1** 篇 General 新闻
 
-![](/assets/images/20240825_hctt_translation_team_operations_summary/img-05.webp)
+![翻译进度条形图：待翻译 143、待校对 2、已发布 38](/assets/images/20240825_hctt_translation_team_operations_summary/img-05.webp)
 
 \- Linux 内核社区提交中文翻译或更新 **14** 篇，中文翻译状态追踪工具 **1** 个
 
-![](/assets/images/20240825_hctt_translation_team_operations_summary/img-06.webp)
+![Linux 内核中文文档翻译相关的 Git 提交记录](/assets/images/20240825_hctt_translation_team_operations_summary/img-06.webp)
 
 \- Syzkaller 社区提交中文翻译 **10** 篇
 
-![](/assets/images/20240825_hctt_translation_team_operations_summary/img-07.webp)
+![syzkaller 仓库 zh_CN 翻译目录页面](/assets/images/20240825_hctt_translation_team_operations_summary/img-07.webp)
 
 \- [发布翻译英雄帖来招募译者](http://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247484421&idx=1&sn=c935413232d36eb73ec52faec2b967c4&chksm=c17d7477f60afd61c638cf31eb1626f60acd73b32787251a19505251e0428d8dd5a21b1dcc8a&scene=21#wechat_redirect)，寻找更多志同道合的伙伴
 

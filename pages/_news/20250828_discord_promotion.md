@@ -14,7 +14,7 @@ header:
 
 亲爱的俱乐部成员和开源爱好者们，大家好！
 为了突破 QQ、飞书等应用的局限，让更多小伙伴能够无障碍地与全球开源爱好者交流，我们正式建立了 **Discord 社区服务器**！
-![image](/assets/images/20250828_Discord/20250828_Discord_discord_screenshot.png)
+![HUST OPEN ATOM CLUB 的 Discord 服务器频道列表与公告](/assets/images/20250828_Discord/20250828_Discord_discord_screenshot.png)
 
 ---
 

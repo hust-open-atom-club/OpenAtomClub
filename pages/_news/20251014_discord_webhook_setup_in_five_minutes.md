@@ -34,13 +34,13 @@ header:
 - 右键点击目标服务器
 - 进入 **「服务器设置」 → 「整合」**
 
-![](/assets/images/20251014_discord_webhook_setup_in_five_minutes/img-01.webp)
+![Discord 服务器右键菜单中依次选择“服务器设置”和“整合”](/assets/images/20251014_discord_webhook_setup_in_five_minutes/img-01.webp)
 
 2. **创建新的 Webhook**
 
 - 在「Webhooks」部分点击 **「创建 Webhook」**
 
-![](/assets/images/20251014_discord_webhook_setup_in_five_minutes/img-02.webp)
+![Discord 整合页面的 Webhook 分区及“创建 Webhook”按钮](/assets/images/20251014_discord_webhook_setup_in_five_minutes/img-02.webp)
 
 3. **配置 Webhook 参数**创建完成后，你会看到 Webhook 的详细设置页面：
 
@@ -49,7 +49,7 @@ header:
 - **头像**（可选）：可上传自定义头像
 - **Webhook URL**（非常重要！）：点击「复制」保存，这是你的专属访问地址
 
-![](/assets/images/20251014_discord_webhook_setup_in_five_minutes/img-03.webp)
+![Discord Webhook 配置页，可设置名称、频道并复制 URL](/assets/images/20251014_discord_webhook_setup_in_five_minutes/img-03.webp)
 
 ### 第二步：连接外部服务
 
@@ -58,18 +58,18 @@ header:
 1. 打开 GitHub 仓库
 2. 进入 **Settings → Webhooks → Add Webhook**
 
-![](/assets/images/20251014_discord_webhook_setup_in_five_minutes/img-04.webp)
+![GitHub 仓库 Settings 的 Webhooks 页面及“Add webhook”按钮](/assets/images/20251014_discord_webhook_setup_in_five_minutes/img-04.webp)
 
 3. 在 **Payload URL** 中粘贴你的 Webhook 地址，并在末尾添加 `/github`
 4. 将 **Content type** 设置为 `application/json`
 
-![](/assets/images/20251014_discord_webhook_setup_in_five_minutes/img-05.webp)
+![GitHub Webhook 配置页，Payload URL 末尾添加 /github 并设置 application/json](/assets/images/20251014_discord_webhook_setup_in_five_minutes/img-05.webp)
 
 5. 选择要触发的事件（例如 `Push`）并保存
 
 之后，每当仓库有新提交时，Discord 频道就会自动收到更新通知！
 
-![](/assets/images/20251014_discord_webhook_setup_in_five_minutes/img-06.webp)
+![Discord 频道收到 GitHub 仓库新提交的推送通知](/assets/images/20251014_discord_webhook_setup_in_five_minutes/img-06.webp)
 
 #### 🧩 自定义程序推送
 
@@ -95,7 +95,7 @@ requests.post(url, json=data)
 
 程序运行时，Discord 频道就会收到通知！
 
-![](/assets/images/20251014_discord_webhook_setup_in_five_minutes/img-07.webp)
+![Discord 频道收到自定义程序发送的“服务器已启动”消息](/assets/images/20251014_discord_webhook_setup_in_five_minutes/img-07.webp)
 
 ## 安全提示
 

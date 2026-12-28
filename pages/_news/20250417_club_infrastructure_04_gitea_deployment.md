@@ -11,11 +11,11 @@ header:
 
 经过前面几期文章介绍，相信大家对我们华科开放原子开源俱乐部的gitea代码托管平台的使用已经有了初步了解。本期为大家带来的是关于 Gitea 部署情况的简单介绍。
 
-![](/assets/images/20250417_club_infrastructure_04_gitea_deployment/img-01.webp)
+![俱乐部 Gitea 平台首页截图](/assets/images/20250417_club_infrastructure_04_gitea_deployment/img-01.webp)
 
 整体框架：
 
-![](/assets/images/20250417_club_infrastructure_04_gitea_deployment/img-02.webp)
+![Gitea 部署架构图：Nginx 网关、Gitea Server、Postgres 存储与 HUST SSO](/assets/images/20250417_club_infrastructure_04_gitea_deployment/img-02.webp)
 
 使用docker进行部署管理：
 
@@ -101,6 +101,6 @@ server {
 
 这里我们设置了 **client\_max\_body\_size 0;** ，以避免在使用http协议上传/推送代码时，由于文件体积过大导致的nginx返回413 Request Entity Too Large的问题。 另外，为了方便俱乐部同学使用，我们还接入了华科SSO，可以在gitea后台进行配置。Gitea 还支持LDAP等多种认证方式，可以参考：[https://docs.gitea.com/zh-cn/usage/authentication](https://docs.gitea.com/zh-cn/usage/authentication)
 
-![](/assets/images/20250417_club_infrastructure_04_gitea_deployment/img-03.webp)
+![Gitea 认证源管理页面中 HUST OAuth2 认证源截图](/assets/images/20250417_club_infrastructure_04_gitea_deployment/img-03.webp)
 
 最后我们还对主页、网站描述、图标等进行了自定义，使其更符合俱乐部内实际的使用场景，修改方式可以参考文档：[https://docs.gitea.com/zh-cn/next/administration/customizing-gitea](https://docs.gitea.com/zh-cn/next/administration/customizing-gitea)

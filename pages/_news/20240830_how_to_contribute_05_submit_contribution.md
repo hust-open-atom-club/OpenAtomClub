@@ -15,7 +15,7 @@ header:
 
 无论你出于什么样的目的：仅仅是一次性的贡献，亦或是永久性的加入社区，都得和他人进行沟通和交往，这是你要在开源圈发展必须修炼的技能。
 
-![](/assets/images/20240830_how_to_contribute_05_submit_contribution/img-01.webp)
+![引用留言者的头像照片](/assets/images/20240830_how_to_contribute_05_submit_contribution/img-01.webp)
 
  \[ 作为一名新手, \] 我很快的就意识到，我若是要关闭一条 issue 时，我不得不问更多的问题。我浏览了代码库，一旦我觉得有什么问题的时候，我就得需要更多的指点，瞧！在我得到所有的所需要的信息后，我就可以解决这个问题！
 
@@ -75,7 +75,7 @@ header:
 
 如果你做的是一个非常实际的贡献，在正式开启之前，先创建一个 issue。Watch 这个项目是很有帮助的（在 GitHub，[点击 "Watch"](https://help.github.com/articles/watching-repositories/)，所有的对话都会通知你），要让社区的成员们知道你要做的工作，免得你做了之后，再让他们知道，他们不同意，就浪费了。
 
-![](/assets/images/20240830_how_to_contribute_05_submit_contribution/img-02.webp)
+![引用留言者的头像照片](/assets/images/20240830_how_to_contribute_05_submit_contribution/img-02.webp)
 
  你能够从单个的项目学习到 *很多* ，只要你踊跃的去使用，在 GitHub 上密切观察项目，并阅读每一个 issue 和 PR。
 

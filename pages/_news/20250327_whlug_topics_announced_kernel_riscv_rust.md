@@ -37,7 +37,7 @@ Rust 又以何种方式重构了编程语言生态
 
 （2）报名成功后，工作人员将与您联系，提供参会提示
 
- ![](/assets/images/20250327_whlug_topics_announced_kernel_riscv_rust/img-01.webp)
+ ![并排两个二维码：左侧为活动报名，右侧为 deepin 小助手](/assets/images/20250327_whlug_topics_announced_kernel_riscv_rust/img-01.webp)
 
  （扫描左侧二维码进行报名，扫描右侧二维码添加deepin小助手）
 

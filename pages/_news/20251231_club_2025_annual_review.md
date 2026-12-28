@@ -59,15 +59,15 @@ header:
 
 华科网安学院在2025年举办的第三届NVDB-CAVD杯汽车信息安全总决赛中**荣获三等奖**，邹亚龙、丁鹏宇和王俊海三名同学**获颁高危级别漏洞的原创漏洞证书**。（[第三届NVDB-CAVD杯年度总决赛](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247486296&idx=1&sn=d7f5fdeea5a97dfb6a90403737f63efe&scene=21#wechat_redirect)）
 
-![](/assets/images/20251231_club_2025_annual_review/img-02.webp)
+![第三届NVDB-CAVD杯汽车信息安全年度总决赛三等奖荣誉证书](/assets/images/20251231_club_2025_annual_review/img-02.webp)
 
 俱乐部下的L3H\_Sec团队在第八届“强网”拟态防御国际精英挑战赛的三个赛道上取得了**1个第一名，2个第三名**的好成绩。（[喜报 \| L3H\_Sec在第八届“强网”拟态防御国际精英挑战赛斩获多项佳绩](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247488263&idx=1&sn=850dff249b093d8c7d5cb3d6e6a9ec85&scene=21#wechat_redirect)）
 
-![](/assets/images/20251231_club_2025_annual_review/img-03.webp)
+![颁奖典礼现场，参赛队员在“一等奖”主题背景板前合影](/assets/images/20251231_club_2025_annual_review/img-03.webp)
 
 由慕冬亮老师指导、俱乐部成员参与的华科战队获“强网杯”全国网络安全挑战赛行业领域专项赛**车联网安全赛道二等奖，奖金五万元，**在所有高校战队中**位列第一**。（[强网论坛议程发布&俱乐部成员所在团队入围强网杯决赛](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247488178&idx=1&sn=47ad4ebf95d70c124b9096b14b7af2e1&scene=21#wechat_redirect)）。
 
-![](/assets/images/20251231_club_2025_annual_review/img-04.webp)
+![强网杯·2025全国网络安全挑战赛现场，成员手持车联网安全赛道二等奖证书合影](/assets/images/20251231_club_2025_annual_review/img-04.webp)
 
 **2025**
 
@@ -149,39 +149,39 @@ LKML-BOT 主要针对 Linux 内核邮件列表（LKML）及子系统邮件列表
 
 **开源成果**
 
-![](/assets/images/20251231_club_2025_annual_review/img-05.webp)
+![“武汉市开源创新中心”授牌仪式现场，代表手持牌匾合影](/assets/images/20251231_club_2025_annual_review/img-05.webp)
 
 [华科大开源创新研究院正式成立](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247486542&idx=1&sn=bc0d985d9fdd30b02709f091248d2ef1&scene=21#wechat_redirect)
 
-![](/assets/images/20251231_club_2025_annual_review/img-06.webp)
+![开放原子开源基金会《2025年高校开源育人案例集》征集活动致谢状](/assets/images/20251231_club_2025_annual_review/img-06.webp)
 
 开放原子开源基金会颁发的《2025年高校开源育人案例集》征集活动致谢状
 
-![](/assets/images/20251231_club_2025_annual_review/img-07.webp)
+![“校源行优秀社团”透明奖牌，开放原子开源基金会2025年颁发](/assets/images/20251231_club_2025_annual_review/img-07.webp)
 
 俱乐部获2025年校源行优秀社团
 
-![](/assets/images/20251231_club_2025_annual_review/img-08.webp)
+![“校源行优秀指导老师奖”奖牌，获奖者为华中科技大学慕冬亮](/assets/images/20251231_club_2025_annual_review/img-08.webp)
 
-![](/assets/images/20251231_club_2025_annual_review/img-09.webp)
+![“校源行优秀指导老师奖”奖牌，获奖者为华中科技大学周威](/assets/images/20251231_club_2025_annual_review/img-09.webp)
 
-![](/assets/images/20251231_club_2025_annual_review/img-10.webp)
+![“校源行优秀指导老师奖”奖牌，获奖者为华中科技大学李珍](/assets/images/20251231_club_2025_annual_review/img-10.webp)
 
 华科开放原子开源俱乐部慕冬亮、周威、李珍三名老师获“校源行优秀指导老师奖”
 
-![](/assets/images/20251231_club_2025_annual_review/img-11.webp)
+![“武汉市十大优秀开源软件项目”证书颁发仪式现场，获奖代表手持证书合影](/assets/images/20251231_club_2025_annual_review/img-11.webp)
 
 [RustSBI 项目入选武汉市优秀开源软件项目](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247486403&idx=1&sn=9cf33cba013f18405a7e3826cb8bbe4c&scene=21#wechat_redirect)
 
-![](/assets/images/20251231_club_2025_annual_review/img-12.webp)
+![内核邮件列表邮件截图，显示将慕冬亮（Dongliang Mu）加入中文文档翻译审阅者名单的 MAINTAINERS 修改](/assets/images/20251231_club_2025_annual_review/img-12.webp)
 
 [俱乐部指导老师慕冬亮获Linux内核社区Reviewer席位](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247486334&idx=1&sn=372e79e4b26bd08b7983615ca5b14be8&scene=21#wechat_redirect)
 
-![](/assets/images/20251231_club_2025_annual_review/img-13.webp)
+![2025年武汉市“优秀开源开发者”证书颁发仪式现场，获奖者手持证书合影](/assets/images/20251231_club_2025_annual_review/img-13.webp)
 
 [俱乐部师生入选武汉市“优秀开源开发者”](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247486866&idx=1&sn=d6e5ca656e0582d5298160d6eba7656d&scene=21#wechat_redirect)
 
-![](/assets/images/20251231_club_2025_annual_review/img-14.webp)
+![deepin（深度）社区“2025年度合作伙伴·高校开源推广奖”奖牌与奖杯](/assets/images/20251231_club_2025_annual_review/img-14.webp)
 
 [获deepin（深度）社区年度合作伙伴·高校开源推广奖](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247488400&idx=1&sn=192868ee71a887a632ab02fa6f46f72c&scene=21#wechat_redirect)
 
@@ -197,9 +197,9 @@ LKML-BOT 主要针对 Linux 内核邮件列表（LKML）及子系统邮件列表
 
 2024年3月，在中央网信办指导下，中国网络空间安全协会会同中国互联网发展基金会、国内开源社区及全国32所高校网络安全学院共同组织实施了“开源安全奖励计划”。我们俱乐部成员在本次奖励计划中表现突出，累计获奖达**44人次**,俱乐部付才老师，李珍老师，慕冬亮老师**获评“优秀指导教师”**。（[2024年开源安全奖励计划](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247487290&idx=1&sn=dc736a09f4cfaa0149e0dd20a613efdb&scene=21#wechat_redirect)）
 
-![](/assets/images/20251231_club_2025_annual_review/img-15.webp)
+![“开源安全奖励计划（2024年）”优秀学生一等奖荣誉证书，获奖者为丁鹏宇、胡崟昊、向明轩、万传浩](/assets/images/20251231_club_2025_annual_review/img-15.webp)
 
-![](/assets/images/20251231_club_2025_annual_review/img-16.webp)
+![“开源安全奖励计划（2024年）”优秀学生一等奖荣誉证书，获奖者为宋佳轩、曾云翔、朱文哲、王可馨](/assets/images/20251231_club_2025_annual_review/img-16.webp)
 
 **二**
 
@@ -207,7 +207,7 @@ LKML-BOT 主要针对 Linux 内核邮件列表（LKML）及子系统邮件列表
 
 10月28日，由中国信息通信研究院联合中国互联网协会等组织的2025年度“开源+”典型案例征集活动结果正式公布。经过初审、复试和终评的严格筛选，俱乐部**RustSBI安全引导程序**成功荣获“开源项目及社区”奖项。（[2025年度OSCAR“开源项目及社区”](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247488015&idx=1&sn=708fb6c06c464bb9ebacd431ee4065a2&scene=21#wechat_redirect)）
 
-![](/assets/images/20251231_club_2025_annual_review/img-17.webp)
+![OSCAR“开源+项目及社区”颁奖现场，大屏列出 Apache Pulsar、RustSBI安全引导程序等获奖项目](/assets/images/20251231_club_2025_annual_review/img-17.webp)
 
 **三**
 
@@ -215,7 +215,7 @@ LKML-BOT 主要针对 Linux 内核邮件列表（LKML）及子系统邮件列表
 
 由全国计算机教育研究会主办的第五届全国大学生操作系统设计赛中，俱乐部三位老师：苏曙光、慕冬亮和王杰所指导的四支学生团队荣获**一等奖1项，二等奖3项**。（[全国大学生操作系统设计赛](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247487388&idx=1&sn=563b9489c77b53ce41899ed967df26d8&scene=21#wechat_redirect)）
 
-![](/assets/images/20251231_club_2025_annual_review/img-18.webp)
+![2025全国大学生计算机系统能力大赛颁奖典礼现场，参赛队员与指导老师在红色背景板前合影](/assets/images/20251231_club_2025_annual_review/img-18.webp)
 
 四
 
@@ -223,9 +223,9 @@ LKML-BOT 主要针对 Linux 内核邮件列表（LKML）及子系统邮件列表
 
 2024年11月至12月期间，第二届开放原子大赛--**Rust数据结构与算法训练学习赛**线上圆满举行，吸引了全国各地的高校同学参与，其中不乏清华大学、北京大学等顶尖高校的参赛选手。在本次比赛中，俱乐部成员**林观韬**同学和**邝嘉诺**同学表现优异，分别获得**三等奖**和**优秀奖**；**慕冬亮**老师获得**优秀指导教师/教练奖**。（[Rust数据结构与算法学习赛](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247486738&idx=1&sn=01ae76d9aeae2ff7a1edff520c9765a2&scene=21#wechat_redirect)）
 
-![](/assets/images/20251231_club_2025_annual_review/img-19.webp)
+![“Rust数据结构与算法学习赛”三等奖荣誉证书，获奖者为林观韬](/assets/images/20251231_club_2025_annual_review/img-19.webp)
 
-![](/assets/images/20251231_club_2025_annual_review/img-20.webp)
+![“Rust数据结构与算法学习赛”优秀奖荣誉证书，获奖者为邝嘉诺](/assets/images/20251231_club_2025_annual_review/img-20.webp)
 
 **2025**
 
@@ -257,7 +257,7 @@ LKML-BOT 主要针对 Linux 内核邮件列表（LKML）及子系统邮件列表
 
 2025年俱乐部继续与deepin社区合作，共同联合举办三次WHLUG线下沙龙活动，邀请到来自业界、学界的各位专家和贡献者们共同参与，为大家提供一个分享Linux相关技术 ，分享开源、开发想法的平台。（[WHLUG线下沙龙系列活动](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3712982890225909767#wechat_redirect)）
 
-![](/assets/images/20251231_club_2025_annual_review/img-21.webp)
+![WHLUG 线下沙龙系列推文列表截图](/assets/images/20251231_club_2025_annual_review/img-21.webp)
 
 **三**
 
@@ -271,11 +271,11 @@ LKML-BOT 主要针对 Linux 内核邮件列表（LKML）及子系统邮件列表
 
 2025年5月24日在深圳举办的第五届开源鸿蒙开发者大会（OHDC·2025），展现了OpenHarmony生态的蓬勃活力。大会正式发布了OpenHarmony 5.1 Release版本，并宣布项目开源四年多来累计代码量已突破1.3亿行，汇聚了全球8600余名开发者，标志着该系统从“可用”向“好用”迈进。新版本聚焦手表、PC等多设备形态，在ArkUI框架、图形渲染效率与安全能力上实现重要升级。
 
-![](/assets/images/20251231_club_2025_annual_review/img-22.webp)
+![开源鸿蒙开发者大会 2025 展区现场，参会者围观机械臂演示](/assets/images/20251231_club_2025_annual_review/img-22.webp)
 
 值得一提的是，我们华科开放原子开源俱乐部也派出了多名学生代表参与本次大会。与会同学深度体验了国产开源操作系统的前沿进展与技术氛围，正如一位学生代表所言：“作为学生，我们既是见证者，更是建设者——期待未来能与开源鸿蒙共同成长，让代码点亮更多可能。”此次参与也体现了俱乐部积极连接学术与产业、推动成员融入主流开源生态的努力。大会整体呈现出一场以开放、协作、共赢为核心的技术盛宴，为未来生态发展指明了方向。（[开源鸿蒙开发者大会](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247486749&idx=1&sn=58d1db067dfd48cf802a0f633de8aea5&scene=21#wechat_redirect)）
 
-![](/assets/images/20251231_club_2025_annual_review/img-23.webp)
+![开源鸿蒙开发者大会 2025 现场，俱乐部师生在大会背景板前合影](/assets/images/20251231_club_2025_annual_review/img-23.webp)
 
 **五**
 
@@ -297,19 +297,19 @@ LKML-BOT 主要针对 Linux 内核邮件列表（LKML）及子系统邮件列表
 
 **一**
 
-![](/assets/images/20251231_club_2025_annual_review/img-24.webp)
+![PortGPT 论文标题与作者信息截图，论文题为 Towards Automated Backporting Using Large Language Models](/assets/images/20251231_club_2025_annual_review/img-24.webp)
 
 由华中科技大学网络空间安全学院联合美国西北大学、加拿大滑铁卢大学、Canonical Ltd.、武汉金银湖实验室等单位合作完成的学术论文《PortGPT: Towards Automated Backporting Using Large Language Models》被IEEE S&P正式录用。论文由华科大开源俱乐部指导老师**慕冬亮**老师指导，俱乐部**李朝阳**同学为第一作者，**宋静怡**同学为第二作者。该工作同时也被CLK和OpenEuler Summit 收录并由李朝阳发表演讲([喜报 \| 俱乐部李朝阳同学稿件获 CLK 大会接收](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247487775&idx=1&sn=eb2fc2d1b92d8c46ab634d8416b6822d&scene=21#wechat_redirect))
 
 **二**
 
-![](/assets/images/20251231_club_2025_annual_review/img-25.webp)
+![TIFS 录用论文推文截图，介绍《More Granular, Less Trust》一文](/assets/images/20251231_club_2025_annual_review/img-25.webp)
 
 由华中科技大学网络空间安全学院联合北京大学、美国乔治梅森大学、阿里巴巴集团、武汉金银湖实验室等单位合作完成的学术论文《More Granular, Less Trust: Enforcing Intra-Process Isolation with Arm CCA in an Untrusted Management Environment》被IEEE TIFS正式录用。论文由华科大开源俱乐部指导老师**王杰**、**周威**老师共同指导，**刘士琦**同学为第一作者，俱乐部骨干、R² SIG成员、RustSBI项目负责人**蒋周奇**同学为共同一作。([论文发表 \| 俱乐部师生论文获TIFS录用](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247488145&idx=1&sn=5c8c5b7706fb9f32e235c0af73ee9a19&scene=21#wechat_redirect))
 
 **三**
 
-![](/assets/images/20251231_club_2025_annual_review/img-26.webp)
+![SoK 论文标题与作者信息截图，论文题为 Take a Deep Step into Linux Kernel Hardening Effectiveness from the Offensive-Defensive Perspective](/assets/images/20251231_club_2025_annual_review/img-26.webp)
 
 由华中科技大学网络空间安全学院联合中关村实验室、美国西北大学、武汉金银湖实验室等单位合作完成的学术论文《SoK: Take a Deep Step into Linux Kernel Hardening Effectiveness from the Offensive-Defensive Perspective》被 NDSS 2026 正式录用。论文由华科大开源俱乐部指导老师**慕冬亮**老师指导，俱乐部**胡崟昊**同学为第一作者，**丁鹏宇**同学为第二作者。([论文发表 \| 俱乐部师生论文获CCF-A类安全顶会 NDSS 录用](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247488357&idx=1&sn=1e22a0e984ea99fa12ec1e8232dffd74&scene=21#wechat_redirect))
 
@@ -325,7 +325,7 @@ LKML-BOT 主要针对 Linux 内核邮件列表（LKML）及子系统邮件列表
 
 在每届大一学生必修的《信息技术导论》这门课中，慕冬亮老师将开源通识融入课程，为网安新生普及开源知识以及宣传开源精神，激发同学们对开源的兴趣。
 
-![](/assets/images/20251231_club_2025_annual_review/img-27.webp)
+![《信息技术导论》课堂现场，讲台屏幕展示“开源许可证是开源生态建设的基石”幻灯片](/assets/images/20251231_club_2025_annual_review/img-27.webp)
 
 **二**
 
@@ -333,7 +333,7 @@ LKML-BOT 主要针对 Linux 内核邮件列表（LKML）及子系统邮件列表
 
 慕冬亮老师在《系统安全》课程中融入大量开源元素。慕老师创建的 **pwn.hust.college** 平台以**“实践出真知”**、**“未知攻焉知防”**和**“寓教于乐”**为理念，融入神奇宝贝动画的趣味元素，为学生学习和动手实践网络空间安全的核心概念提供了丰富的课程资源，受到同学们一致的欢迎与喜爱；同时，鼓励学生对 **pwn.hust.college** 平台开源仓库进行贡献，并将开源贡献计入到课程加分奖励中，完成“取之开源，用于开源”的良性循环。目前该平台由俱乐部负责维护，并已将主架构仓库以及所有实践练习仓库全部开源，同时以俱乐部指导教师付才老师，慕冬亮老师，周威老师为主申请的**“角色沉浸式攻防闯关教育平台建设”**在今年的华中科技大学校级本科教学成果奖申报中**荣获二等奖**。
 
-![](/assets/images/20251231_club_2025_annual_review/img-28.webp)
+![pwn.hust.college 平台首页，标语为“未知攻，焉知防！”与“实践出真知！”](/assets/images/20251231_club_2025_annual_review/img-28.webp)
 
 **三**
 
@@ -341,7 +341,7 @@ LKML-BOT 主要针对 Linux 内核邮件列表（LKML）及子系统邮件列表
 
 此外，我们俱乐部新加入了“安全培训”课程，并与时俱进，在课程教学中引入AI助手，进一步提高同学们的上课体验，帮助同学们更好学习系统安全的相关知识。
 
-![](/assets/images/20251231_club_2025_annual_review/img-29.webp)
+![pwn.hust.college 平台课程列表，含系统安全、系统安全实验、漏洞利用安全培训与内核攻防实践](/assets/images/20251231_club_2025_annual_review/img-29.webp)
 
 **2025**
 

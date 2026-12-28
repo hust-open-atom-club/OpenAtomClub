@@ -22,9 +22,9 @@ header:
 
 k8s 里分配持久卷，我们选择 **LVM + TopoLVM**：直接在 LVM 卷组上切盘给容器，不用再叠一层分布式存储。好处很直接——卷就是本地盘，读写性能直接提升一个档次，也不用再纠结\"对象存储该放哪\"的问题。
 
-![](/assets/images/20261203_gitlab_git_hust_edu_cn_setup_guide/img-01.webp)
+![终端执行 vgs 与 pvs 的输出，显示 k3s_topolvm 卷组及其可用空间](/assets/images/20261203_gitlab_git_hust_edu_cn_setup_guide/img-01.webp)
 
-![](/assets/images/20261203_gitlab_git_hust_edu_cn_setup_guide/img-02.webp)
+![kubectl 输出各命名空间的 PVC 列表，多数使用 topolvm-provisioner 存储类](/assets/images/20261203_gitlab_git_hust_edu_cn_setup_guide/img-02.webp)
 
 ## **二、外围依赖：一场许可证驱动的选型**
 
@@ -44,11 +44,11 @@ k8s 里分配持久卷，我们选择 **LVM + TopoLVM**：直接在 LVM 卷组�
 
 于是我们写了一个 [cert-manager webhook](https://github.com/hust-open-atom-club/cert-manager-webhook-lark)：需要验证时，它把挑战信息发到飞书群；我们看到后转给老师加记录；验证通过，证书自动签发。
 
-![](/assets/images/20261203_gitlab_git_hust_edu_cn_setup_guide/img-03.webp)
+![飞书群内 cert-manager 机器人推送的 DNS-01 挑战消息，要求手动添加 TXT 记录](/assets/images/20261203_gitlab_git_hust_edu_cn_setup_guide/img-03.webp)
 
 用\"人\"补上\"自动化\"缺的那一环，谈不上优雅，但它是现有约束下最省事的可靠解。
 
-![](/assets/images/20261203_gitlab_git_hust_edu_cn_setup_guide/img-04.webp)
+![kubectl 查看 gitlab-cert 证书，状态为 READY True](/assets/images/20261203_gitlab_git_hust_edu_cn_setup_guide/img-04.webp)
 
 ## **四、鉴权：给 HustPass 打三个补丁**
 
@@ -60,7 +60,7 @@ k8s 里分配持久卷，我们选择 **LVM + TopoLVM**：直接在 LVM 卷组�
 
 为这三个问题去改 GitLab 源码，或者等对方修改，成本都太高，而且不太现实。我们的做法是写一个**轻量 Python 中间层**，把差异收拢在一处，再用 Traefik 的路由规则接管回调路径。
 
-![](/assets/images/20261203_gitlab_git_hust_edu_cn_setup_guide/img-05.webp)
+![华科开源代码托管平台登录页，提供统一身份认证与 HOAC Feishu 登录入口](/assets/images/20261203_gitlab_git_hust_edu_cn_setup_guide/img-05.webp)
 
 ## **五、部署与维护：落地之后**
 
@@ -72,7 +72,7 @@ k8s 里分配持久卷，我们选择 **LVM + TopoLVM**：直接在 LVM 卷组�
 
 Runner 也在这份 values 里一起配好，注册到对应组织下。这样每次 `push` 触发的构建，都在校内节点上跑。
 
-![](/assets/images/20261203_gitlab_git_hust_edu_cn_setup_guide/img-06.webp)
+![GitLab 流水线 #20 已通过，包含 build-android 任务](/assets/images/20261203_gitlab_git_hust_edu_cn_setup_guide/img-06.webp)
 
 ### **监控**
 
@@ -80,7 +80,7 @@ Runner 也在这份 values 里一起配好，注册到对应组织下。这样�
 
 Grafana 上能看到资源占用、请求量、数据库连接数。其中 **PgBouncer 的连接数**尤其值得盯——它对应的正是前面那个 500 的隐患。
 
-![](/assets/images/20261203_gitlab_git_hust_edu_cn_setup_guide/img-07.webp)
+![Grafana 展示 GitLab Webservice 的 Sidekiq 与 Workhorse 运行指标](/assets/images/20261203_gitlab_git_hust_edu_cn_setup_guide/img-07.webp)
 
 ### **合规**
 
@@ -96,7 +96,7 @@ Grafana 上能看到资源占用、请求量、数据库连接数。其中 **PgB
 
 日志最后用 **Loki + Alloy** 收集，180 天留存通过 Loki 的保留策略实现。
 
-![](/assets/images/20261203_gitlab_git_hust_edu_cn_setup_guide/img-08.webp)
+![Grafana 访问日志与 HTTP 请求面板，显示请求总数、状态码速率、P95 耗时和访问日志明细](/assets/images/20261203_gitlab_git_hust_edu_cn_setup_guide/img-08.webp)
 
 ## 后谈
 
@@ -120,4 +120,4 @@ Grafana 上能看到资源占用、请求量、数据库连接数。其中 **PgB
 > 
 > 📌 联系方式：opensource@openatom.club
 
-![](/assets/images/20261203_gitlab_git_hust_edu_cn_setup_guide/img-09.webp)
+![俱乐部在微信、哔哩哔哩和小红书平台的二维码](/assets/images/20261203_gitlab_git_hust_edu_cn_setup_guide/img-09.webp)

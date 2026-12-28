@@ -32,7 +32,7 @@ header:
 
 ## 线上会议二维码
 
-![](/assets/images/20241221_openatom_campus_tour_hust_qinghai/img-01.webp)
+![华中科技大学&青海大学宣讲的腾讯会议二维码，会议号128 273 019](/assets/images/20241221_openatom_campus_tour_hust_qinghai/img-01.webp)
 
 ## 主办单位
 

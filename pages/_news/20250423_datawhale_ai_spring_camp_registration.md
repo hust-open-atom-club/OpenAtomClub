@@ -21,7 +21,7 @@ header:
 
 提供项目实践与就业绿通机会，增强就业竞争力
 
-![](/assets/images/20250423_datawhale_ai_spring_camp_registration/img-01.webp)
+![Datawhale AI 春训营第二期宣传海报，列出前沿项目、证书奖金等五项收获](/assets/images/20250423_datawhale_ai_spring_camp_registration/img-01.webp)
 
 华科开放原子开源俱乐部 X Datawhale  
 
@@ -51,7 +51,7 @@ AI春训营第一期，已经吸引了来自全球 1194 所高校、1501 个企�
 
 成立6年来，Datawhale开源学习成为全国知名的学习活动，不断吸引具有影响力的顶尖学者、知名教授、企业家、科技大咖、开源贡献者等在此分享知识和远见，成为关注AI人才成长的主阵地，加快产业和高校的链接，持续推动AI人才培养。
 
-![图片](/assets/images/20250423_datawhale_ai_spring_camp_registration/img-02.webp)
+![Datawhale“和学习者一起成长”介绍图，右侧为四周年团聚现场合影](/assets/images/20250423_datawhale_ai_spring_camp_registration/img-02.webp)
 
 **第二期学习方向**
 
@@ -59,7 +59,7 @@ AI春训营第一期，已经吸引了来自全球 1194 所高校、1501 个企�
 
 **特别推荐 AI 和 X 相关专业学生参与。⬇️**  
 
-![图片](/assets/images/20250423_datawhale_ai_spring_camp_registration/img-03.webp)
+![AI春训营第二期“AI+X 新兴行业”学习方向与实践任务表](/assets/images/20250423_datawhale_ai_spring_camp_registration/img-03.webp)
 
 **报名时间**
 
@@ -69,7 +69,7 @@ AI春训营第一期，已经吸引了来自全球 1194 所高校、1501 个企�
 
 **扫码申请春训营**
 
-![](/assets/images/20250423_datawhale_ai_spring_camp_registration/img-04.webp)
+![扫码申请 AI 春训营的二维码](/assets/images/20250423_datawhale_ai_spring_camp_registration/img-04.webp)
 
 提供就业绿通名额和实习机会的有：上海科学智能研究院、上海交大工研院、饿了么、每日互动、复星医药、道通集团、桔子数科、奇富科技、云司科技、无限光年、源络科技、哔哩哔哩等
 

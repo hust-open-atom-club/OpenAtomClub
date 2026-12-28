@@ -21,7 +21,7 @@ RustSBI 不仅支持多种国产 RISC-V 平台，而且在教育和科研领域�
 
 RustSBI 社区维护着以 RustSBI 安全引导程序为主的各个开源项目。截至 2024 年 11 月，RustSBI 在 RISC-V 生态系统中扮演着举足轻重的角色，其整体架构图如下所示。
 
-![](/assets/images/20241128_rustsbi_safe_reliable_bootloader/img-01.webp)
+![RustSBI 生态整体架构图，按应用层与基础包层展示各类引导程序、运行环境和芯片支持包](/assets/images/20241128_rustsbi_safe_reliable_bootloader/img-01.webp)
 
 RustSBI 主要的功能模块有：**根基础服务和技术标准模块、国产处理器平台支持模块、国内外操作系统引导支持模块、可信环境和固件调试模块。** 项目以开源形式组织，应用范围涵盖裸机固件、虚拟化软件和操作系统内核。
 
@@ -115,10 +115,10 @@ RustSBI 社区重视与社区及开发者的深入交流，并致力于培养新
 
 - **RustSBI 社区成员董庆受邀任“2024 年全球开源创新大会（GOSIM） ” 会场主持人**
 
-    ![](/assets/images/20241128_rustsbi_safe_reliable_bootloader/img-02.webp)
+    ![GOSIM 会场中担任主持人的社区成员坐在“主持人”席位前](/assets/images/20241128_rustsbi_safe_reliable_bootloader/img-02.webp)
 - **RustSBI 创始人洛佳受邀担任 2024 Rust China Conf 大会会场主持人**
 
-    ![](/assets/images/20241128_rustsbi_safe_reliable_bootloader/img-03.webp)
+    ![Rust China Conf 2024 现场，演讲者手持话筒发言](/assets/images/20241128_rustsbi_safe_reliable_bootloader/img-03.webp)
 - **下面是 RustSBI 社区成员近年主要发表演讲记录**
 
 | 演讲者 | 演讲标题 | 会议名称 | 地点 | 日期 |
@@ -152,9 +152,9 @@ RustSBI 社区在华中科技大学网络空间安全学院与华中科技大学
 
 在开源工坊中，同学们可以面对面地交流学习，并且直接为开源社区项目提交贡献。工坊会特别邀请 RustSBI 社区的项目开发者和贡献者，负责设计任务并提供实时的指导，打造“现场演示、现场实践、现场审核”的完整流程。这一方式帮助新手快速熟悉开源项目的代码库、开发流程和贡献规范，从而在实践中获得宝贵经验并提升技术能力。
 
-![](/assets/images/20241128_rustsbi_safe_reliable_bootloader/img-04.webp)
+![开源工坊活动现场合影，参加者围坐桌旁，背景可见“开源工坊”海报](/assets/images/20241128_rustsbi_safe_reliable_bootloader/img-04.webp)
 
-![](/assets/images/20241128_rustsbi_safe_reliable_bootloader/img-05.webp)
+![开源工坊现场，同学们围桌而坐用笔记本电脑动手实践](/assets/images/20241128_rustsbi_safe_reliable_bootloader/img-05.webp)
 
 \<\<\< 左右滑动见更多 \>\>\>
 
@@ -166,15 +166,15 @@ RustSBI 社区与华中科技大学开放原子开源俱乐部及清华大学开
 
 - **线上活动**主要为技术学术讲座，这些讲座吸引了全国各地高校学生和产业界人士的积极参与。截至2024年11月，技术讲座已成功举行五期，嘉宾阵容来自 Asterinas、DragonOS、RROS、eunomia-bpf 等知名开源社区的专家。
 
-![](/assets/images/20241128_rustsbi_safe_reliable_bootloader/img-06.webp)
+![开源操作系统训练营华科线上宣讲第四期海报，嘉宾为邢志昂与姜剑峰](/assets/images/20241128_rustsbi_safe_reliable_bootloader/img-06.webp)
 
-![](/assets/images/20241128_rustsbi_safe_reliable_bootloader/img-07.webp)
+![开源操作系统训练营华科线上宣讲第五期海报，嘉宾为山宇轩](/assets/images/20241128_rustsbi_safe_reliable_bootloader/img-07.webp)
 
 \<\<\< 左右滑动见更多 \>\>\>
 
 - **线下活动**则涵盖了技术沙龙和开源操作系统训练营课程学习。武汉地区的高校学生，如武汉大学和华中科技大学的学生，积极参与课程学习，现场交流开源操作系统训练营的课程内容，助力同学们顺利完成课程。技术沙龙则与其他社区联合举办，例如与 deepin、RWKV社区共同策划的 WHLUG 与 RWKV 校园行活动，进一步促进了开源文化的交流与合作。除此之外，社区成员还会不定期组织同学们参与开源活动，如 Linux 中国开发者大会。
 
-    ![](/assets/images/20241128_rustsbi_safe_reliable_bootloader/img-08.webp)
+    ![社区成员在 Linux 内核开发者大会展板前的合影](/assets/images/20241128_rustsbi_safe_reliable_bootloader/img-08.webp)
 
 ## 社区合作
 

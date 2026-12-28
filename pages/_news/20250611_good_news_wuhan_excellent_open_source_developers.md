@@ -11,7 +11,7 @@ header:
 
 近日，在市经信局的指导下，武汉开源创新联盟积极组织开展2025年武汉市“优秀开源开发者”的征集工作。经个人自主申报、专家严格评审等规范程序，正式公布了武汉市“优秀开源开发者”名单。我们华科开放原子俱乐部指导老师慕冬亮和成员蒋周奇，凭借在开源社区的长期耕耘和杰出贡献，光荣入选。
 
-![](/assets/images/20250611_good_news_wuhan_excellent_open_source_developers/img-01.webp)
+![2025年武汉市“优秀开源开发者”名单公示截图，华中科技大学慕冬亮与蒋周奇在列](/assets/images/20250611_good_news_wuhan_excellent_open_source_developers/img-01.webp)
 
 武汉市“优秀开源开发者”名单
 

@@ -29,7 +29,7 @@ Linux内核高校贡献排行榜，是由我们华中科技大学开放原子俱
 
 > 相关结果将以 result.json 文件和 detail 文件夹的形式保存，通过本地浏览器查看  
 
-![](/assets/images/20240730_linux_kernel_university_contribution_ranking/img-01.webp)
+![Linux 内核高校贡献排行榜网页：按高校域名统计的补丁排行榜，列表中包含麻省理工学院、哈佛大学、浙江大学等](/assets/images/20240730_linux_kernel_university_contribution_ranking/img-01.webp)
 
 榜单界面
 

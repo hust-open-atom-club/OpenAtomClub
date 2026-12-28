@@ -15,19 +15,19 @@ header:
 
 Seafile‌是一个开源、专业、可靠的云存储平台，它解决了文件集中存储、共享和跨平台访问等问题，提供了全面的云盘功能、文件同步与共享、在线协作、移动办公等特性‌。而现在俱乐部将seaflie平台实现了本地部署，各位俱乐部成员们将可以通过该平台实现文件存储和共享等功能。
 
-![](/assets/images/20250325_club_infrastructure_02_seafile/img-01.webp)
+![Seafile 平台界面截图：左侧为文件、知识库、共享管理等导航，右侧为文件列表与快速创建入口](/assets/images/20250325_club_infrastructure_02_seafile/img-01.webp)
 
 ## 主要功能
 
 **1.文件管理**
 
-![](/assets/images/20250325_club_infrastructure_02_seafile/img-02.webp)
+![Seafile 文件页面截图：私人资料库中可快速创建 Markdown、PPT、Word、Excel 和 SeaDoc 文件](/assets/images/20250325_club_infrastructure_02_seafile/img-02.webp)
 
 大家可以在**文件**中新建自己的文件夹并上传文件，目前平台支持左侧五种格式的文件上传。此外点击标题右侧加号，还支持向其它成员共享指定的文件夹和文件。
 
 **2.知识库管理**
 
-![](/assets/images/20250325_club_infrastructure_02_seafile/img-03.webp)
+![Seafile 知识库页面截图：我的知识库、共享给我的与旧版知识库分区，可新建并添加知识库](/assets/images/20250325_club_infrastructure_02_seafile/img-03.webp)
 
 进入**知识库**界面，大家可以在这里新建自己的知识库，并在知识库内创建文件，知识库中的文件格式更为简洁，大家可以用来记录笔记，也可以上传资料，并进行分门别类的管理。
 

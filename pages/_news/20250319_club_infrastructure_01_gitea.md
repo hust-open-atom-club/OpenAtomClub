@@ -15,7 +15,7 @@ header:
 
 Gitea 是一个轻量级的 DevOps 平台软件。从开发计划到产品成型的整个软件生命周期，他都能够高效而轻松的帮助团队和开发者。在功能上，他包括 Git 托管、代码审查、团队协作、软件包注册和 CI/CD等等。我们俱乐部就是采用本地部署Gitea的方式,为大家提供一个自建的代码托管服务。
 
-![](/assets/images/20250319_club_infrastructure_01_gitea/img-01.webp)
+![HUST OpenAtom Club 的 Gitea 平台首页及镜像站入口](/assets/images/20250319_club_infrastructure_01_gitea/img-01.webp)
 
 ## 平台优势
 

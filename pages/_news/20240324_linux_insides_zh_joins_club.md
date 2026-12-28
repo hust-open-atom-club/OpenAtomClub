@@ -11,7 +11,7 @@ header:
 
 [Linux-insides-zh](https://github.com/MintCN/linux-insides-zh)是一个在 Github 上拥有 1.1k+ Fork，6.9k+ Star 的大型仓库，主要内容是对上游 [Linux-insides](https://github.com/0xAX/linux-insides)（Linux内核揭秘）仓库的文章进行中文翻译，而 Linux-insides 是由作者 @0xAX 创建并维护，主要分享一系列关于 Linux 内核和其内在机理的帖子。俱乐部指导教师慕冬亮在上下游都有很长的贡献时间，并且还是下游 Linux-insides-zh 的核心维护者。
 
-![](/assets/images/20240324_linux_insides_zh_joins_club/img-01.webp)
+![GitHub 上 Linux-insides-zh 仓库主页，显示星标、分支与目录结构](/assets/images/20240324_linux_insides_zh_joins_club/img-01.webp)
 
 就在近日，经过俱乐部指导教师慕冬亮提议，并与仓库维护者 @xinqiu 进行讨论，Linux-insides-zh 将被捐献给华科开放原子开源俱乐部 [Github 组织](https://github.com/hust-open-atom-club/)，由俱乐部下属的 [HCTT](https://github.com/hust-open-atom-club/TranslateProject) 翻译团队进行后续翻译和维护。
 

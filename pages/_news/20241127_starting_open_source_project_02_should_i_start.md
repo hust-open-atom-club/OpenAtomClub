@@ -27,7 +27,7 @@ header:
 
 如果你唯一的目标是炫耀你的工作，你甚至可能不需要他人的贡献，甚至在你的 README 中说明这点。但另一方面，如果你需要贡献者，你会投入时间来使文档清晰，好让新的参与者感到欢迎。
 
-![](/assets/images/20241127_starting_open_source_project_02_should_i_start/img-01.webp)
+![引文作者@mavris的雪地头像照片](/assets/images/20241127_starting_open_source_project_02_should_i_start/img-01.webp)
 
 在某些时候，我创建了一个自己正在使用的自定义 UIAlertView，我决定将它开源。所以我修改它使其更有活力，并把它上传到了 GitHub。我还写了我的第一个文档，解释给其他开发人员如何在他们的项目中使用它。很可能没有人会去使用它，因为它是一个简单的项目，但我的贡献让我感觉很好。
 
@@ -41,7 +41,7 @@ header:
 
 如果你需要专门的预算或人员来促进，操作和维护项目，请尽早提出。
 
-![](/assets/images/20241127_starting_open_source_project_02_should_i_start/img-02.webp)
+![引文作者@captainsafia的录音头像照片](/assets/images/20241127_starting_open_source_project_02_should_i_start/img-02.webp)
 
 当你开始开源一个项目时，确保您的管理流程考虑到您项目周围社区的贡献和能力很重要。不要害怕让那些没有在你的企业中受雇的贡献者参与项目的关键部分 - 尤其如果他们是频繁的贡献者的话。
 

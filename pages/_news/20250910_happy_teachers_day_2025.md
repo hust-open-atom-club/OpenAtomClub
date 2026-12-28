@@ -9,4 +9,4 @@ header:
   overlay_filter: 0.25
 ---
 
-![](/assets/images/20250910_happy_teachers_day_2025/img-01.webp)
+![“教师节快乐”主题插画：黑板、讲台、书桌与鲜花](/assets/images/20250910_happy_teachers_day_2025/img-01.webp)

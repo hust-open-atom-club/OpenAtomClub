@@ -40,7 +40,7 @@ $$
 其中 {::nomarkdown}$\varepsilon_i\sim N(0,1)${:/nomarkdown}。当{::nomarkdown}$\epsilon\to0${:/nomarkdown}时，那么从任意分布采样得到的{::nomarkdown}$x_0${:/nomarkdown}，经过足够多次迭代后，也就是{::nomarkdown}$k\to\infty${:/nomarkdown}时，{::nomarkdown}$x_k\sim p_\theta(x)${:/nomarkdown}。这个方程也可以这样理解，在分布的空间中（例如图1）的任意位置先随机初始化{::nomarkdown}$x_0${:/nomarkdown}，每次迭代更新的新位置 ({::nomarkdown}$x_i${:/nomarkdown}) 是原来的位置 ({::nomarkdown}$x_{{i-1}}${:/nomarkdown}) 沿着梯度的方向走一小步 ({::nomarkdown}$\epsilon\nabla_x\log p_\theta(x)${:/nomarkdown})，接着再微微随机扰动一下 ({::nomarkdown}$\sqrt{2\epsilon}\varepsilon_i${:/nomarkdown})，反复迭代后，就会慢慢趋于稳定，逼近概率密度最大的值 ({::nomarkdown}$p_\theta(x)${:/nomarkdown})。
 {% endraw %}
 
-![](/assets/images/20250123_diffusion_notes_02_score_matching_langevin/img-01.webp)
+![二维混合高斯分布的概率密度热力图与表示得分的黑色向量场](/assets/images/20250123_diffusion_notes_02_score_matching_langevin/img-01.webp)
 
 图1 二维混合高斯分布的概率密度和它的得分（向量场）
 
@@ -58,7 +58,7 @@ $$
 
 回到公式1，在优化的时侯，如果{::nomarkdown}$x${:/nomarkdown}取值到了稀疏的地方，那么{::nomarkdown}$p(x)${:/nomarkdown}就会很小，这个时候对公式{::nomarkdown}$\Vert\nabla_x\log p(x)-s_\theta(x)\Vert^2${:/nomarkdown}的优化就会很差，因为一个很小的数乘以一个相对大的数还是很小，能够轻松的“欺骗”优化器，让优化器认为这一块已经训练得很好了。最后的结果是，数据稀疏的地方{::nomarkdown}$\nabla_x\log p_\theta(x)${:/nomarkdown}就会优化得很差，如果一开始数据{::nomarkdown}$x_0${:/nomarkdown}幸运的初始化到稠密的区域，这部分优化的比较好，能够顺利地通过公式2迭代到逼近{::nomarkdown}$p(x)${:/nomarkdown}的分布；可一旦采样到稀疏区域，就没办法生成逼近{::nomarkdown}$p(x)${:/nomarkdown}的数据了，例如图2：  
 
-![](/assets/images/20250123_diffusion_notes_02_score_matching_langevin/img-02.webp)
+![数据得分与估计得分的对比图，绿色框内为准确区域，红色区域为不准确区域](/assets/images/20250123_diffusion_notes_02_score_matching_langevin/img-02.webp)
 
 图2 绿色区域的得分基本一致，红色区域相差较大
 
@@ -68,7 +68,7 @@ $$
 如何解决这个问题呢？直观的看法就是想让绿色区域变大，那么我们可以添加一点噪声，使得分布更加平滑。具体的话就是令{::nomarkdown}$x_{{\sigma}}=x+\sigma\varepsilon${:/nomarkdown}，其中{::nomarkdown}$\varepsilon\sim N(0,1)${:/nomarkdown}，相当于给{::nomarkdown}$x${:/nomarkdown}添加了一个服从{::nomarkdown}$N(0,\sigma^2)${:/nomarkdown}分布的噪声，添加完噪声后的数据分布可能如图3所示：  
 {% endraw %}
 
-![](/assets/images/20250123_diffusion_notes_02_score_matching_langevin/img-03.webp)
+![添加噪声后的数据密度、扰动得分与估计得分三图对比，得分均落在准确区域](/assets/images/20250123_diffusion_notes_02_score_matching_langevin/img-03.webp)
 
 图3 添加噪声后的数据分布、真实的得分和估计的得分
 
@@ -93,7 +93,7 @@ $$
 然而，上述情况是比较理想的，一般不太可能添加一次扰动噪声就能把绿色区域扩大到整个区域。所以可以多步的添加噪声，例如可以令{::nomarkdown}$x_{{\sigma_1}}=x+\sigma_1\varepsilon_1${:/nomarkdown}，{::nomarkdown}$x_{{\sigma_2}}=x_{{\sigma_1}}+\sqrt{\sigma_2^2-\sigma_1^2}\varepsilon_2${:/nomarkdown}和{::nomarkdown}$x_{{\sigma_3}}=x_{{\sigma_2}}+\sqrt{\sigma_3^2-\sigma_2^2}\varepsilon_3${:/nomarkdown}（事实上原博客用的是{::nomarkdown}$x_{{\sigma_1}}=x+\sigma_1\varepsilon_1${:/nomarkdown}，{::nomarkdown}$x_{{\sigma_2}}=x+\sigma_2\varepsilon_2${:/nomarkdown}和{::nomarkdown}$x_{{\sigma_3}}=x+\sigma_3\varepsilon_3${:/nomarkdown}，且令{::nomarkdown}$\sigma_1&lt;\sigma_2&lt;\sigma_3${:/nomarkdown}，但只是换种方式改写，这里是为了与Diffusion中加噪过程对应上，方便产生联系）。接着用后一步迭代的最终结果作为前一步的初始化值：  
 {% endraw %}
 
-![](/assets/images/20250123_diffusion_notes_02_score_matching_langevin/img-04.webp)
+![按噪声强度σ1<σ2<σ3递增排列的三组数据密度与采样点分布图](/assets/images/20250123_diffusion_notes_02_score_matching_langevin/img-04.webp)
 
 alt text
 

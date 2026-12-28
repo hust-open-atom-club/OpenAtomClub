@@ -47,7 +47,7 @@ HCTT是“华科开放原子开源俱乐部”的翻译团队，学习“Linux �
 
 - 将文章发布到我们的网站，公众号，并提交到上游社区，同时维护中文文档
 
-![image](/assets/images/20240726_HCTT/0726bar.png)
+![](/assets/images/20240726_HCTT/0726bar.png)
 
 <center>翻译流程</center>
 

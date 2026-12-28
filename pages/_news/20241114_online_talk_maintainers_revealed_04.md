@@ -30,11 +30,11 @@ header:
 
 ## 嘉宾简介
 
-> ![](/assets/images/20241114_online_talk_maintainers_revealed_04/img-01.webp)
+> ![嘉宾邢志昂的卡通头像](/assets/images/20241114_online_talk_maintainers_revealed_04/img-01.webp)
 > 
 > **邢志昂**，西北工业大学在读研究生。RustSBI社区成员，RustSBI Prototyper组长。
 
-> ![](/assets/images/20241114_online_talk_maintainers_revealed_04/img-02.webp)
+> ![嘉宾姜剑峰的个人照片，背景为海湾与桥梁](/assets/images/20241114_online_talk_maintainers_revealed_04/img-02.webp)
 > 
 > **姜剑峰**，蚂蚁集团高级开发工程师。本硕均毕业于复旦大学，并拥有4年的Rust开发经验。目前主要从事星绽（Asterinas）操作系统的开发工作，是星绽社区的核心开发者。
 
@@ -54,7 +54,7 @@ header:
 
 ## 会议二维码
 
-![](/assets/images/20241114_online_talk_maintainers_revealed_04/img-03.webp)
+![腾讯会议线上宣讲会海报，标注会议号 867 846 088 与 11 月 16 日 15:00-16:30 的活动时间，并附入会二维码](/assets/images/20241114_online_talk_maintainers_revealed_04/img-03.webp)
 
 欢迎大家积极参与，多多转发，敬请关注后续精彩活动！
 

@@ -9,7 +9,7 @@ header:
   overlay_filter: 0.25
 ---
 
-![](/assets/images/20250530_openharmony_developer_conference_2025/img-01.webp)
+![OHDC·2025 大会现场：舞台大屏展示 OpenHarmony 5.x Release 版本，台下坐满观众](/assets/images/20250530_openharmony_developer_conference_2025/img-01.webp)
 
 深圳，中国——2025年5月24日,第五届开源鸿蒙开发者大会（OHDC·2025）在深圳会展中心圆满落幕。大会正式发布了**OpenHarmony 5.1 Release**，宣布项目开源四年多来累计贡献代码已突破 **1.3 亿**行，全球 **8600 余名**开发者参与，共同推动了这一中国自研开源操作系统由“可用”向“好用”跨越。
 
@@ -37,11 +37,11 @@ OpenHarmony 5.1 Release 聚焦手表、PC 等多设备形态的交互与性能�
 
 - 如意BOOK RISC‑V 笔记本 与 如意PAD 实机演示办公与娱乐场景，操作流畅、续航出色；
 
-![](/assets/images/20250530_openharmony_developer_conference_2025/img-02.webp)
+![展区的如意 BOOK RISC-V 笔记本：屏幕显示 OpenHarmony 桌面，桌前标有“开源鸿蒙@RISC-V 如意 BOOK”](/assets/images/20250530_openharmony_developer_conference_2025/img-02.webp)
 
 - OpenHarmony 智能设备集群与智慧大屏联动，实现无缝跨端协作；
 
-![](/assets/images/20250530_openharmony_developer_conference_2025/img-03.webp)
+![展区现场的智能设备演示：绿色机械臂小车与开发板，参观者围桌观看](/assets/images/20250530_openharmony_developer_conference_2025/img-03.webp)
 
 - PMC 技术路线图与 Web SIG 标准化成果首次对外完整呈现。
 
@@ -69,4 +69,4 @@ OpenHarmony 5.1 Release 聚焦手表、PC 等多设备形态的交互与性能�
 
 OHDC·2025 不仅是一场技术发布，更是一场关于 **开放、协作、共赢** 的思想盛宴。下一行改变世界的代码，正等待着每一位开发者书写。
 
-![](/assets/images/20250530_openharmony_developer_conference_2025/img-04.webp)
+![开源鸿蒙开发者大会 2025 现场合影：五位观众在大会背景板前留影](/assets/images/20250530_openharmony_developer_conference_2025/img-04.webp)

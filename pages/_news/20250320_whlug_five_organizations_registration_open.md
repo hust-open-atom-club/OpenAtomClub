@@ -29,7 +29,7 @@ header:
 
 （2）报名成功后，工作人员将与您联系，提供参会提示
 
-![](/assets/images/20250320_whlug_five_organizations_registration_open/img-01.webp)
+![WHLUG 线下沙龙活动海报，含 3 月 29 日活动信息、六项分享议题与报名二维码](/assets/images/20250320_whlug_five_organizations_registration_open/img-01.webp)
 
 **注：**因本次 WHLUG 场地在校园内部，请校外参会者随身携带 **「身份证」** ，并于 **「活动当天」** 在入校处扫码进行 **「社会预约」** 进入校园。
 

@@ -9,7 +9,7 @@ header:
   overlay_filter: 0.25
 ---
 
-![图片](/assets/images/20250909_tsinghua_os_training_camp_2025_autumn_registration/img-01.webp)
+![OpenCamp 开源操作系统训练营宣传横幅](/assets/images/20250909_tsinghua_os_training_camp_2025_autumn_registration/img-01.webp)
 
 ## 同学们、开发者们大家好！OpenCamp 2025秋冬季开源操作系统训练营现已开启报名与学习通道。
 
@@ -54,7 +54,7 @@ header:
 
 **报名与学习方式**
 
-![图片](/assets/images/20250909_tsinghua_os_training_camp_2025_autumn_registration/img-02.webp)
+![2025年秋冬季开源操作系统训练营招生海报，列出 Rust 编程、rCore 操作系统与组件化操作系统三阶段安排及报名二维码](/assets/images/20250909_tsinghua_os_training_camp_2025_autumn_registration/img-02.webp)
 
 **报名入口**：
 
@@ -68,7 +68,7 @@ header:
 
 现在就加入训练营，与我们一起在这个秋冬完成从**编程语言→内核设计→真实项目实习**的跃迁！
 
-![图片](/assets/images/20250909_tsinghua_os_training_camp_2025_autumn_registration/img-03.gif)
+![](/assets/images/20250909_tsinghua_os_training_camp_2025_autumn_registration/img-03.gif)
 
 **关于OpenCamp**
 

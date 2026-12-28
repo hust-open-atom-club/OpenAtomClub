@@ -57,7 +57,7 @@ header:
 
 #腾讯会议：691-754-146
 
-![](/assets/images/20260409_yuanlai_series_06_agentic_coding/img-01.webp)
+![腾讯会议入会二维码](/assets/images/20260409_yuanlai_series_06_agentic_coding/img-01.webp)
 
 ## 主办单位
 

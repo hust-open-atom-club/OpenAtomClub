@@ -31,21 +31,21 @@ header:
 
 打开飞书App，点击左上角的**个人头像**，在弹出的菜单底部找到并点击 **「设置」** 。
 
-![](/assets/images/20260316_feishu_multiple_account_notifications/img-01.webp)
+![飞书个人菜单中的“设置”入口截图](/assets/images/20260316_feishu_multiple_account_notifications/img-01.webp)
 
 ### 第二步
 
 找到 **「通知」** 按钮并点击。
 
-![](/assets/images/20260316_feishu_multiple_account_notifications/img-02.webp)
+![飞书设置页面中的“通知”选项截图](/assets/images/20260316_feishu_multiple_account_notifications/img-02.webp)
 
 ### 第三步
 
 往下划找到 **「接收其他账号通知」** ，点击后确保该功能是 **开启（绿色）** 状态。
 
-![](/assets/images/20260316_feishu_multiple_account_notifications/img-03.webp)
+![飞书通知设置中“接收其他账号通知”入口截图](/assets/images/20260316_feishu_multiple_account_notifications/img-03.webp)
 
-![](/assets/images/20260316_feishu_multiple_account_notifications/img-04.webp)
+![飞书“接收其他账号通知”开关截图](/assets/images/20260316_feishu_multiple_account_notifications/img-04.webp)
 
 ---
 

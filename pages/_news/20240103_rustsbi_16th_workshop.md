@@ -47,4 +47,4 @@ header:
 
 ![](/assets/images/20240103_rustsbi_16th_workshop/img-04.webp)
 
-![](/assets/images/20240103_rustsbi_16th_workshop/img-05.webp)
+![关注“开源内核修炼”公众号的二维码](/assets/images/20240103_rustsbi_16th_workshop/img-05.webp)

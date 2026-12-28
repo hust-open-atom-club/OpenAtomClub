@@ -13,7 +13,7 @@ header:
 
 连日来，我校充分调用计算中心已有算力，同时积极寻求外部支援，协调算力，努力搭建学校自己的Deepseek模型。终于在昨天，我们华科大的满血版DeepSeek正式上线与大家见面了！
 
-![](/assets/images/20250226_hust_deepseek_club_arrives/img-01.webp)
+![华中科技大学 AI 助手网页 chat.hust.edu.cn，默认模型为 Deepseek-r1-32b](/assets/images/20250226_hust_deepseek_club_arrives/img-01.webp)
 
 ### 模型介绍
 
@@ -27,4 +27,4 @@ header:
 
 当然，我们俱乐部也精心为各位俱乐部成员准备了一份专属福利 —— 本地部署的 DeepSeek-70B 模型现已正式上线！俱乐部成员可以通过校园内网，访问链接：**[https://chat.hust.openatom.club](https://chat.hust.openatom.club)**。同时，该模型支持上传文件和执行代码分析等诸多功能，相信会为广大俱乐部成员的科研和学习提供强大助力。
 
-![](/assets/images/20250226_hust_deepseek_club_arrives/img-02.webp)
+![俱乐部 DeepSeek 对话页面，模型为 DeepSeek-R1-Distill-Llama-70B](/assets/images/20250226_hust_deepseek_club_arrives/img-02.webp)

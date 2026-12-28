@@ -57,15 +57,15 @@ claude --version
 
 前往 [DeepSeek 开放平台](https://platform.deepseek.com/usage) 注册并登录账号，进入控制台，点击“API keys”。
 
-![](/assets/images/20260517_claude_code_deepseek_v4_setup/img-01.webp)
+![DeepSeek 开放平台控制台的「用量信息」页面，红色箭头指向左侧导航中的「API keys」](/assets/images/20260517_claude_code_deepseek_v4_setup/img-01.webp)
 
 点击“创建 API Key”，任意输入一个名称：
 
-![](/assets/images/20260517_claude_code_deepseek_v4_setup/img-02.webp)
+![DeepSeek 平台「API keys」页面弹出「创建 API key」对话框，名称填为「HUST Open Atom Club」，红色箭头标出创建入口与确认按钮](/assets/images/20260517_claude_code_deepseek_v4_setup/img-02.webp)
 
 你将看到如下页面，请点击“复制”：
 
-![](/assets/images/20260517_claude_code_deepseek_v4_setup/img-03.webp)
+![「API key 已创建」弹窗显示以 sk- 开头的新密钥与「复制」按钮](/assets/images/20260517_claude_code_deepseek_v4_setup/img-03.webp)
 
 > ❝
 > 

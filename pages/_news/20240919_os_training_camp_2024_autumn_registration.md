@@ -19,4 +19,4 @@ header:
 华中科技大学的同学请扫描下方海报中的二维码报名
 
 
-![](/assets/images/20240919_os_training_camp_2024_autumn_registration/img-01.webp)
+![2024 秋冬季开源操作系统训练营海报，含课程安排与报名二维码](/assets/images/20240919_os_training_camp_2024_autumn_registration/img-01.webp)

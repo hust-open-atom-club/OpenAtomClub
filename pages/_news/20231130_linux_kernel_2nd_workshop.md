@@ -27,7 +27,7 @@ header:
 
 3.本次活动要求自带电脑，其它硬件设备由活动提供。
 
-![](/assets/images/20231130_linux_kernel_2nd_workshop/img-01.webp)
+![Linux Kernel开源工坊活动海报，标注11月29日14:30-17:00、明德楼B102及报名和群聊二维码](/assets/images/20231130_linux_kernel_2nd_workshop/img-01.webp)
 
 ![](/assets/images/20231130_linux_kernel_2nd_workshop/img-02.webp)
 
@@ -37,4 +37,4 @@ header:
 
 ![](/assets/images/20231130_linux_kernel_2nd_workshop/img-03.webp)
 
-![](/assets/images/20231130_linux_kernel_2nd_workshop/img-04.webp)
+![“开源内核修炼”微信公众号二维码](/assets/images/20231130_linux_kernel_2nd_workshop/img-04.webp)

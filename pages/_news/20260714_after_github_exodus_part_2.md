@@ -471,7 +471,7 @@ GNU 项目旗下的函数式包管理系统，于 2025 年 5 月 11 日宣布从
 
 未来开源生态不会进入\"后 GitHub 时代\"，而是进入\"GitHub + 多种社区基础设施\"的共存时代。
 
-![](/assets/images/20260714_after_github_exodus_part_2/img-01.webp)
+![迁移路径示意图：从 GitHub 全球入口经同步镜像层分至社区自治层与非营利托管层](/assets/images/20260714_after_github_exodus_part_2/img-01.webp)
 
 平台接收分布
 

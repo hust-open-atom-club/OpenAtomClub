@@ -21,19 +21,19 @@ header:
 
 5月中旬，我突然心血来潮把自己多年办公室台式机的 Debian Stable 换成了 UOS V20 教育版。随后的一段时间内，我感受了一下当前系统和Debian Stable之间的一些区别。请注意，个人现在已经过了折腾的年纪，做事情力求高效，不求过程体验 :(
 
-![](/assets/images/20250701_uos_v20_desktop_office_notes_01/img-01.webp)
+![统信 UOS V20 E 系统信息界面，显示版本 E（1070）与内核版本](/assets/images/20250701_uos_v20_desktop_office_notes_01/img-01.webp)
 
 1\. 中文输入法
 
 UOS 中文输入法直接集成了搜狗输入法，省的自己之前在 Debian 上折腾 fcitx（小企鹅）+ google pinyin/sogou pinyin的麻烦操作。这一点确实不错，很符合国人的需求。
 
-![](/assets/images/20250701_uos_v20_desktop_office_notes_01/img-02.webp)
+![输入法配置界面，已启用搜狗输入法 UOS Next 版](/assets/images/20250701_uos_v20_desktop_office_notes_01/img-02.webp)
 
 2\. 应用商店
 
 目前应用商店中有很多日常办公的应用，如微信，QQ，基本足够我个人试用。
 
-![](/assets/images/20250701_uos_v20_desktop_office_notes_01/img-03.webp)
+![UOS 应用商店“全民必备”列表，含微信、QQ 等应用](/assets/images/20250701_uos_v20_desktop_office_notes_01/img-03.webp)
 
 目前安装的应用有: Google Chrome，坚果云，飞书（课题组使用），豆包，Thunderbird，植物大战僵尸（因为听说下载排行前列:)），百度云盘（免费10+T空间，暴露年龄的账号福利），Virtualbox + Vagrant，以及一些不能列的软件。主要我个人不打游戏，机器也没装显卡，所以安装的都是一些平常办公使用的软件。
 

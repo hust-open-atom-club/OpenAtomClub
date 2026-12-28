@@ -205,49 +205,49 @@ hb build
 
 [RKDevTool.exe - Gitee](https://gitee.com/hihope_iot/docs/tree/master/HiHope_DAYU200/%E7%83%A7%E5%86%99%E5%B7%A5%E5%85%B7%E5%8F%8A%E6%8C%87%E5%8D%97)打开工具后如图：
 
-![](/assets/images/20251027_openharmony_build_flash_dayu200/img-01.webp)
+![瑞芯微开发工具主界面，下载镜像列表为空](/assets/images/20251027_openharmony_build_flash_dayu200/img-01.webp)
 
 此时，我们需要将前文编译出来的镜像目录拷贝到上位机上提供给烧录工具进行操作。右击镜像列表空白处，选择导入配置：
 
-![](/assets/images/20251027_openharmony_build_flash_dayu200/img-02.webp)
+![右键镜像列表弹出的菜单，红框标出“导入配置”](/assets/images/20251027_openharmony_build_flash_dayu200/img-02.webp)
 
 选择生成目录中的`config.cfg`文件：
 
-![](/assets/images/20251027_openharmony_build_flash_dayu200/img-03.webp)
+![文件选择窗口，选中 config.cfg](/assets/images/20251027_openharmony_build_flash_dayu200/img-03.webp)
 
 即可导入烧录镜像列表与烧录分区偏移量。
 
-![](/assets/images/20251027_openharmony_build_flash_dayu200/img-04.webp)
+![导入配置后的镜像列表与分区地址](/assets/images/20251027_openharmony_build_flash_dayu200/img-04.webp)
 
 随后，使用随机附赠数据线链接开发板的`OTG`接口与上位机：
 
-![](/assets/images/20251027_openharmony_build_flash_dayu200/img-05.webp)
+![开发板 OTG 接口接入蓝色数据线](/assets/images/20251027_openharmony_build_flash_dayu200/img-05.webp)
 
 此时烧录工具应该可以识别到一个`maskrom`设备：
 
-![](/assets/images/20251027_openharmony_build_flash_dayu200/img-06.webp)
+![工具状态栏显示“发现一个MASKROM设备”](/assets/images/20251027_openharmony_build_flash_dayu200/img-06.webp)
 
 5.确认开发板是否进入烧写模式 如果界面显示\"发现一个 `LOADER` 设备\", 说明开发板进入 `Loader` 模式等待烧写固件。 如果界面显示\"没有发现设备\"， 说明开发板没有进入烧写模式， 请按以下操作步骤让开发板进入烧写模式
 
-![](/assets/images/20251027_openharmony_build_flash_dayu200/img-07.webp)
+![开发板实拍图，红框标出需同时按下的两个按键](/assets/images/20251027_openharmony_build_flash_dayu200/img-07.webp)
 
 a. 按住 `VOL-/RECOVERY` 按键（图中标注的①号键） 和 `RESET` 按钮（图中标注的②号键）不松开， 烧录工具此时显示“没有发现设备” ；
 
-![](/assets/images/20251027_openharmony_build_flash_dayu200/img-08.webp)
+![工具状态栏显示“没有发现设备”](/assets/images/20251027_openharmony_build_flash_dayu200/img-08.webp)
 
 b. 松开 `RESET` 键， 烧录工具显示“发现一个 `LOADER` 设备” ， 说明此时已经进入烧写模式
 
-![](/assets/images/20251027_openharmony_build_flash_dayu200/img-09.webp)
+![工具状态栏显示“发现一个LOADER设备”](/assets/images/20251027_openharmony_build_flash_dayu200/img-09.webp)
 
 c. 松开按键， 稍等几秒后点击执行进行烧录
 
-![](/assets/images/20251027_openharmony_build_flash_dayu200/img-10.webp)
+![红框标出“执行”按钮，右侧日志显示准备下载](/assets/images/20251027_openharmony_build_flash_dayu200/img-10.webp)
 
 如果烧写成功， 在工具界面右侧会显示下载完成：
 
-![](/assets/images/20251027_openharmony_build_flash_dayu200/img-11.webp)
+![右侧日志显示各镜像下载完成，底部显示“下载完成”](/assets/images/20251027_openharmony_build_flash_dayu200/img-11.webp)
 
-![](/assets/images/20251027_openharmony_build_flash_dayu200/img-12.webp)
+![烧录完成后开发板屏幕显示的“关于设备”页面（OpenHarmony 6.0）](/assets/images/20251027_openharmony_build_flash_dayu200/img-12.webp)
 
 如果烧写失败，在工具界面右侧会用红色的字体显示烧写错误信息，更多出错信息查看 `Log` 目录下的文件。
 

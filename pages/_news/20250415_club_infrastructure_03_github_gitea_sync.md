@@ -15,7 +15,7 @@ header:
 
 进入网站，点击登录选择HUST认证登录
 
-![](/assets/images/20250415_club_infrastructure_03_github_gitea_sync/img-01.webp)
+![Gitea 登录页面，提供使用 HUST 认证登录的入口](/assets/images/20250415_club_infrastructure_03_github_gitea_sync/img-01.webp)
 
 ## Token获取
 
@@ -29,19 +29,19 @@ header:
 
 进入俱乐部Gitea平台，点击右上角加号选择迁移外部仓库并选择GitHub平台
 
-![](/assets/images/20250415_club_infrastructure_03_github_gitea_sync/img-02.webp)
+![Gitea“从 GitHub 迁移”页面，填写仓库 URL 与访问令牌并勾选迁移项目](/assets/images/20250415_club_infrastructure_03_github_gitea_sync/img-02.webp)
 
 URL链接处填写GitHub仓库链接，访问令牌选择GitHub的令牌，勾选对应需要的迁移项目。
 
 ## 设置拉取
 
-![](/assets/images/20250415_club_infrastructure_03_github_gitea_sync/img-03.webp)
+![Gitea 仓库镜像设置面板，显示拉取镜像的状态与同步间隔](/assets/images/20250415_club_infrastructure_03_github_gitea_sync/img-03.webp)
 
 完成上述步骤后进入“个人信息”板块就可以查看我们迁移进去的仓库。点击对应的仓库，并选择右上角的设置，此时“镜像设置”部分就已经完成了，当然大家也可以根据需要设置自动同步间隔，或者手动同步。
 
 ## 设置推送
 
-![](/assets/images/20250415_club_infrastructure_03_github_gitea_sync/img-04.webp)
+![Gitea 推送仓库设置面板，填写远程仓库链接与授权信息并勾选“推送提交时同步”](/assets/images/20250415_club_infrastructure_03_github_gitea_sync/img-04.webp)
 
 然后配置推送板块，填写远程仓库链接和用户名、令牌，并勾选“推送提交时同步”，这样就可以实现每次推送内容时自动同步。
 

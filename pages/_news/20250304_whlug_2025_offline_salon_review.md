@@ -11,19 +11,19 @@ header:
 
 2025 年 3 月 1 日下午，由华中科技大学开放原子开源俱乐部与 deepin（深度）社区联合举办的 WHLUG 线下沙龙在华中科技大学南五楼成功举办。
 
-![](/assets/images/20250304_whlug_2025_offline_salon_review/img-01.webp)
+![开放原子“校源行”Meetup 活动华中科技大学站参与者手持横幅合影](/assets/images/20250304_whlug_2025_offline_salon_review/img-01.webp)
 
 本次活动吸引了来自武汉本地的开源爱好者以及武汉各高校学生共计 40 余位。活动演讲者们围绕 4 个核心议题和 1 个闪电演讲，同现场观众进行了深入探讨和交流。那么，本次活动中又有哪些技术亮点和前沿资讯，让我们一起回顾一下吧！
 
 ## 从 DeepSeek 在 deepin 上的部署到 AI 应用落地场景
 
-![](/assets/images/20250304_whlug_2025_offline_salon_review/img-02.webp)
+![讲座现场，投影展示“从 DeepSeek 在 deepin 部署到 AI 应用落地场景”](/assets/images/20250304_whlug_2025_offline_salon_review/img-02.webp)
 
 deepin 社区高级产品经理李洪健为与会者介绍了 DeepSeek 的提示词技巧、不同 Chat 工具选择要点，以及在 deepin 上的 API 接入、本地部署等内容。此外，他还将 DeepSeek 与飞书结合，现场向大家展示了利用 DeepSeek 进行数据分析和智能分类的实际操作。同时，他也向与会者介绍了 deepin UOS AI 的未来发展规划。他表示，未来 deepin 将持续发力，深度整合 AI 技术到系统的各个层面，致力于为用户提供更好的AI体验。
 
 ## criticality\_score: 如何评价最有影响力的开源软件
 
-![](/assets/images/20250304_whlug_2025_offline_salon_review/img-03.webp)
+![讲座现场，投影展示“开源生态面临的核心痛点”](/assets/images/20250304_whlug_2025_offline_salon_review/img-03.webp)
 
 华中科技大学硕士研究生王相智，从开源项目的碎片化现状入手，深入分析了开源生态中的安全与合规风险.为了应对开源生态中可能出现的安全风险，他和团队成员提出了 criticality\_score 评估模型。该模型能通过采集多维度信息生成量化分数，这为开源软件评估提供了全新视角，也引发了与会者们对构建科学评估体系的深入思考。
 
@@ -33,7 +33,7 @@ deepin 社区高级产品经理李洪健为与会者介绍了 DeepSeek 的提示
 
 ## 如意玲珑开源社区应用自测工具链产品解读&演示
 
-![](/assets/images/20250304_whlug_2025_offline_salon_review/img-04.webp)
+![如意玲珑社区应用自测工具链产品解读演讲现场](/assets/images/20250304_whlug_2025_offline_salon_review/img-04.webp)
 
 如意玲珑社区 Maintainer Ziggy 向与会者们介绍了社区应用自测工具链的功能，涵盖安装包整理、批量安装、兼容性测试等，并展示了基于该工具链改造的测试工具，为 Linux 生态建设贡献力量。
 
@@ -47,7 +47,7 @@ deepin 社区高级产品经理李洪健为与会者介绍了 DeepSeek 的提示
 
 ## ARM 架构开发板移植 deepin 系统分享
 
-![](/assets/images/20250304_whlug_2025_offline_salon_review/img-05.webp)
+![ARM 架构开发板移植 deepin 系统的分享现场](/assets/images/20250304_whlug_2025_offline_salon_review/img-05.webp)
 
 deepin 社区研发工程师陈崇标分享了[在树莓派4b、5b和 Radxa Orion O6 开发板上移植 deepin 系统](https://mp.weixin.qq.com/s?__biz=MzA5NzE0Mjg4Ng==&mid=2650455306&idx=1&sn=bb62587bd4dc458fbc04ebcf3f4b18c5&scene=21#wechat_redirect)的经验，并现场展示项目实践，使与会者直观感受 deepin 系统在嵌入式领域的应用潜力。此外，此芯科技的内核工程师陈功也对 Orion O6 开发板的架构特点和性能优势进行了深入分析。在现场互动环节中，两位工程师耐心地回答了与会者提出的问题，进一步加深了大家对 ARM 架构开发板移植 deepin 系统的理解。
 
@@ -58,7 +58,7 @@ deepin 社区研发工程师陈崇标分享了[在树莓派4b、5b和 Radxa Orio
 
 ## 闪电演讲
 
-![](/assets/images/20250304_whlug_2025_offline_salon_review/img-06.webp)
+![闪电演讲现场演示基于 Dify 的 Agent 应用工作流](/assets/images/20250304_whlug_2025_offline_salon_review/img-06.webp)
 
 本次闪电演讲题目是《以 Dify 为例 —— 部署 Agent 应用实现生产环境 LLM 高效率低成本应用》。来自东风本田汽车有限公司的刘明轩为与会者分享了利用 Dify 部署 Agent 应用，实现生产环境中 LLM 高效低成本应用的案例，为与会者带来新视角，引发大家对 LLM 应用场景的深入思考。
 

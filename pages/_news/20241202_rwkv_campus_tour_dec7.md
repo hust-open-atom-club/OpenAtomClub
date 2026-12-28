@@ -23,14 +23,14 @@ header:
 
 ## 嘉宾简介
 
-![](/assets/images/20241202_rwkv_campus_tour_dec7/img-01.webp)
+![罗璇半身肖像照](/assets/images/20241202_rwkv_campus_tour_dec7/img-01.webp)
 
 罗璇
 
 - 元始智能(RWKV商业公司)联创&COO,RWKV开源基金会成员
 - 多年AI和机器人的产品商业化经验,曾创业做AMR机器人,曾任阿里巴巴Al Lab产品总监、腾讯产品负责人等
 
-![](/assets/images/20241202_rwkv_campus_tour_dec7/img-02.webp)
+![侯皓文证件照](/assets/images/20241202_rwkv_campus_tour_dec7/img-02.webp)
 
 侯皓文
 
@@ -55,11 +55,11 @@ header:
 
 扫描下方活动二维码加群
 
-![](/assets/images/20241202_rwkv_campus_tour_dec7/img-03.webp)
+![RWKV 校园行活动报名加群二维码](/assets/images/20241202_rwkv_campus_tour_dec7/img-03.webp)
 
 **更多详情，请见下方海报**
 
-![](/assets/images/20241202_rwkv_campus_tour_dec7/img-04.webp)
+![RWKV 校园行活动海报，标注 2024年12月7日 14:30 国家网安基地明德楼 C208](/assets/images/20241202_rwkv_campus_tour_dec7/img-04.webp)
 
 ## 主办单位
 

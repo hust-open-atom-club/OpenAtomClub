@@ -15,7 +15,7 @@ Network and Distributed System Security Symposium（NDSS） 是由国际互联�
 
 本期，由华中科技大学网络空间安全学院联合中关村实验室、美国西北大学、武汉金银湖实验室等单位合作完成的学术论文《SoK: Take a Deep Step into Linux Kernel Hardening Effectiveness from the Offensive-Defensive Perspective》已被 NDSS 2026 正式录用。论文由华科大开源俱乐部指导老师**慕冬亮**老师指导，俱乐部**胡崟昊**同学为第一作者，**丁鹏宇**同学为第二作者。
 
-![](/assets/images/20251217_paper_accepted_ndss/img-01.webp)
+![论文标题与作者信息：SoK: Take a Deep Step into Linux Kernel Hardening Effectiveness from the Offensive-Defensive Perspective](/assets/images/20251217_paper_accepted_ndss/img-01.webp)
 
 ## 论文简介
 
@@ -41,7 +41,7 @@ Linux 内核作为支撑全球绝大多数服务器、超级计算机以及众�
 
 通过对后续缓解机制的细致分析，我们根据这些攻击向量分为三类：：1）**完全阻断（Fully Blocked）**：现有防御机制可完全阻断的向量；2）**部分阻断（Partially Blocked）**：可部分绕过现有防御机制的向量；3）**无法缓解（Unmitigated）**，即我们评估的任何主线内核缓解机制都无法应对的向量。此外，我们还量化了每类向量的数量。
 
-![](/assets/images/20251217_paper_accepted_ndss/img-02.webp)
+![三阶段攻击分解框架图：64 种攻击向量按完全阻断、部分阻断和无法缓解分类](/assets/images/20251217_paper_accepted_ndss/img-02.webp)
 
 #### 攻击阶段详解
 
@@ -92,7 +92,7 @@ Linux 内核作为支撑全球绝大多数服务器、超级计算机以及众�
 
 为了直观地展示这 51 种防御机制在攻击分解框架中的**防御覆盖面**（即针对哪些攻击向量）以及具体的**防御有效性**（即是否可被绕过），我们绘制了如下的全景图。
 
-![](/assets/images/20251217_paper_accepted_ndss/img-03.webp)
+![51 种主线内核缓解机制在攻击分解框架中的防御覆盖面与有效性全景图](/assets/images/20251217_paper_accepted_ndss/img-03.webp)
 
 基于上述多维度的映射分析，本研究得出了几项具有深远影响的观察：
 
@@ -108,7 +108,7 @@ Linux 内核作为支撑全球绝大多数服务器、超级计算机以及众�
 
 由于现代 Linux 发行版的基础内核配置存在大量重叠，为了直观地揭示不同厂商安全策略的**分歧**，我们引入了下表（Table V）。该表**仅展示了各发行版存在启用差异的关键加固选项**，而非罗列所有配置 。透过这张表，我们可以清晰地看到一个分裂的现状：尽管都是广受使用的“主流”发行版，它们在防御机制的部署上却存在巨大差异，直接揭示了防御机制从**理论安全**到**现实安全**之间的巨大鸿沟 。
 
-![](/assets/images/20251217_paper_accepted_ndss/img-04.webp)
+![10 个主流 Linux 发行版内核加固配置对比表，仅列出存在启用差异的关键选项](/assets/images/20251217_paper_accepted_ndss/img-04.webp)
 
 **基于该表的关键发现：**
 

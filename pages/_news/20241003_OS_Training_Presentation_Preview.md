@@ -21,7 +21,7 @@ header:
 
 ### 第一位嘉宾：洛佳
 
-![img](/assets/images/20241003_online/20241003_online_luojia.png)
+![嘉宾洛佳（蒋周奇）在宣讲现场发言](/assets/images/20241003_online/20241003_online_luojia.png)
 
 洛佳（蒋周奇），华中科技大学网络空间安全学院硕士研究生。长期致力于为产业、教学和科研界推广 Rust 语言和 RISC-V 指令集架构生态。热爱开发嵌入式软件和系统软件，是 RustSBI 项目的维护者。
 
@@ -33,7 +33,7 @@ RustSBI 项目成立于 2020 年，脱胎于 rCore 社区开源夏令营活动�
 
 ### 第二位嘉宾：龙进
 
-![img](/assets/images/20241003_online/20241003_online_longjin.png)
+![嘉宾龙进的半身肖像](/assets/images/20241003_online/20241003_online_longjin.png)
 
 龙进，毕业于华南理工大学软件学院，DragonOS 开源社区发起者、PMC 成员。现就职于国内某 TOP3 云厂商。对操作系统内核、云原生具有长期的兴趣与研究。
 
@@ -47,7 +47,7 @@ DragonOS 是使用 Rust 语言自研内核的、具有 Linux 二进制兼容性�
 
 ### 第三位嘉宾：云微
 
-![img](/assets/images/20241003_online/20241003_online_yunwei.png)
+![嘉宾云微（郑昱笙）的动漫头像](/assets/images/20241003_online/20241003_online_yunwei.png)
 
 云微（郑昱笙），UCSC 博士生。致力于推广和优化 eBPF 相关生态系统，是 eunomia-bpf 社区的创始人，曾多次担任 GSoC 和 OSPP 的导师和组织管理员，并在 KubeCon、Linux Plumbers 和 OSS Summit 等会议上分享开源项目。
 
@@ -59,7 +59,7 @@ eunomia-bpf 社区成立于 2022 年，从操作系统大赛功能赛的成果�
 
 ### 第四位嘉宾：姜剑峰
 
-![img](/assets/images/20241003_online/20241003_online_jiangjianfeng.png)
+![嘉宾姜剑峰在户外的半身照](/assets/images/20241003_online/20241003_online_jiangjianfeng.png)
 
 姜剑峰，蚂蚁集团高级开发工程师。他本硕都毕业于复旦大学，并拥有 4 年的 Rust 开发经验。目前主要从事星绽（Asterinas）操作系统的开发工作，是星绽社区的核心开发者。
 

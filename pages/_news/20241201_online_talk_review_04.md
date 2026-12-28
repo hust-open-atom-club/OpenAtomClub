@@ -37,7 +37,7 @@ header:
 
 随后，姜剑峰介绍了 Rust for Linux 这一项目，以及星绽操作系统及其目标，探讨了内核安全问题，并从速度、可靠性、生产力三个维度阐释了使用Rust语言开发操作系统的优势。他介绍了Framekernel（框内核）架构的功能和构成，并将其与传统的宏内核和微内核架构进行了对比，Framekernel结合了宏内核的速度和微内核的安全性。说明了Framekernel的设计原则和分离规则，并展示了星绽内核的整体框架图。
 
-![](/assets/images/20241201_online_talk_review_04/img-01.webp)
+![姜剑峰演讲幻灯片：Asterinas 框内核架构总览及其特性](/assets/images/20241201_online_talk_review_04/img-01.webp)
 
 接着姜剑峰对 ostd 进行了介绍，提出了ostd crate的设计目标：实现丰富功能、确保无未定义行为、最小化信任计算基（TCB）、高效。他通过实例解释了使用Rust开发安全驱动的挑战，包括Rust缺乏对外部可修改内存的内置支持和提供安全的抽象。他讲述了扩展Rust内存模型的必要性，包括typed memory和untyped memory，并提供了安全的I/O风格访问接口。姜剑峰还讨论了ostd核心安全抽象，并展示了如何用100行安全Rust代码实现Hello World内核。姜剑峰还介绍了星绽社区的另一个项目——OSDK，这是一个旨在使Rust内核开发像Rust应用开发一样简单的工具。最后，姜剑峰展示了ostd的健全性验证和Asterinas TCB评估，并预测了代码演化：TCB部分线性增长，非TCB部分超线性增长。初步的性能评估结果显示，安全的Rust实现并不影响高性能。最后，姜剑峰总结了星绽对安全的重视以及Framekernel架构的优势并对星绽的未来进行了展望。
 

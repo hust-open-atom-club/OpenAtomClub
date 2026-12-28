@@ -45,4 +45,4 @@ header:
 
 “开源内核修炼”
 
-![](/assets/images/20240314_hctt_translation_1st_workshop/img-04.webp)
+![“开源内核修炼”公众号二维码](/assets/images/20240314_hctt_translation_1st_workshop/img-04.webp)

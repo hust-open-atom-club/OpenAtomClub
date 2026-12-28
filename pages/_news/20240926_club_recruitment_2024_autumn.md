@@ -27,7 +27,7 @@ header:
 
 2023年10月，俱乐部召开了第一届开源俱乐部全体会议，并票选社团学生负责人，同时，开展社团招新宣讲，为社团引入新鲜血液。俱乐部还调整了自身组织架构。目前，开放原子开源俱乐部设有**宣传部、编辑部、技术部、综合办公室**四个部门，其中技术部包括多个 SIG，包括 HUST-OS-Fuzzing SIG，镜像站运维 SIG，RUSTSBI SIG，Dojo SIG，Linux内核 SIG，RT-thread SIG，HCTT SIG，OpenHarmony SIG。俱乐部成员可以根据自己的兴趣加入不同的 SIG，为开源社区做出贡献。
 
-![](/assets/images/20240926_club_recruitment_2024_autumn/img-02.webp)
+![俱乐部组织架构图：宣传部、编辑部、技术部、综合办公室四个部门及技术部下设的多个 SIG 组](/assets/images/20240926_club_recruitment_2024_autumn/img-02.webp)
 
 **03**
 
@@ -41,13 +41,13 @@ header:
 
 在**开源操作系统内核贡献**方面，慕冬亮老师团队长期关注Linux内核上游，通过挖掘 Linux 内核漏洞与提交安全补丁进行贡献。慕老师指导团队成立内部审核小组、建立内审机制及内审公开邮件列表，并邀请到Linux内核知名贡献人员 Dan Carpenter担任内审小组成员。俱乐部建立至今，团队整体在Linux内核中已成功提交145个补丁，其中八成为安全修复，且多数已合并至OpenHarmony，OpenEuler，OpenKylin等国产开源操作系统。慕冬亮老师个人也因在Linux内核中的突出开源贡献，获得谷歌开源Peer Bonus奖。
 
-![](/assets/images/20240926_club_recruitment_2024_autumn/img-03.webp)
+![谷歌开源致慕冬亮老师的 Google Open Source Peer Bonus 感谢邮件](/assets/images/20240926_club_recruitment_2024_autumn/img-03.webp)
 
 在**开源物联网操作系统贡献**方面，周威老师团队长期致力于物联网系统等漏洞挖掘和补丁修复。特别是针对国产开源物联网系统，为保证提交修复代码指令，周威老师邀请RT-Thread社区主要管理人员给同学们进行内部指导和代码提交培训，大幅度提升工作效率。俱乐部建立至今，团队已发现RT-Thread、Openharmony、FreeRTOS等国内外开源物联网系统漏洞上百个，提交修复代码150多个，曾获得亚马逊FreeRTOS社区和RT-Thread社区公开致谢。  
 
-![](/assets/images/20240926_club_recruitment_2024_autumn/img-04.webp)
+![RT-Thread 社区授予华中科技大学周威团队的年度杰出贡献团队奖荣誉证书](/assets/images/20240926_club_recruitment_2024_autumn/img-04.webp)
 
-![](/assets/images/20240926_club_recruitment_2024_autumn/img-05.webp)
+![蒋周奇荣获 OS2ATC 2022 开源创新先锋奖的奖牌](/assets/images/20240926_club_recruitment_2024_autumn/img-05.webp)
 
 在**RISC-V社区开源贡献**方面，王杰老师团队为RustSBI引导程序项目做出巨大贡献，为国产芯片支持的子项目提供有力的技术支撑，完善、丰富裸机开发相关的基础软件包。同时，同学们积极参与有关国际标准的制定工作，提升国产项目的国际话语权，团队成员为RISC-V SBI国际标准贡献提案并获通过。此外，同学们踊跃参与Rust语言有关的社区会议，投稿社区报纸和杂志文章，团队成员蒋周奇同学获评OS2ATC会议“开源创新先锋奖”和“Rust Internals论坛最佳新人奖”。同时团队参与OpenEuler机密计算技术研发，并开发SecGear项目远程认证代码，目前正参与机密计算配置标准工作。
 
@@ -61,19 +61,19 @@ header:
 
 **01**
 
-![](/assets/images/20240926_club_recruitment_2024_autumn/img-06.webp)
+![开源工坊现场：同学们围坐长桌使用笔记本电脑交流实践](/assets/images/20240926_club_recruitment_2024_autumn/img-06.webp)
 
 **02**
 
-![](/assets/images/20240926_club_recruitment_2024_autumn/img-07.webp)
+![开源工坊现场：同学们在玻璃会议室长桌旁自带电脑结对实践](/assets/images/20240926_club_recruitment_2024_autumn/img-07.webp)
 
 **03**
 
-![](/assets/images/20240926_club_recruitment_2024_autumn/img-08.webp)
+![开放原子校源行“开源春耕计划”Meetup 活动现场，阶梯教室里的同学们在使用笔记本电脑](/assets/images/20240926_club_recruitment_2024_autumn/img-08.webp)
 
 **04**
 
-![](/assets/images/20240926_club_recruitment_2024_autumn/img-09.webp)
+![开源工坊活动合影：同学们在笔记本电脑前于活动海报旁合影](/assets/images/20240926_club_recruitment_2024_autumn/img-09.webp)
 
 滑动查看更多
 
@@ -87,7 +87,7 @@ header:
 
 在**开源教育**方面，慕冬亮老师率先在软件安全课程中融入大量开源元素。具体来讲，慕老师首先在课程内容中加入许多开源精神与文化内核的讲解，并身体力行使用开源软件，介绍知名开源项目；其次，基于 pwn.college 平台进行课程修改和定制，创建了软件安全的开源教学实践平台 – pwn.hust.college。该平台以“实践出真知”和“未知攻焉知防”为理念，融入神奇宝贝动画的趣味元素，为学生学习和动手实践网络空间安全的核心概念提供了丰富的课程资源，受到同学们一致的欢迎与喜爱；同时，鼓励学生对课程开源仓库进行贡献，并将开源贡献计入到课程加分奖励中，进一步激发学生开源贡献的积极性。目前该平台由俱乐部负责维护，并已将主架构仓库以及所有实践练习仓库全部开源。
 
-![](/assets/images/20240926_club_recruitment_2024_autumn/img-10.webp)
+![pwn.hust.college 平台首页截图，深色界面展示平台简介与导航栏](/assets/images/20240926_club_recruitment_2024_autumn/img-10.webp)
 
 **06**
 
@@ -99,19 +99,19 @@ header:
 
 **01**
 
-![](/assets/images/20240926_club_recruitment_2024_autumn/img-11.webp)
+![OpenHarmony 竞赛训练营颁奖现场：华中科技大学队伍获一等奖及优秀指导教师奖](/assets/images/20240926_club_recruitment_2024_autumn/img-11.webp)
 
 **02**
 
-![](/assets/images/20240926_club_recruitment_2024_autumn/img-12.webp)
+![2024 全国大学生计算机系统能力大赛颁奖典礼，获奖队伍手持证书在台上合影](/assets/images/20240926_club_recruitment_2024_autumn/img-12.webp)
 
 **03**
 
-![](/assets/images/20240926_club_recruitment_2024_autumn/img-13.webp)
+![开源软件（麒麟系统）网络安全攻防大赛三等奖奖金支票，金额一万元](/assets/images/20240926_club_recruitment_2024_autumn/img-13.webp)
 
 **04**
 
-![](/assets/images/20240926_club_recruitment_2024_autumn/img-14.webp)
+![开源软件（欧拉系统）网络安全攻防大赛三等奖奖金支票，金额一万元](/assets/images/20240926_club_recruitment_2024_autumn/img-14.webp)
 
 滑动查看更多
 
@@ -125,19 +125,19 @@ header:
 
 **01**
 
-![](/assets/images/20240926_club_recruitment_2024_autumn/img-15.webp)
+![OpenCloudOS 社区授予华中科技大学的 2023 年度突出贡献高校奖牌](/assets/images/20240926_club_recruitment_2024_autumn/img-15.webp)
 
 **02**
 
-![](/assets/images/20240926_club_recruitment_2024_autumn/img-16.webp)
+![开放原子开源基金会授予华中科技大学的 2023 开放原子校源行年度开源社团奖牌](/assets/images/20240926_club_recruitment_2024_autumn/img-16.webp)
 
 **03**
 
-![](/assets/images/20240926_club_recruitment_2024_autumn/img-17.webp)
+![2024 年开放原子校源行“春耕计划”活动优秀组织高校开源荣誉证书](/assets/images/20240926_club_recruitment_2024_autumn/img-17.webp)
 
 **04**
 
-![](/assets/images/20240926_club_recruitment_2024_autumn/img-18.webp)
+![开放原子开源基金会授予慕冬亮老师的 2023 开放原子校源行年度开源教育贡献奖奖牌](/assets/images/20240926_club_recruitment_2024_autumn/img-18.webp)
 
 滑动查看更多
 
@@ -155,10 +155,10 @@ header:
 
 扫描下方二维码，加入俱乐部招新群！
 
-![](/assets/images/20240926_club_recruitment_2024_autumn/img-20.webp)
+![开源俱乐部招新群微信群二维码](/assets/images/20240926_club_recruitment_2024_autumn/img-20.webp)
 
 最后的最后，放一个小小的彩蛋。
 
-![](/assets/images/20240926_club_recruitment_2024_autumn/img-21.webp)
+![慕冬亮老师与 Linux 创始人 Linus 的合影](/assets/images/20240926_club_recruitment_2024_autumn/img-21.webp)
 
 图为慕冬亮老师和Linux创始人 Linus 的合影照片

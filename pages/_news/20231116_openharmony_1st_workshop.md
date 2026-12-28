@@ -13,4 +13,4 @@ header:
 
 无论你是OpenHarmony的资深开发者，还是刚刚踏入这个领域的新手，都欢迎你的参与。让我们共同学习、分享、交流，激发更多创新的火花！欢迎大家扫描下方二维码报名，一同探索OpenHarmony的精彩世界！
 
-![](/assets/images/20231116_openharmony_1st_workshop/img-01.webp)
+![OpenHarmony 第一届开源工坊活动海报，含 11月19日 14:30-17:00、明德楼 B102 及群聊二维码](/assets/images/20231116_openharmony_1st_workshop/img-01.webp)

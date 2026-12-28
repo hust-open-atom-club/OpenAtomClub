@@ -40,11 +40,11 @@ header:
 
 1. 安装插件：打开VS Code，在扩展市场中搜索\"riscv-asm-analyzer\"，点击安装并重启编辑器。
 
-![](/assets/images/20260110_riscv_assembler_extension_vscode/img-01.webp)
+![VS Code 扩展市场中搜索到 RISC-V ASM Analyzer 插件并显示安装按钮](/assets/images/20260110_riscv_assembler_extension_vscode/img-01.webp)
 
 2. 启动插件：点击左侧多出来的插件图标即可打开插件面板。
 
-![](/assets/images/20260110_riscv_assembler_extension_vscode/img-02.webp)
+![VS Code 活动栏中的 RISC-V 分析器图标被红框标出，侧边栏打开输入输出面板](/assets/images/20260110_riscv_assembler_extension_vscode/img-02.webp)
 
 3. 使用插件：
 
@@ -53,7 +53,7 @@ header:
 - 点击汇编 / 反汇编按钮即可将命令进行汇编转换。若要进行反汇编操作，按住键盘Alt键单击汇编 / 反汇编按钮即可将二进制编码反汇编为对应指令。
 - 根据需要，复制按钮可复制整个输出文本框内容，清空按钮可将输入输出文本框内容清空。
 
-![](/assets/images/20260110_riscv_assembler_extension_vscode/img-03.webp)
+![RISC-V 分析器面板，包含汇编／反汇编输入框、XLen 与浮点扩展选项及转换按钮](/assets/images/20260110_riscv_assembler_extension_vscode/img-03.webp)
 
 ## 三、技术细节：如何实现指令转换？
 

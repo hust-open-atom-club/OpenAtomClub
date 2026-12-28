@@ -29,7 +29,7 @@ a9a9c7f57db1 docs/zh_CN: update the translation of process/1.Intro.rst
 git rebase -i 5e43fda6c7e3^
 ```
 
-![](/assets/images/20250702_git_rebase_tutorial/img-01.webp)
+![交互式变基编辑器的待办列表截图：列出两个 pick 提交及 rebase 命令说明](/assets/images/20250702_git_rebase_tutorial/img-01.webp)
 
 ## 2\. 标记要修改的提交
 

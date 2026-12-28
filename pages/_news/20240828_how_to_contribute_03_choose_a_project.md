@@ -9,7 +9,7 @@ header:
   overlay_filter: 0.25
 ---
 
-![](/assets/images/20240828_how_to_contribute_03_choose_a_project/img-01.webp)
+![密集排列的彩色鳞片特写](/assets/images/20240828_how_to_contribute_03_choose_a_project/img-01.webp)
 
 如果你跟着了一条 issue，还发现了令人感到困惑的事情，这很正常，不是你一个人这样。这些工具需要大量的隐式的知识，但是总会有人带着你熟悉这些，当然你要找他们问对的问题。
 

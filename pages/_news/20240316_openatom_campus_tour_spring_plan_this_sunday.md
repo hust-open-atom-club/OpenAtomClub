@@ -21,7 +21,7 @@ header:
 
 最后，活动现场有精美的周边礼品发放哦，每位参与的同学都有机会获得~
 
-![](/assets/images/20240316_openatom_campus_tour_spring_plan_this_sunday/img-01.webp)
+![开源春耕计划华中科技大学专场活动海报，标注2024年3月17日及两项议程](/assets/images/20240316_openatom_campus_tour_spring_plan_this_sunday/img-01.webp)
 
 **活动主题：**校源行——开源春耕计划
 
@@ -53,4 +53,4 @@ header:
 
 “开源内核修炼”
 
-![](/assets/images/20240316_openatom_campus_tour_spring_plan_this_sunday/img-05.webp)
+![关注“开源内核修炼”公众号的二维码](/assets/images/20240316_openatom_campus_tour_spring_plan_this_sunday/img-05.webp)

@@ -15,7 +15,7 @@ header:
 
 本次大会的**“高校开源开发者培养”分论坛**,将由我们**华科开放原子开源俱乐部的慕冬亮老师**主持，并将汇聚来自社区、企业和其他高校的众多嘉宾，探讨如何引导更多大学师生成为高校开发者，分享如何通过开源项目和实践提升学生的实践能力与创新思维。
 
-![](/assets/images/20241216_open_source_talent_cultivation_forum_invitation/img-01.webp)
+![2024 开放原子开发者大会高校开源开发者培养分论坛海报，列出嘉宾与议程](/assets/images/20241216_open_source_talent_cultivation_forum_invitation/img-01.webp)
 
 ## 分论坛亮点
 
@@ -41,12 +41,12 @@ header:
 
 扫描下方二维码，填写表单
 
-![](/assets/images/20241216_open_source_talent_cultivation_forum_invitation/img-02.webp)
+![高校开源开发者培养分论坛报名表单二维码](/assets/images/20241216_open_source_talent_cultivation_forum_invitation/img-02.webp)
 
 [戳我，查看原文](https://mp.weixin.qq.com/s?__biz=Mzg4NDQ1NjkyNQ==&mid=2247522626&idx=2&sn=aea39fc5edb2be77f1cfa83c03c29057&scene=21#wechat_redirect)
 
 ## 关于我们
 
-![](/assets/images/20241216_open_source_talent_cultivation_forum_invitation/img-03.webp)
+![华科开放原子开源俱乐部标志](/assets/images/20241216_open_source_talent_cultivation_forum_invitation/img-03.webp)
 
 > 华科开放原子开源俱乐部是一个致力于促进开源文化发展、贡献优秀开源软件的活跃社区，我们坚信开源文化的重要性，相信共同的开源目标将会使我们变得更加强大和有影响力。因此，我们积极投入人力物力开展开源操作系统社区贡献，引导学校老师学生参与开源活动，向开源社区做出自己的贡献。

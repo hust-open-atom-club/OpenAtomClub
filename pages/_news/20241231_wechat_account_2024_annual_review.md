@@ -9,9 +9,9 @@ header:
   overlay_filter: 0.25
 ---
 
-![](/assets/images/20241231_wechat_account_2024_annual_review/img-01.webp)
+![由 Linux、Kernel、Android、MINIX、BSD 等操作系统与内核名称组成的词云](/assets/images/20241231_wechat_account_2024_annual_review/img-01.webp)
 
-![](/assets/images/20241231_wechat_account_2024_annual_review/img-02.webp)
+![红色毛笔笔触书写的 2024](/assets/images/20241231_wechat_account_2024_annual_review/img-02.webp)
 
 YEAR-END
 
@@ -47,7 +47,7 @@ SUMMARY
 
 随着越来越多的同学们加入到我们开源俱乐部的日常组织和活动中来，本俱乐部的组织架构也日趋完善。今年5月16日，[**本俱乐部发布组织架构**](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247484217&idx=1&sn=5f675070b5e2c7c5a62c7044bbb87373&token=2140295426&lang=zh_CN&scene=21#wechat_redirect)如下：
 
-[![](/assets/images/20241231_wechat_account_2024_annual_review/img-07.webp)](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247484217&idx=1&sn=5f675070b5e2c7c5a62c7044bbb87373&token=2140295426&lang=zh_CN&scene=21#wechat_redirect)
+[![华科开放原子开源俱乐部组织架构图，含宣传部、编辑部、技术部各 SIG 及综合办公室](/assets/images/20241231_wechat_account_2024_annual_review/img-07.webp)](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247484217&idx=1&sn=5f675070b5e2c7c5a62c7044bbb87373&token=2140295426&lang=zh_CN&scene=21#wechat_redirect)
 
 **2**
 
@@ -81,7 +81,7 @@ SUMMARY
 
 俱乐部指导教师**组织第十九届中国Linux内核开发者大会**（CLK ），为大会撰写宣传推文，组织论坛活动开展。CLK 以“自由、协作、创新”为理念，以开源技术的推广和普及为使命，旨在促进Linux内核开发爱好者相互交流，共同进步。
 
-[![](/assets/images/20241231_wechat_account_2024_annual_review/img-12.webp)](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247485252&idx=1&sn=7d8023a7e47b29684c83b1231eae0664&scene=21#wechat_redirect)
+[![户外树林前的大批参会人员合影](/assets/images/20241231_wechat_account_2024_annual_review/img-12.webp)](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247485252&idx=1&sn=7d8023a7e47b29684c83b1231eae0664&scene=21#wechat_redirect)
 
 ![](/assets/images/20241231_wechat_account_2024_annual_review/img-10.webp)
 
@@ -91,7 +91,7 @@ SUMMARY
 
 俱乐部**承办2024年****CCF中国开源大会可信开源生态分论坛**，组织开展关于可信开源生态建设问题的讨论，聚焦开源软件安全漏洞治理、软件供应链安全风险和开源社区治理三大挑战。
 
-[![](/assets/images/20241231_wechat_account_2024_annual_review/img-13.webp)](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247485554&idx=1&sn=8af60eeff57c786de5bf86824f2c5f9d&scene=21#wechat_redirect)
+[![CCF 中国开源大会“可信开源生态分论坛”嘉宾在会场屏幕前合影](/assets/images/20241231_wechat_account_2024_annual_review/img-13.webp)](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247485554&idx=1&sn=8af60eeff57c786de5bf86824f2c5f9d&scene=21#wechat_redirect)
 
 ![](/assets/images/20241231_wechat_account_2024_annual_review/img-10.webp)
 
@@ -101,7 +101,7 @@ SUMMARY
 
 俱乐部**承办2024开放原子开发者大会暨首届开源技术学术大会的高校开源开发者培养分论坛**。由俱乐部慕冬亮老师主持，邀请到来自社区、企业和其他高校的众多嘉宾，探讨如何引导更多大学师生成为高校开发者，分享如何通过开源项目和实践提升学生的实践能力与创新思维。
 
-[![](/assets/images/20241231_wechat_account_2024_annual_review/img-14.webp)](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247486007&idx=1&sn=3b7b3ba79792e65611ba43b320f8de83&scene=21#wechat_redirect)
+[![2024 开放原子开发者大会高校开源开发者培养分论坛参会人员合影](/assets/images/20241231_wechat_account_2024_annual_review/img-14.webp)](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247486007&idx=1&sn=3b7b3ba79792e65611ba43b320f8de83&scene=21#wechat_redirect)
 
 会议活动
 
@@ -123,7 +123,7 @@ SUMMARY
 
 线下活动方面，由俱乐部成员林观韬和蒋周奇为大家讲解**rustlings项目**并上手体验RustSBI启动。同时，为了激发同学们对Rust编程语言和操作系统知识的学习热情，俱乐部精心策划了一系列（共八期）线上宣讲会，与线下学习活动同步举行。
 
-[![](/assets/images/20241231_wechat_account_2024_annual_review/img-15.webp)](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3790590134685319175#wechat_redirect)
+[![背景屏幕显示“rustlings 分享”的教室内活动合影](/assets/images/20241231_wechat_account_2024_annual_review/img-15.webp)](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3790590134685319175#wechat_redirect)
 
 ![](/assets/images/20241231_wechat_account_2024_annual_review/img-10.webp)
 
@@ -133,7 +133,7 @@ SUMMARY
 
 俱乐部与deepin社区共同联合举办三次**WHLUG线下沙龙活动**，为大家提供一个分享Linux相关技术 ，分享开源、开发想法的平台。
 
-[![](/assets/images/20241231_wechat_account_2024_annual_review/img-16.webp)](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3712982890225909767#wechat_redirect)
+[![参与者手持“我在WHLUG，你也来吗？”横幅的室内合影](/assets/images/20241231_wechat_account_2024_annual_review/img-16.webp)](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3712982890225909767#wechat_redirect)
 
 ![](/assets/images/20241231_wechat_account_2024_annual_review/img-10.webp)
 
@@ -143,7 +143,7 @@ SUMMARY
 
 俱乐部响应开放原子开源基金会“校源行” 计划，组织并开展了包括“校源行”--春耕计划、开源奖励计划在内的一系列与开源相关的Meetup活动，在学院和学校内都取得了不错的反响，推动了开源技术在校园内的普及与实践。
 
-[![](/assets/images/20241231_wechat_account_2024_annual_review/img-17.webp)](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3790580558535639044#wechat_redirect)
+[![“开放原子校源行·开源春耕计划”Meetup 华中科技大学专场活动合影](/assets/images/20241231_wechat_account_2024_annual_review/img-17.webp)](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3790580558535639044#wechat_redirect)
 
 开源教育活动
 
@@ -157,7 +157,7 @@ SUMMARY
 
 **开源工坊**是俱乐部组织的现场学习和提交贡献的开源社区活动。会场邀请有经验的项目开发者，布置任务和提供指导，即使没有编程语言基础的贡献者也可以完成。活动提供任务需要的硬件设备，领取任务完成后，受邀参与的项目维护者会现场检查和合并 Pull Request。
 
-[![](/assets/images/20241231_wechat_account_2024_annual_review/img-18.webp)](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3567869663822266370#wechat_redirect)
+[![RustSBI 开源工坊海报：11月9日 14:30—17:00 明德楼 C208，附报名与入群二维码](/assets/images/20241231_wechat_account_2024_annual_review/img-18.webp)](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3567869663822266370#wechat_redirect)
 
 ![](/assets/images/20241231_wechat_account_2024_annual_review/img-10.webp)
 
@@ -199,7 +199,7 @@ SUMMARY
 
 **投稿**
 
-[![](/assets/images/20241231_wechat_account_2024_annual_review/img-19.webp)](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3790994916646371334#wechat_redirect)
+[![公众号“#投稿”合集卡片，说明为俱乐部成员投稿文章和转载的推文](/assets/images/20241231_wechat_account_2024_annual_review/img-19.webp)](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3790994916646371334#wechat_redirect)
 
 ![](/assets/images/20241231_wechat_account_2024_annual_review/img-10.webp)
 
@@ -207,7 +207,7 @@ SUMMARY
 
 **奖项和荣誉**
 
-[![](/assets/images/20241231_wechat_account_2024_annual_review/img-20.webp)](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3605787059463438344#wechat_redirect)
+[![公众号“#获奖”合集卡片，展示俱乐部成员的竞赛成就](/assets/images/20241231_wechat_account_2024_annual_review/img-20.webp)](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3605787059463438344#wechat_redirect)
 
 ![](/assets/images/20241231_wechat_account_2024_annual_review/img-10.webp)
 
@@ -215,7 +215,7 @@ SUMMARY
 
 **开源项目**
 
-[![](/assets/images/20241231_wechat_account_2024_annual_review/img-21.webp)](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3458527131984740362#wechat_redirect)
+[![公众号“#开源项目”合集卡片，介绍俱乐部参与和组织的开源项目](/assets/images/20241231_wechat_account_2024_annual_review/img-21.webp)](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3458527131984740362#wechat_redirect)
 
 ![](/assets/images/20241231_wechat_account_2024_annual_review/img-10.webp)
 
@@ -223,7 +223,7 @@ SUMMARY
 
 **专题分享**
 
-[![](/assets/images/20241231_wechat_account_2024_annual_review/img-22.webp)](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3791005058272116740#wechat_redirect)
+[![公众号“#专题分享”合集卡片，介绍含 Linux 内核维护者分享在内的系列讲座和专题活动](/assets/images/20241231_wechat_account_2024_annual_review/img-22.webp)](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3791005058272116740#wechat_redirect)
 
 ![](/assets/images/20241231_wechat_account_2024_annual_review/img-10.webp)
 
@@ -231,7 +231,7 @@ SUMMARY
 
 **新闻**
 
-[![](/assets/images/20241231_wechat_account_2024_annual_review/img-23.webp)](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3791003344865378309#wechat_redirect)
+[![公众号“#新闻”合集卡片，介绍 Linux 内核技术圈与安全圈的新闻](/assets/images/20241231_wechat_account_2024_annual_review/img-23.webp)](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkxMzUzMzIxMw==&action=getalbum&album_id=3791003344865378309#wechat_redirect)
 
 更多精彩合集
 

@@ -15,7 +15,7 @@ IEEE Symposium on Security and Privacy（IEEE S&P）是由IEEE主办的计算机
 
 本期，由华中科技大学网络空间安全学院联合美国西北大学、加拿大滑铁卢大学、Canonical Ltd.、武汉金银湖实验室等单位合作完成的学术论文《PortGPT: Towards Automated Backporting Using Large Language Models》已被IEEE S&P正式录用。论文由华科大开源俱乐部指导老师慕冬亮老师指导，俱乐部**李朝阳**同学为第一作者，**宋静怡**同学为第二作者。
 
-![](/assets/images/20251205_paper_accepted_ieee_sp_2025/img-01.webp)
+![论文标题与作者信息：PortGPT: Towards Automated Backporting Using Large Language Models，列出作者及华中科技大学等单位署名](/assets/images/20251205_paper_accepted_ieee_sp_2025/img-01.webp)
 
 ## 论文简介
 
@@ -49,7 +49,7 @@ IEEE Symposium on Security and Privacy（IEEE S&P）是由IEEE主办的计算机
 
 ### 工作流：两阶段协同
 
-![](/assets/images/20251205_paper_accepted_ieee_sp_2025/img-02.webp)
+![PORTGPT 框架流程图：第一阶段逐块适配与第二阶段全局组合，配合 GitUtils、LocateSymbol 等工具](/assets/images/20251205_paper_accepted_ieee_sp_2025/img-02.webp)
 
 1. **第一阶段：逐块适配 (Per-Hunk Adaptation)** 将复杂的补丁拆解为一个个小的代码块（Hunk）。 LLM 独立分析每个 Hunk，结合 Git 历史判断是否需要移植，并利用工具找到旧版本中对应的“修改 位置”进行适配 。
 2. **第二阶段：全局组合与验证 (Final Patch Combination)** 将适配好的代码块组合成完整补丁，并 应用到目标版本。此时重点转向编译与验证。如果有错误，LLM 会根据编译器反馈 （Counterexample-guided refinement）进行迭代修复，直到生成可用的补丁。
@@ -82,7 +82,7 @@ ApplyHunk：基于反馈的补丁修正， LLM 生成的补丁可能存在格式
 - **基准测试**：在包含 1815 个案例的现有数据集上，PORTGPT 的成功率高达 89.15%，显著优于 SOTA 工具 。
 - **高难度挑战**：作者构建了一个包含 146 个复杂案例（涉及大量代码移动、重构）的数据集。在这一 高难测试中，传统工具效果下滑明显（FixMorph 仅 5.79% 成功率，TSBPORT 则为 34.78%），而 PORTGPT 依然保持了 **62.33%** 的成功率。
 
-![](/assets/images/20251205_paper_accepted_ieee_sp_2025/img-03.webp)
+![实验结果对比表：PORTGPT 与 FixMorph、TBSPORT 等方法在各类型数据集上的成功率](/assets/images/20251205_paper_accepted_ieee_sp_2025/img-03.webp)
 
 ### 通用性
 

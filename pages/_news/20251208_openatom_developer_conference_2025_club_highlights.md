@@ -11,15 +11,15 @@ header:
 
 11月21日，**2025年开放原子开发者大会** 在 **北京北人亦创国际会展中心** 隆重召开。**华中科技大学开放原子开源俱乐部**师生深度参与本次盛会，不仅在多个分论坛中发表主题演讲，更在奖项评选中斩获佳绩，充分展现了俱乐部在开源教育与人才培养方面的卓越成果。
 
-![](/assets/images/20251208_openatom_developer_conference_2025_club_highlights/img-01.webp)
+![2025 开放原子开发者大会会场，大屏幕正播放主题演讲，台下坐满参会者](/assets/images/20251208_openatom_developer_conference_2025_club_highlights/img-01.webp)
 
 ## 开源育人分论坛：周威老师主题演讲
 
 在11月22日的“开源育人新范式”分论坛上，俱乐部指导教师 **周威** 作了题为《**天地人和——华科网安开源生态建设教育案例分享**》的报告。他系统介绍了学校如何结合学科特色，构建集趋势把握、平台支撑与社区协作为一体的开源人才培养模式。
 
-![](/assets/images/20251208_openatom_developer_conference_2025_club_highlights/img-02.webp)
+![周威老师在分论坛上作开源生态建设教育案例分享](/assets/images/20251208_openatom_developer_conference_2025_club_highlights/img-02.webp)
 
-![](/assets/images/20251208_openatom_developer_conference_2025_club_highlights/img-03.webp)
+![周威老师在开放原子开源基金会背景板前演讲](/assets/images/20251208_openatom_developer_conference_2025_club_highlights/img-03.webp)
 
 （周威老师演讲现场）
 
@@ -29,9 +29,9 @@ header:
 
 同在该论坛，俱乐部骨干成员 **梅开彦** 同学介绍了俱乐部的建设情况。他重点展示了由学生团队自主维护与开发的一系列特色项目，如 **华科开源镜像站 HUST Mirror**、**华科网安实践平台 pwn.hust.college**、**RISC-V Online** 以及 **开源活动截止日历oseddl** 等，体现了学生扎实的工程能力和创新活力。
 
-![](/assets/images/20251208_openatom_developer_conference_2025_club_highlights/img-04.webp)
+![梅开彦同学演讲，大屏展示俱乐部打造的一站式开源基础设施平台](/assets/images/20251208_openatom_developer_conference_2025_club_highlights/img-04.webp)
 
-![](/assets/images/20251208_openatom_developer_conference_2025_club_highlights/img-05.webp)
+![梅开彦同学介绍俱乐部成果，大屏列出开源社区贡献与成员个人荣誉](/assets/images/20251208_openatom_developer_conference_2025_club_highlights/img-05.webp)
 
 （梅开彦同学演讲分享）
 
@@ -49,17 +49,17 @@ header:
 
 同时，**华中科技大学开放原子开源俱乐部**荣获“**开放原子菁英团**”（开源优秀社团）称号，这是对俱乐部整体工作的充分肯定。
 
-![](/assets/images/20251208_openatom_developer_conference_2025_club_highlights/img-06.webp)
+![开放原子“菁英团”颁奖现场，四名获奖代表手持奖牌合影](/assets/images/20251208_openatom_developer_conference_2025_club_highlights/img-06.webp)
 
-![](/assets/images/20251208_openatom_developer_conference_2025_club_highlights/img-07.webp)
+![“校源行优秀指导老师”颁奖合影，获奖老师手持证书](/assets/images/20251208_openatom_developer_conference_2025_club_highlights/img-07.webp)
 
 ## 俱乐部师生合影留念
 
 会议期间，师生们还通过展台交流、学术研讨等形式，与来自各高校、企业及开源社区的同行进行了广泛而深入的互动。
 
-![](/assets/images/20251208_openatom_developer_conference_2025_club_highlights/img-08.webp)
+![俱乐部师生在 2025 开放原子开发者大会背景板前合影](/assets/images/20251208_openatom_developer_conference_2025_club_highlights/img-08.webp)
 
-![](/assets/images/20251208_openatom_developer_conference_2025_club_highlights/img-09.webp)
+![俱乐部师生在 2025 开放原子开发者大会“AI 共智 开源共享”背景板前合影](/assets/images/20251208_openatom_developer_conference_2025_club_highlights/img-09.webp)
 
 ## 结语
 

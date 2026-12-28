@@ -17,7 +17,7 @@ header:
 
 Repo2Lark 的 Github 界面贴心提供了一个“傻瓜操作”，[进入界面](https://github.com/jingfelix/Repo2Lark)后，会有一个‘使用 Zeabur 一键部署公用版’的提示，点击下面的 `DEPLOY TO ZEABUR` 按钮，会直接跳转到 Zeabur 平台上对应的项目界面。
 
-![](/assets/images/20251119_repo2lark_webhook_part_1/img-01.webp)
+![Repo2Lark 仓库 README，展示转发效果截图与“DEPLOY TO ZEABUR”按钮](/assets/images/20251119_repo2lark_webhook_part_1/img-01.webp)
 
 然后点击‘部署’，
 
@@ -25,7 +25,7 @@ Repo2Lark 的 Github 界面贴心提供了一个“傻瓜操作”，[进入界�
 
 弹性共享集群推荐选择 `Jakarta,Indonesia`，速度会更快一些。
 
-![](/assets/images/20251119_repo2lark_webhook_part_1/img-03.webp)
+![Zeabur“部署 Repo2Lark”弹窗，弹性共享集群选择 Jakarta, Indonesia](/assets/images/20251119_repo2lark_webhook_part_1/img-03.webp)
 
 稍微等候一段时间，就可以正常使用 Repo2Lark 了。
 
@@ -49,7 +49,7 @@ docker run -it name:version
 
 执行之后就可以看到对应终端界面的打开，
 
-![](/assets/images/20251119_repo2lark_webhook_part_1/img-05.webp)
+![PowerShell 中 Docker 构建与启动 Repo2Lark 的终端输出，服务运行在 3030 端口](/assets/images/20251119_repo2lark_webhook_part_1/img-05.webp)
 
 打开成功则部署完成。
 

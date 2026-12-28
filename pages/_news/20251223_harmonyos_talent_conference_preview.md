@@ -15,4 +15,4 @@ header:
 
 鸿蒙生态人才大会诚邀您扫码报名，共赴江城，携手绘制鸿蒙生态人才蓝图！
 
-![](/assets/images/20251223_harmonyos_talent_conference_preview/img-01.webp)
+![鸿蒙生态人才大会2025 邀请函海报，含大会议程与报名二维码](/assets/images/20251223_harmonyos_talent_conference_preview/img-01.webp)

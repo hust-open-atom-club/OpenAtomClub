@@ -15,7 +15,7 @@ FreeVRG 是华科开放原子开源俱乐部的开源实习课题项目，全称
 
 `agents/`、`core/`、`scripts/`、`prompts/` 是代码与提示词，`data/` 放样本、模式、规则与结果，`docs/` 是模块说明与 CVE 台账，`tests/` 是 pytest 用例。
 
-![](/assets/images/20261028_freevrg_freebsd_codeql_rules/img-01.webp)
+![FreeVRG 仓库文件列表，含 agents、core、data 等目录](/assets/images/20261028_freevrg_freebsd_codeql_rules/img-01.webp)
 
 | 项目 | 数据 |
 | --- | --- |
@@ -30,7 +30,7 @@ FreeVRG 是华科开放原子开源俱乐部的开源实习课题项目，全称
 
 ## 整体设计
 
-![](/assets/images/20261028_freevrg_freebsd_codeql_rules/img-02.webp)
+![FreeVRG 三层结构示意图：数据层、Agent 层与控制层](/assets/images/20261028_freevrg_freebsd_codeql_rules/img-02.webp)
 
 项目定位是「规则生成与验证系统」，不是让大模型直接当检测器：模型输出有波动，扫描结论却要能复现，所以扫描阶段只跑离线生成的 QL 规则。
 
@@ -42,7 +42,7 @@ FreeVRG 是华科开放原子开源俱乐部的开源实习课题项目，全称
 
 ## 安装与使用
 
-![](/assets/images/20261028_freevrg_freebsd_codeql_rules/img-03.webp)
+![FreeVRG 使用流程图：建索引、造样本、主链路、规则变体与机制验证](/assets/images/20261028_freevrg_freebsd_codeql_rules/img-03.webp)
 
 ### 环境与配置
 
@@ -66,7 +66,7 @@ pdm run python main.py data/samples/freebsd-sa-20-26.json
 
 ### 生成规则变体
 
-![](/assets/images/20261028_freevrg_freebsd_codeql_rules/img-04.webp)
+![规则变体的 scope 与 semantic 二维矩阵，标注 harness 回归、模块扫描与全库候选](/assets/images/20261028_freevrg_freebsd_codeql_rules/img-04.webp)
 
 scope 取 `exact`／`component`／`freebsd`／`upstream` 决定扫哪里，semantic 取 `syntactic`／`structural`／`dataflow`／`semantic` 决定语义强度。
 

@@ -23,7 +23,7 @@ eunomia-bpf 社区成立于 2022 年，从操作系统大赛功能赛的成果�
 
 ## 嘉宾简介
 
-![](/assets/images/20241102_online_talk_maintainers_revealed_03/img-01.webp)
+![云微（郑昱笙）的卡通头像](/assets/images/20241102_online_talk_maintainers_revealed_03/img-01.webp)
 
 云微（郑昱笙），UCSC 博士生。致力于推广和优化 eBPF 相关生态系统，是 eunomia-bpf 社区的创始人，曾多次担任 GSoC 和 OSPP 的导师和组织管理员，并在 KubeCon、Linux Plumbers 和 OSS Summit 等会议上分享我们的开源项目。
 
@@ -39,7 +39,7 @@ eunomia-bpf 社区成立于 2022 年，从操作系统大赛功能赛的成果�
 
 ## 会议二维码
 
-![](/assets/images/20241102_online_talk_maintainers_revealed_03/img-02.webp)
+![腾讯会议入会二维码，会议时间 2024年11月3日 9:30-11:00](/assets/images/20241102_online_talk_maintainers_revealed_03/img-02.webp)
 
 欢迎大家积极参与，多多转发，敬请关注后续精彩活动！
 

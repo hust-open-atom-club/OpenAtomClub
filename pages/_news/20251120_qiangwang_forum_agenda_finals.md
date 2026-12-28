@@ -17,7 +17,7 @@ header:
 
 ## 国家网信创新人才培养分论坛
 
-![](/assets/images/20251120_qiangwang_forum_agenda_finals/img-01.webp)
+![2025 强网论坛国家网信创新人才培养分论坛议程海报，含慕冬亮等七位报告人及报告题目](/assets/images/20251120_qiangwang_forum_agenda_finals/img-01.webp)
 
 在本分论坛上，慕冬亮老师将给大家带来题为 **“三位一体：实战教学、开源实践与科研驱动的网信人才培养路径”** 的报告分享，以下是报告的内容摘要：
 
@@ -25,7 +25,7 @@ header:
 
 ## 内生安全分论坛
 
-![](/assets/images/20251120_qiangwang_forum_agenda_finals/img-02.webp)
+![2025 强网论坛内生安全分论坛议程海报，含付才等七位报告人及报告题目](/assets/images/20251120_qiangwang_forum_agenda_finals/img-02.webp)
 
 在本分论坛上，付才老师将给大家带来题为 **“智能漏洞分析赋能软件内生安全”** 的报告分享，以下是报告的内容摘要：
 
@@ -33,7 +33,7 @@ header:
 
 **也欢迎大家扫描下方二维码报名参会**
 
-![](/assets/images/20251120_qiangwang_forum_agenda_finals/img-03.webp)
+![强网论坛参会报名二维码](/assets/images/20251120_qiangwang_forum_agenda_finals/img-03.webp)
 
 更多分论坛的精彩内容，请点击“阅读原文”查看
 
@@ -41,4 +41,4 @@ header:
 
 与此同时，在本次第九届强网杯全国网络安全挑战赛专项赛车联网安全赛道中，我们俱乐部成员所在团队L3Hsec成功入围决赛，预祝他们取得理想的成绩！
 
-![](/assets/images/20251120_qiangwang_forum_agenda_finals/img-04.webp)
+![强网杯车联网安全赛道决赛入围名单，L3Hsec 代表华中科技大学入选](/assets/images/20251120_qiangwang_forum_agenda_finals/img-04.webp)

@@ -33,7 +33,7 @@ header:
 
 4.本次活动要求自带电脑，其它硬件设备由活动提供。
 
-![](/assets/images/20231213_openharmony_2nd_workshop/img-02.webp)
+![第二届 OpenHarmony 开源工坊活动海报：12 月 14 日 14:30-17:00 在明德楼 B102 举行，附报名与群聊二维码](/assets/images/20231213_openharmony_2nd_workshop/img-02.webp)
 
 ![](/assets/images/20231213_openharmony_2nd_workshop/img-03.webp)
 
@@ -45,7 +45,7 @@ header:
 
 **“开源内核修炼”**
 
-![](/assets/images/20231213_openharmony_2nd_workshop/img-06.webp)
+![关注公众号“开源内核修炼”的二维码](/assets/images/20231213_openharmony_2nd_workshop/img-06.webp)
 
 ![](/assets/images/20231213_openharmony_2nd_workshop/img-07.gif)
 

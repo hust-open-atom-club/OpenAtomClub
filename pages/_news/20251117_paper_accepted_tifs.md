@@ -9,7 +9,7 @@ header:
   overlay_filter: 0.25
 ---
 
-![](/assets/images/20251117_paper_accepted_tifs/img-01.webp)
+![IEEE Transactions on Information Forensics and Security 期刊标识](/assets/images/20251117_paper_accepted_tifs/img-01.webp)
 
 “IEEE信息取证与安全汇刊”（IEEE Transactions on Information Forensics and Security, TIFS）是IEEE信号处理学会主办网络与系统安全领域的国际顶级期刊，专注于信息取证、多媒体安全、生物识别、密码学与隐私保护等前沿方向，位列中科院一区与CCF-A类，是信息安全与信号处理交叉领域的权威期刊。
 

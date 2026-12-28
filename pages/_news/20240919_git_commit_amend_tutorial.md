@@ -47,7 +47,7 @@ git add sources/syzkaller/db.md
 git commit -m "request to translate syzkaller/db.md"
 ```
 
-![](/assets/images/20240919_git_commit_amend_tutorial/img-01.webp)
+![终端 git log 显示分支上的两个提交记录](/assets/images/20240919_git_commit_amend_tutorial/img-01.webp)
 
 5\. 将本地分支提送到 mudongliang/TranslateProject Github 仓库
 
@@ -57,19 +57,19 @@ git push --set-upstream origin translate_db_md
 
 是不是觉得这个命令好长，很难记？不用担心，git push 命令会给我们提示，或使用配置自动化这个工作。
 
-![](/assets/images/20240919_git_commit_amend_tutorial/img-02.webp)
+![终端提示当前分支没有上游分支并给出设置上游的命令](/assets/images/20240919_git_commit_amend_tutorial/img-02.webp)
 
 6\. 下面我们按照 Wiki 中的步骤提交 PR，如下所示，
 
-![](/assets/images/20240919_git_commit_amend_tutorial/img-03.webp)
+![GitHub 新建 PR 页面显示 1 个提交且描述为空](/assets/images/20240919_git_commit_amend_tutorial/img-03.webp)
 
 [https://github.com/hust-open-atom-club/TranslateProject/pull/201](https://github.com/hust-open-atom-club/TranslateProject/pull/201)
 
 7. 1分钟后，上游仓库中 TranslateProject CI 会通知我们说，有一个测试没通过。此处要感谢俱乐部常续本同学为 HCTT 项目编写 CI。
 
-    ![](/assets/images/20240919_git_commit_amend_tutorial/img-04.webp)
+    ![CI 检查失败日志提示状态值 translatig 无效](/assets/images/20240919_git_commit_amend_tutorial/img-04.webp)
 
-    ![](/assets/images/20240919_git_commit_amend_tutorial/img-05.webp)
+    ![GitHub 检查结果中 Check Article Validity 一项失败](/assets/images/20240919_git_commit_amend_tutorial/img-05.webp)
 8. 接下来，在介绍如何修改 PR 中的 git 提交之前，我们简单说一下 git commit --amend 的两个功能
 
 - 修改最后一次提交的 log message；
@@ -83,17 +83,17 @@ git add sources/syzkaller/db.md
 
 10. 使用 git commit --amend 来修改之前的 git 提交记录，此时，本地的 git status 如下所示
 
-    ![](/assets/images/20240919_git_commit_amend_tutorial/img-06.webp)
+    ![终端 git status 显示本地与远端分支各有 1 个不同提交](/assets/images/20240919_git_commit_amend_tutorial/img-06.webp)
 11. 最后，通过 git push -f 来更新 mudongliang/TranslateProject Github 仓库，此时 PR 会同步更新，如下所示，大家可以发现，PR 中此时还是只有 1 个 git commit。
 
-    ![](/assets/images/20240919_git_commit_amend_tutorial/img-07.webp)
+    ![PR 页面显示 force-push 后旧提交被替换且提交数仍为 1](/assets/images/20240919_git_commit_amend_tutorial/img-07.webp)
 12. 上游 CI 观测到 PR 更新会重新开始检测，但是仍然有错误。我们只需要重复之前的操作，修改文件内容即可
 
-    ![](/assets/images/20240919_git_commit_amend_tutorial/img-08.webp)
+    ![CI 检查失败日志提示缺少 translator 元数据](/assets/images/20240919_git_commit_amend_tutorial/img-08.webp)
 13. 最后我们添加了 translator 之后，CI 终于过了
 
-    ![](/assets/images/20240919_git_commit_amend_tutorial/img-09.webp)
+    ![PR 页面显示再次 force-push 后分支提交已更新](/assets/images/20240919_git_commit_amend_tutorial/img-09.webp)
 
-    ![](/assets/images/20240919_git_commit_amend_tutorial/img-10.webp)
+    ![PR 全部检查通过并显示 Merge pull request 按钮](/assets/images/20240919_git_commit_amend_tutorial/img-10.webp)
 
     结语：目前很多开源仓库（如 Syzkaller）都会要求 Git 仓库提交历史尽可能干净，所以大家需要掌握这个技能让自己在开源项目贡献中走得更远。

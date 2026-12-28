@@ -30,7 +30,7 @@ header:
 
 ### 人们为什么把他们的作品开源？
 
-![](/assets/images/20241125_starting_open_source_project_01_what_and_why/img-01.webp)
+![文中引用开发者 @kentcdodds 的头像](/assets/images/20241125_starting_open_source_project_01_what_and_why/img-01.webp)
 
 我从开源使用和协作中获得的最有价值的经验之一，就是在我面临许多与其他开发人员相同问题的过程中所建立的联系。
 

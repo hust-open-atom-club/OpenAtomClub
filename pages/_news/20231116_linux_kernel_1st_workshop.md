@@ -9,4 +9,4 @@ header:
   overlay_filter: 0.25
 ---
 
-![](/assets/images/20231116_linux_kernel_1st_workshop/img-01.webp)
+![华科开放原子开源俱乐部第一届 Linux 内核开源工坊活动海报，含时间、地点与报名二维码](/assets/images/20231116_linux_kernel_1st_workshop/img-01.webp)

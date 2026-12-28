@@ -11,7 +11,7 @@ header:
 
 近日，华中科技大学开放原子开源俱乐部骨干成员、Rust for QEMU/Linux 项目组 Mentor，RustSBI 团队成员泽文（Chao Liu）向 QEMU 上游提交补丁申请成为 RISC-V 子系统的 Reviewer，获多名社区核心开发者 Reviewed-by 批准，**正式成为该子系统维护团队成员**。
 
-![](/assets/images/20260228_good_news_qemu_riscv_reviewer/img-01.webp)
+![qemu-devel 邮件列表截图：Chao Liu（泽文）申请成为 RISC-V 子系统 Reviewer 的补丁已被合入 MAINTAINERS](/assets/images/20260228_good_news_qemu_riscv_reviewer/img-01.webp)
 
 社区签发邮件截图
 

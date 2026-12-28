@@ -43,7 +43,7 @@ header:
 
 4.香橙派：3套(另有树莓派 4套)
 
-![](/assets/images/20250711_club_equipment_borrowing_rules/img-07.webp)
+![香橙派/树莓派单板计算机配透明外壳和散热风扇的实物](/assets/images/20250711_club_equipment_borrowing_rules/img-07.webp)
 
 二、借用流程规范
 
