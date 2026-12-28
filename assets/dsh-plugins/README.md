@@ -84,7 +84,6 @@ https://hust.openatom.club/assets/dsh-plugins/index.json
 | dsh-delete-session | 上游仓库没有图标，暂用字母占位 | — |
 | dsh-live-token-stats | 上游仓库没有图标，暂用字母占位 | — |
 | dsh-wsl-workspace | 上游仓库没有图标，暂用字母占位 | — |
-| dsh-tui | 包内 `assets/plugin-icon.svg`（0.21.3） | MIT |
 | dshmarket | 包内 `assets/logo.svg`（1.88.8） | MIT |
 | dsh-better-sidebar | 包内 `icon.svg`（0.35.1） | MIT |
 
