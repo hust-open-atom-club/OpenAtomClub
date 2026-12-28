@@ -285,6 +285,8 @@ compress_html:
     envs: development
 
 # GUI Agent Configuration
+# 生产环境唯一总开关：默认启用（enabled: true）且不自动展开面板（auto_start: false）。
+# 设为 enabled: false 可完全关闭脚本、样式与首屏引导注入，维护说明见 docs/gui-agent.md。
 gui_agent:
   enabled: true
   auto_start: false
@@ -293,10 +295,6 @@ gui_agent:
   shortcuts:
     toggle: "Ctrl+Shift+A"
     cancel: "Escape"
-
-# Footer Scripts
-after_footer_scripts:
-  - /assets/js/gui-agent.min.js
 
 
 # Defaults

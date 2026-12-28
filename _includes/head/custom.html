@@ -13,7 +13,7 @@
     font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   }
 </style>
-{% if site.gui_agent.enabled and site.gui_agent.auto_start != true %}
+{% if site.gui_agent.enabled == true and site.gui_agent.auto_start != true %}
 <style>
   #ga-toggle-btn[data-ga-bootstrap="true"] {
     position: fixed;
@@ -123,9 +123,16 @@
 
     function handleBootstrapClick() {
       if (window.GUIAgent && typeof window.GUIAgent.show === 'function') {
-        window.GUIAgent.show().catch(function(error) {
+        try {
+          var result = window.GUIAgent.show();
+          if (result && typeof result.catch === 'function') {
+            result.catch(function(error) {
+              console.error('[GUIAgent] Failed to show:', error);
+            });
+          }
+        } catch (error) {
           console.error('[GUIAgent] Failed to show:', error);
-        });
+        }
         return;
       }
 

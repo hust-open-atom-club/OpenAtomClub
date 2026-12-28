@@ -34,3 +34,7 @@ bundle exec jekyll build
 - [`ci-build.yml`](../.github/workflows/ci-build.yml)：向 `master` 提交 Pull Request 时执行同样的构建，确认网站能正常编译，同时检查 DSH 插件索引是否最新；不会部署。
 
 两个 workflow 都使用 Ruby 3.3，构建命令是 `bundle exec jekyll build --baseurl <base_path>`，并设置环境变量 `JEKYLL_ENV=production`。这个变量让 `jekyll.environment` 变成 `production`，主题据此启用统计分析（`_includes/analytics.html`）和评论（`_layouts/single.html`）；本地预览时不需要设置。
+
+## 前端脚本与 GUI Agent
+
+如需调整网页导航助手（GUI Agent）的启用状态、调试行为或重新打包 `assets/js/gui-agent.min.js`，见 [`docs/gui-agent.md`](gui-agent.md)。

@@ -5,6 +5,12 @@
 (function(window, $) {
   'use strict';
 
+  window.GUIAgent = window.GUIAgent || {};
+  if (window.GUIAgent.__loaded) {
+    return;
+  }
+  window.GUIAgent.__loaded = true;
+
   class GUIAgent {
     constructor() {
       this.version = '1.0.0';
@@ -290,21 +296,24 @@
       this.events?.clear();
 
       this.initialized = false;
+      if (window.GUIAgent && window.GUIAgent.instance === this) {
+        window.GUIAgent.instance = null;
+      }
       this.logger?.info('[GUIAgent] Destroyed');
     }
   }
 
   // 导出到全局
-  window.GUIAgent = window.GUIAgent || {};
-  window.GUIAgent.instance = null;
+  window.GUIAgent.instance = window.GUIAgent.instance || null;
 
-  /**
-   * 自动初始化
-   */
-  $(document).ready(function() {
+  function bootstrapGUIAgent() {
     // 检查是否启用
     if (window.GUIAgentConfig && window.GUIAgentConfig.enabled === false) {
       console.log('[GUIAgent] Disabled by configuration');
+      return;
+    }
+
+    if (window.GUIAgent.instance) {
       return;
     }
 
@@ -315,11 +324,22 @@
     instance.init().catch(error => {
       console.error('[GUIAgent] Failed to initialize:', error);
     });
-  });
+  }
+
+  /**
+   * 自动初始化
+   */
+  if (typeof $ === 'function') {
+    $(document).ready(bootstrapGUIAgent);
+  } else if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootstrapGUIAgent, { once: true });
+  } else {
+    bootstrapGUIAgent();
+  }
 
   // 暴露便捷方法
   window.GUIAgent.show = () => window.GUIAgent.instance?.show();
   window.GUIAgent.hide = () => window.GUIAgent.instance?.hide();
   window.GUIAgent.toggle = () => window.GUIAgent.instance?.toggle();
 
-})(window, jQuery);
+})(window, window.jQuery);
