@@ -38,7 +38,7 @@ header:
 
 ## Linux内核高校补丁贡献排行榜
 
-- 项目链接：**[https://edurank.hust.openatom.club/](https://edurank.hust.openatom.club/)**
+- 项目链接：**[https://edurank.openatom.club/](https://edurank.openatom.club/)**
 - 项目简介：本项目是由我们华中科技大学开放原子俱乐部，根据Linux官方统计数据所给出的全球各高校在Linux内核方面的补丁总数统计而成的榜单项目。榜单依据各高校域名对其Linux 内核开源贡献进行排行，以此鼓励大家积极向 Linux 内核开展开源贡献。
 - 更多详情：[Linux 内核高校贡献排行榜](https://mp.weixin.qq.com/s?__biz=MzkxMzUzMzIxMw==&mid=2247484439&idx=1&sn=980baff6049109bcf226f51702cf98c5&scene=21#wechat_redirect)
 
