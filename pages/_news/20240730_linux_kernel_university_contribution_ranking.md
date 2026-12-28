@@ -15,7 +15,7 @@ Linux内核高校贡献排行榜，是由我们华中科技大学开放原子俱
 
 > **如何查看榜单：**
 > 
-> 直接访问榜单网址：[https://edurank.hust.openatom.club/](https://edurank.hust.openatom.club/)
+> 直接访问榜单网址：[https://edurank.openatom.club/](https://edurank.openatom.club/)
 
 > **开源仓库地址：**[https://github.com/hust-open-atom-club/linux-edu-rank](https://github.com/hust-open-atom-club/linux-edu-rank)
 
