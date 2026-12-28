@@ -40,7 +40,7 @@
 
 本网站采用 [Minimal Mistakes 主题](https://mmistakes.github.io/minimal-mistakes/)，各自定义项目参见主题的文档。
 
-添加新页面（Wiki / News）请分别在 `pages/_wiki`，`pages/_news` 中参考 `_template.md`。
+添加新页面（Wiki / News）请分别在 `pages/_wiki`，`pages/_news` 中参考 `_template.md`。同步公众号文章到 News 的手工流程和提交前检查见 [`docs/news-sync.md`](docs/news-sync.md)。
 
 设置文章作者请在 [`_data/authors.yml`](_data/authors.yml) 中添加作者信息（参考已有内容），然后在页面中指定 `author: key`（只支持一个作者）。
 
