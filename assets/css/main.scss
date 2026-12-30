@@ -7,8 +7,10 @@
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
 
+{% if site.gui_agent.enabled == true %}
 // GUI-Agent Styles
 @import "gui-agent/gui-agent";
+{% endif %}
 
 $red: #e55643;
 $green: #2b9f5e;

@@ -26,3 +26,22 @@
     <script src="{{ script | relative_url }}"></script>
   {% endfor %}
 {% endif %}
+
+{% if site.gui_agent.enabled == true %}
+  <script>
+    // 从 Jekyll 配置传递到 GUI-Agent（唯一脚本加载入口，由 _config.yml 的 gui_agent.enabled 控制）
+    window.GUIAgentConfig = {
+      enabled: true,
+      ui: {
+        autoStart: {% if site.gui_agent.auto_start == true %}true{% else %}false{% endif %},
+        theme: {{ site.gui_agent.theme | default: "auto" | jsonify }},
+        defaultPosition: {{ site.gui_agent.position | default: "bottom-right" | jsonify }},
+        shortcuts: {
+          toggle: {{ site.gui_agent.shortcuts.toggle | default: "Ctrl+Shift+A" | jsonify }},
+          cancel: {{ site.gui_agent.shortcuts.cancel | default: "Escape" | jsonify }}
+        }
+      }
+    };
+  </script>
+  <script src="{{ '/assets/js/gui-agent.min.js' | relative_url }}"></script>
+{% endif %}

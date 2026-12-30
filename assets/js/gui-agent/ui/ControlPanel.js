@@ -16,6 +16,9 @@
       this.isVisible = false;
       this.isMinimized = false;
       this.isDragging = false;
+      this._onKeyDown = null;
+      this._onMouseMove = null;
+      this._onMouseUp = null;
       this.dragState = {
         startX: 0,
         startY: 0,
@@ -227,7 +230,7 @@
       });
 
       // 快捷键
-      document.addEventListener('keydown', (e) => {
+      this._onKeyDown = (e) => {
         // Ctrl+Shift+A 切换面板
         if (e.ctrlKey && e.shiftKey && e.key === 'A') {
           e.preventDefault();
@@ -238,7 +241,8 @@
         if (e.key === 'Escape' && this.isVisible) {
           this.hide();
         }
-      });
+      };
+      document.addEventListener('keydown', this._onKeyDown);
     }
 
     /**
@@ -314,9 +318,11 @@
         }
       };
 
+      this._onMouseMove = onMouseMove;
+      this._onMouseUp = onMouseUp;
       header.addEventListener('mousedown', onMouseDown);
-      document.addEventListener('mousemove', onMouseMove);
-      document.addEventListener('mouseup', onMouseUp);
+      document.addEventListener('mousemove', this._onMouseMove);
+      document.addEventListener('mouseup', this._onMouseUp);
     }
 
     /**
@@ -506,6 +512,18 @@
      * 销毁
      */
     destroy() {
+      if (this._onKeyDown) {
+        document.removeEventListener('keydown', this._onKeyDown);
+        this._onKeyDown = null;
+      }
+      if (this._onMouseMove) {
+        document.removeEventListener('mousemove', this._onMouseMove);
+        this._onMouseMove = null;
+      }
+      if (this._onMouseUp) {
+        document.removeEventListener('mouseup', this._onMouseUp);
+        this._onMouseUp = null;
+      }
       const screenEffect = document.getElementById('ga-screen-effect');
       if (screenEffect && screenEffect.parentNode) {
         screenEffect.parentNode.removeChild(screenEffect);
